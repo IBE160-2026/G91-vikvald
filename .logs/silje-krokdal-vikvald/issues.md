@@ -186,3 +186,6 @@
 - [ ] 2026-11-26 [story-9-2-les-sammendraget](940-2026-11-26-05-56-02-story-9-2-les-sammendraget.md) — kildeteksten under punktene mangler streken under fra skisse 13
 - [ ] 2026-11-26 [orkestrator-epic-5-til-9](938-2026-11-26-06-30-53-orkestrator-epic-5-til-9.md) — gå gjennom epic 5–9 i gjennomgangsissuene #266, #311, #328, #351 og #367
 - [ ] 2026-11-26 [orkestrator-epic-5-til-9](938-2026-11-26-06-30-53-orkestrator-epic-5-til-9.md) — frigjør 10–15 GB på disken; bare rundt 4 GB er ledig etter sluttsjekken
+- [ ] 2026-11-27 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — rett funnene fra brukertesten (#369–#373) samlet, og før dem i korrigeringer.md og beslutninger.md
+- [ ] 2026-11-27 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — test resten av appen: hel økt, quiz, modellkort, fritekst, egne notater med Gemini, rette/slette, konto, mobil
+- [ ] 2026-11-27 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — appen kjører med Gemini lokalt; bytt til `LLM_PROVIDER=mock` før rettelsene i #369 og #372 sjekkes
