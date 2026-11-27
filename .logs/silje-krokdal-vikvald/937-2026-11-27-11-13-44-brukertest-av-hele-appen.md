@@ -19,6 +19,7 @@ Finne ut hva som gjenstår etter at alle 9 epicene er ferdige (bmad-help), og s�
   - #372: begrepskort viser bare et ord. Demoinnholdet har stor forbokstav midt i setninger («Hva er Et segment?») og rare forsider på modellkortene.
   - #373: vilkårene mangler en personvernerklæring etter GDPR art. 13. Utkastet til tekst og Siljes avklaringer (kontaktadresse, tittelen «Vilkår og personvern», «kontakt oss» for utlevering av data) står i issuet.
 - **Gemini er satt opp lokalt:** `.env` med `LLM_PROVIDER=vertex` og `gemini-3.5-flash`, og `docker-compose.override.yml` som monterer gcloud-innloggingen. Begge filene er git-ignorert. Sjekket først at innloggingen, Vertex AI og `disableCache: true` var på plass. Test: sammendraget for «Markedsmiksen» ga 7 punkter på omtrent 5 sekunder.
+- **Sammendraget for AIDA** (meldt som «fungerer ikke»): siden virket, men seed-sammendraget fra demomodellen var dårlig. Det hadde plassholderlinja som første punkt, en overskrift slått sammen med en setning, filnavnet som tema, og «Handling» manglet. Ført i #372. «Lag nytt sammendrag» med Gemini ga 5 gode punkter, og Silje bekreftet at det var bedre.
 - Ingen kode er endret.
 
 ### Åpne punkter
