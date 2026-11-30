@@ -191,3 +191,5 @@
 - [ ] 2026-11-27 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — appen kjører med Gemini lokalt; bytt til `LLM_PROVIDER=mock` før rettelsene i #369 og #372 sjekkes
 - [ ] 2026-11-30 [logg-pr-og-mal-for-refleksjonsrapport](936-2026-11-30-22-29-40-logg-pr-og-mal-for-refleksjonsrapport.md) — vurder å kreve grønne tester før fletting (branch protection på main, #376)
 - [ ] 2026-11-30 [logg-pr-og-mal-for-refleksjonsrapport](936-2026-11-30-22-29-40-logg-pr-og-mal-for-refleksjonsrapport.md) — fyll ut refleksjonsrapporten (docs/refleksjonsrapport.md), uten student-ID/e-post (#377)
+- [ ] 2026-11-30 [logg-pr-og-mal-for-refleksjonsrapport](936-2026-11-30-22-29-40-logg-pr-og-mal-for-refleksjonsrapport.md) — gjør kontrollene briefen lover: simulert repetisjon på markedsføring med egenrefleksjon, formeltest på økonomifag, README testet fra ren klone (#378)
+- [ ] 2026-11-30 [logg-pr-og-mal-for-refleksjonsrapport](936-2026-11-30-22-29-40-logg-pr-og-mal-for-refleksjonsrapport.md) — sorter de åpne kanttilfelle-issuene, og lukk dem som ikke trengs med begrunnelse (#379)
