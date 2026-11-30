@@ -24,5 +24,5 @@ Silje spurte om noe måtte gjøres nå. Brukertestloggen lå bare lokalt, så de
 ### Åpne punkter
 - Vurder å kreve grønne tester før fletting (branch protection på `main`, #376).
 - Fyll ut refleksjonsrapporten (`docs/refleksjonsrapport.md`, #377), med student-ID/e-post holdt utenfor repoet.
-- Gjør kontrollene briefen lover: simulert repetisjon på markedsføring med egenrefleksjon, en liten formeltest på økonomifag, og README testet fra en ren klone (stikkprøven og modellvalget er alt ført som #299 og #4).
-- Sorter de åpne kanttilfelle-issuene: lukk dem som ikke trengs, med begrunnelse.
+- Gjør kontrollene briefen lover: simulert repetisjon på markedsføring med egenrefleksjon, en liten formeltest på økonomifag, og README testet fra en ren klone (#378; stikkprøven og modellvalget er alt ført som #299 og #4).
+- Sorter de åpne kanttilfelle-issuene: lukk dem som ikke trengs, med begrunnelse (#379).
