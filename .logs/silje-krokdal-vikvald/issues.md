@@ -189,3 +189,5 @@
 - [ ] 2026-11-27 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — rett funnene fra brukertesten (#369–#373) samlet, og før dem i korrigeringer.md og beslutninger.md
 - [ ] 2026-11-27 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — test resten av appen: hel økt, quiz, modellkort, fritekst, egne notater med Gemini, rette/slette, konto, mobil
 - [ ] 2026-11-27 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — appen kjører med Gemini lokalt; bytt til `LLM_PROVIDER=mock` før rettelsene i #369 og #372 sjekkes
+- [ ] 2026-11-30 [logg-pr-og-mal-for-refleksjonsrapport](936-2026-11-30-22-29-40-logg-pr-og-mal-for-refleksjonsrapport.md) — vurder å kreve grønne tester før fletting (branch protection på main)
+- [ ] 2026-11-30 [logg-pr-og-mal-for-refleksjonsrapport](936-2026-11-30-22-29-40-logg-pr-og-mal-for-refleksjonsrapport.md) — fyll ut refleksjonsrapporten (docs/refleksjonsrapport.md), uten student-ID/e-post
