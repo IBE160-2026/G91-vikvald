@@ -4,6 +4,7 @@ Eksempler på at KI-forslag er avvist eller rettet, og på feil KI gjorde. Nyest
 
 | Dato | Hva KI gjorde | Hvem oppdaget det | Hva som ble gjort | Spor |
 |---|---|---|---|---|
+| 2026-11-30 | Slo på automatisk fletting av PR #374 i tro om at GitHub ville vente til testene var grønne, uten å sjekke at `main` krever det. `main` krever det ikke, så PR-en ble flettet mens testene kjørte. | KI, da PR-en sto som flettet mens testene fortsatt kjørte | PR-en hadde bare loggfiler, og testene ble grønne etterpå. Feilen er forklart for Silje, og kravet om grønne tester er ført som #376. | `4c131a0`, #376 |
 | 2026-11-26 | Story 9.2: gjennomgangen (fire gjennomgåere) fant 35 funn. Rettet: siden ble blank når forelesningen ikke kunne lastes mens sammendraget kunne det, hvert tema ble et eget landemerke for skjermlesere, og rekkefølgen på kildefilene var ikke testet. | KI (bmad-build-auto, fire gjennomgåere) | Rettet før PR, med nye tester. 11 funn var feilaktige, og resten ble avvist med begrunnelse i spesifikasjonen. | `631eb38` |
 | 2026-11-26 | Story 9.2: implementeringsagenten laget «Les sammendrag» som fylt hovedknapp, selv om bare «Øv nå» skal være fylt på forelesningssiden. | KI, ved sammenligning av skjermbildene med beslutningene | Endret til omrissknapp, bygget på nytt og kjørte hele Playwright-suiten igjen. | `5e08fc9` |
 | 2026-11-26 | Story 9.2: implementeringsagenten skrev i rapporten at Docker-appen fortsatt kjørte. Det gjorde den ikke. | KI, ved sjekk med `docker ps` | Ingen endring trengtes. Appen ble stoppet etter hver bruk. | Denne økten |
