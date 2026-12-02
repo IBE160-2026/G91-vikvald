@@ -195,7 +195,7 @@ Kontrolleres for hånd av Silje ([#296](https://github.com/IBE160-2026/G91-vikva
 | Nettleser | Versjon | Dato | Commit | Hvem | Hvordan | Resultat |
 | --- | --- | --- | --- | --- | --- | --- |
 | Chrome | 158.0.8127.37 | 2026-11-23 | `c51bfa2` | KI (autonom kjøring) | `E2E_BROWSERS=chrome npx playwright test --project=chrome` | Bestått |
-| Edge | | | | | | |
+| Edge | – | – | – | – | – | Ikke testet. Valgt bort 02.12.2026, se [`beslutninger.md`](ki-prosess/beslutninger.md) |
 | Safari | | | | | | |
 
 ### SK-12: bare tastatur
