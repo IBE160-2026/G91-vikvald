@@ -49,11 +49,11 @@ Fullføre brukertesten fra 27.11, denne gangen med ekte innhold fra Gemini. Funn
 - **Gemini på 14 sider** fra kapittel 3 i *Principles of Marketing* (LibreTexts, CC BY-NC-SA 3.0): 30 flashcards på 22,0 s og 14 quizspørsmål på 23,7 s. Silje sjekket de fem første kortene mot kilden, og alle var riktige. Side 13 og 14 er mest kilder. Side 12 har fagtekst, men ga verken kort eller quizspørsmål.
 - **OpenStax kan ikke brukes med Gemini uten tillatelse.** Nettsidene til *Principles of Marketing* og *Principles of Economics 3e* sier at bøkene ikke kan legges inn i språkmodeller uten skriftlig tillatelse. KI hadde først sagt at det var greit. Sider fra begge bøkene ble sendt til Gemini i testen 05.11. LibreTexts-boka ble valgt i stedet. Silje søkte i den etter KI-forbud uten treff.
 - **Avtalt:** Edge (#297) droppes, og Safari (#298) tas senere.
+- Beslutningene, KI-korrigeringene og Edge-raden i testplanen er ført etter at Silje godkjente tekstene.
 - Ingen kode er endret.
 
 ### Åpne punkter
 - Rett funnene #381–#383, #385 og #386 sammen med #369–#373. Det sensor ser i demomodus, tas først. #384 bare hvis det blir tid.
-- Finn ny kilde eller tillatelse for stikkprøven (#299) og formeltesten (#300), og rett omtalen av OpenStax i dokumentene. `docs/kvalitet/README.md` oppgir også feil lisens (CC BY 4.0).
-- Før valget om Edge i testplanen og `beslutninger.md`, og lukk #297.
+- Finn ny kilde eller tillatelse for stikkprøven (#299) og formeltesten (#300), og rett omtalen av OpenStax i dokumentene. `docs/kvalitet/README.md` oppgir også feil lisens (CC BY 4.0). Ført som #387.
 - Gjør de manuelle kontrollene som gjenstår: bare tastatur (#295), 200 % zoom (#296), Safari (#298) og README fra ren kopi (#290).
 - Se etter om side 12 dekkes når SK-17 måles.
