@@ -26,3 +26,34 @@ Finne ut hva som gjenstår etter at alle 9 epicene er ferdige (bmad-help), og s�
 - Rette funnene #369–#373 samlet på en egen branch med PR, og føre dem i `docs/ki-prosess/korrigeringer.md`. Beslutningen om rettslig grunnlag for personvern skal i `beslutninger.md`.
 - Teste resten av appen: en hel flashcard-økt og en hel quiz, modellkort, fritekst, opplasting av egne notater med Gemini, rette og slette, konto og mobil.
 - Appen bruker Gemini lokalt nå. Sett `LLM_PROVIDER=mock` i `.env` før rettelsene i #369 og #372 sjekkes, siden de bare gjelder demomodus.
+
+## 2026-12-02 kl. 17:37 — Silje Krokdal Vikvald
+
+### Oppgave
+Fullføre brukertesten fra 27.11, denne gangen med ekte innhold fra Gemini. Funnene skulle bli GitHub-issues som Silje godkjente ett for ett.
+
+### Plan
+- Starte appen med de samme dataene og `gemini-3.5-flash`, og la Silje gå gjennom funksjonene.
+- KI sjekket kode og lokal database for å finne årsaken til hvert funn. Silje vurderte innholdet.
+
+### Resultat
+- **Testet av Silje uten feil:** quiz, redigere og slette flashcards (også avbryte), modellkort med endring av huskeregel, kontosiden (tallene stemte, og alt var der etter avbrutt sletting) og smalt vindu.
+- **Nye issues:**
+  - #381: «Kunne ikke» på det siste kortet ser ut som det ikke virker. Koden følger FR-25, men sier ikke fra.
+  - #382: fritekst ble lagret med kontrolltegn i stedet for æ, ø og å i én jobb (fire spørsmål). Ny generering ga fem uten feil.
+  - #383: «Inneholder formel» vises på sider uten formler. Bekreftet på side med figur og side med tabell.
+  - #384: forbedring av fritekst («Jeg vet ikke» og en påminnelse ved korte svar). Lav prioritet.
+  - #385: det riktige quizsvaret er lengst i 8 av 14 spørsmål (57 %, målet i SK-15 er høyst 35 %).
+  - #386: Gemini bruker både «kondisjonering» og «betinging» når notatene er på engelsk.
+- **Kommentarer:** #372 (etiketten «FORKLAR BEGREPET» på begrepskort) og #373 (tydeligere vilkår om materiale fra andre).
+- **Gemini på 14 sider** fra kapittel 3 i *Principles of Marketing* (LibreTexts, CC BY-NC-SA 3.0): 30 flashcards på 22,0 s og 14 quizspørsmål på 23,7 s. Silje sjekket de fem første kortene mot kilden, og alle var riktige. Side 13 og 14 er mest kilder. Side 12 har fagtekst, men ga verken kort eller quizspørsmål.
+- **OpenStax kan ikke brukes med Gemini uten tillatelse.** Nettsidene til *Principles of Marketing* og *Principles of Economics 3e* sier at bøkene ikke kan legges inn i språkmodeller uten skriftlig tillatelse. KI hadde først sagt at det var greit. Sider fra begge bøkene ble sendt til Gemini i testen 05.11. LibreTexts-boka ble valgt i stedet. Silje søkte i den etter KI-forbud uten treff.
+- **Avtalt:** Edge (#297) droppes, og Safari (#298) tas senere.
+- Ingen kode er endret.
+
+### Åpne punkter
+- Rett funnene #381–#383, #385 og #386 sammen med #369–#373. Det sensor ser i demomodus, tas først. #384 bare hvis det blir tid.
+- Finn ny kilde eller tillatelse for stikkprøven (#299) og formeltesten (#300), og rett omtalen av OpenStax i dokumentene. `docs/kvalitet/README.md` oppgir også feil lisens (CC BY 4.0).
+- Før valget om Edge i testplanen og `beslutninger.md`, og lukk #297.
+- Gjør de manuelle kontrollene som gjenstår: bare tastatur (#295), 200 % zoom (#296), Safari (#298) og README fra ren kopi (#290).
+- Se etter om side 12 dekkes når SK-17 måles.
