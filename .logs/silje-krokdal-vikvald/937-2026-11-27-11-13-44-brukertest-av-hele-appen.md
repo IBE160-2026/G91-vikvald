@@ -51,9 +51,12 @@ Fullføre brukertesten fra 27.11, denne gangen med ekte innhold fra Gemini. Funn
 - **Avtalt:** Edge (#297) droppes, og Safari (#298) tas senere.
 - Beslutningene, KI-korrigeringene og Edge-raden i testplanen er ført etter at Silje godkjente tekstene.
 - Ingen kode er endret.
+- Tidsplanen fram til levering 13.12 ligger i `docs/tidsplan.md`. Den er veiledende. Stikkprøven (#299) er redusert til 25 kort og 10 quizspørsmål, med mulighet for å utvide.
+- Plassholdernotatene i demomodus (#13) er skrevet av KI. Det er ikke dokumentert at OpenStax-boka de krediterer, ble brukt.
 
 ### Åpne punkter
 - Rett funnene #381–#383, #385 og #386 sammen med #369–#373. Det sensor ser i demomodus, tas først. #384 bare hvis det blir tid.
 - Finn ny kilde eller tillatelse for stikkprøven (#299) og formeltesten (#300), og rett omtalen av OpenStax i dokumentene. `docs/kvalitet/README.md` oppgir også feil lisens (CC BY 4.0). Ført som #387.
 - Gjør de manuelle kontrollene som gjenstår: bare tastatur (#295), 200 % zoom (#296), Safari (#298) og README fra ren kopi (#290).
 - Se etter om side 12 dekkes når SK-17 måles.
+- Skriv eksempelnotatene på nytt med egne ord og riktige kilder før #372 rettes (#13).
