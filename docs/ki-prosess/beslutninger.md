@@ -4,6 +4,7 @@ Viktige valg med begrunnelse. Nyeste først.
 
 | Dato | Beslutning | Begrunnelse | Spor |
 |---|---|---|---|
+| 2026-12-02 | Stikkprøven reduseres til 25 flashcards og 10 quizspørsmål, med mulighet for å utvide til 50 og 20. Avvik fra SK-13 til SK-15. Om den utvides, avgjøres av om det er tid, og det bestemmes før tallene regnes ut. Utvides den, telles alle vurderte kort og spørsmål med. | Tiden fram til innlevering 15. desember. Resultatet er mindre sikkert med 25 kort, og det skal stå i `docs/kvalitet/README.md` og rapporten. | #299 |
 | 2026-12-02 | Edge testes ikke. Avvik fra NFR-15. Safari tas senere. | Edge bygger på samme motor som Chrome, og kjerneflyten er bestått i Chrome. Tiden brukes heller på feilene fra brukertesten. Safari har en annen motor. | #297, #298 |
 | 2026-12-02 | Begrepskort får etiketten «FORKLAR BEGREPET». | «SPØRSMÅL» over ett ord så ut som en feil. «FLASHCARD» på alle kort ble valgt bort, fordi det ikke sier hva studenten skal gjøre. | #372 |
 | 2026-12-02 | Fritekst får «Jeg vet ikke» og en påminnelse, ikke et minstekrav til antall ord. Bygges bare hvis det blir tid. | Riktige svar kan være korte, og et minstekrav er lett å lure. | #384 |
