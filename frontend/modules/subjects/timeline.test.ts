@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { monthLabels, thinLabels, timelineLayout, type TimelineSubjectInput } from "./timeline";
+import { monthLabels, thinLabels, timeLeftPosition, timelineLayout, type TimelineSubjectInput } from "./timeline";
 
 // Tuesday 10.11.2026 at noon, local time, as in mockup 02.
 const TODAY = new Date(2026, 10, 10, 12);
@@ -105,6 +105,16 @@ describe("semesterlinja: linja og stasjonene", () => {
     expect(layout.months.map((month) => month.long)).toEqual(["NOV", "DES"]);
   });
 
+  it("#370: når første forelesning er etter eksamen, er linja stiplet fra i dag til eksamen", () => {
+    const layout = timelineLayout(
+      [{ id: "a", exam_date: "2026-12-04", lectures: [{ id: "l1", date: "2026-12-16", practiced: false }] }],
+      TODAY,
+    );
+    const [row] = layout.rows;
+    expect(row.solid).toBeNull();
+    expect(row.dashed).toEqual([layout.todayX, row.examX]);
+  });
+
   it("FR-57: eksamen i dag gir ingen stiplet del", () => {
     const layout = timelineLayout([{ ...MARKETING, exam_date: "2026-11-10" }], TODAY);
     const [row] = layout.rows;
@@ -151,5 +161,27 @@ describe("semesterlinja: etiketter som ville overlappe", () => {
     // About 30 days of 102 on 110 px is about 33 px per month.
     expect(monthLabels(months, 110)).toEqual(["S", "O", "N", "D"]);
     expect(monthLabels(months, 800)).toEqual(["SEP", "OKT", "NOV", "DES"]);
+  });
+
+  it("#370: den siste måneden kortes ikke av alene, for den har plass etter linja", () => {
+    const months = timelineLayout([{ ...MARKETING, exam_date: "2026-12-01" }], TODAY).months;
+    // December is 8 of 99 days, about 24 px on 300 px; the others are over 80 px.
+    expect(monthLabels(months, 300)).toEqual(["SEP", "OKT", "NOV", "DES"]);
+  });
+
+  it("#370: «N uker igjen» står midt mellom i dag og eksamensteksten, og skjules når det ikke er plass", () => {
+    // 500 px: today at 200, the exam at 400 with its text from 372.
+    expect(timeLeftPosition([0.4, 0.8], [], 500)! * 500).toBeCloseTo((200 + 372) / 2);
+    // The stretch is 115 and 117 px.
+    expect(timeLeftPosition([0.57, 0.8], [], 500)).toBeNull();
+    expect(timeLeftPosition([0.566, 0.8], [], 500)).not.toBeNull();
+  });
+
+  it("#370: «N uker igjen» står etter den siste stasjonsteksten før eksamen, aldri oppå den", () => {
+    // 1000 px: today at 200, a labelled station at 500 (its text to 518), the exam at 800.
+    expect(timeLeftPosition([0.2, 0.8], [0.1, 0.5], 1000)! * 1000).toBeCloseTo((518 + 772) / 2);
+    // A station close to the exam leaves no room; one after the exam does not matter.
+    expect(timeLeftPosition([0.2, 0.8], [0.7], 1000)).toBeNull();
+    expect(timeLeftPosition([0.2, 0.8], [0.9], 1000)! * 1000).toBeCloseTo((200 + 772) / 2);
   });
 });

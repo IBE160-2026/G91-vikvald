@@ -220,6 +220,27 @@ test.describe("Semesterlinja (story 5.5)", () => {
     await expect(graphic(page).getByText("I dag 10.11", { exact: true })).toBeVisible();
   });
 
+  test("#370: et langt navn kortes av og holder seg innenfor kortet på 640 px, og datoen står", async ({ page }) => {
+    await page.setViewportSize({ width: 640, height: 900 });
+    const { marketing } = await twoSubjects(page);
+    const created = await page.request.post(`/api/subjects/${marketing}/lectures`, {
+      data: { name: "Uke 36: " + "Markedsføring og forbrukeratferd ".repeat(3).trim(), date: "2026-09-01" },
+    });
+    expect(created.status()).toBe(201);
+    await page.clock.setSystemTime(TODAY);
+    await page.goto(`/forelesninger/${(await created.json()).id}`);
+    const label = graphic(page).locator('[data-part="current-label"]');
+    await expect(label).toBeVisible();
+    const card = (await timeline(page).boundingBox())!;
+    const inside = (box: { x: number; width: number }) =>
+      box.x >= card.x && box.x + box.width <= card.x + card.width;
+    await expect.poll(async () => inside((await label.boundingBox())!)).toBe(true);
+    const date = label.locator("span").last();
+    await expect(date).toHaveText("· 01.09");
+    expect(inside((await date.boundingBox())!)).toBe(true);
+    await expectNoHorizontalScroll(page);
+  });
+
   for (const width of [1280, 768]) {
     test(`UX-DR11: ingen vannrett rulling, «I dag» og eksamen synes, Tab går forbi linja, og ingen axe-brudd på 02, 03 og 04, ${width} px`, async ({
       page,

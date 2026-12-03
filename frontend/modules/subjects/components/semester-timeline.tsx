@@ -14,7 +14,7 @@ import { OVERVIEW_QUERY_KEY, fetchOverview } from "@/modules/practice/api";
 import type { OverviewSubject } from "@/modules/practice/types";
 
 import { lectureCountLabel } from "../format";
-import { monthLabels, thinLabels, timelineLayout, type TimelineRow, type TimelineStation } from "../timeline";
+import { monthLabels, thinLabels, timeLeftPosition, timelineLayout, type TimelineRow, type TimelineStation } from "../timeline";
 
 // The semester line (`semester-timeline`, story 5.5, FR-57, SK-22, UX-DR11, E4,
 // E6, mockups 02-04): a white card with the h2 «Semesterlinje», the legend, and
@@ -49,11 +49,6 @@ const WEEK_Y = 44;
 const DATE_Y = 60;
 // The smallest gap between two labels under the stations, in px.
 const LABEL_GAP_PX = 40;
-// «3 uker igjen»: the narrowest dashed part it fits under (beside «Eksamen»), how
-// far it is moved away from «Eksamen», and its distance to a station's label.
-const TIME_LEFT_MIN_PX = 116;
-const TIME_LEFT_SHIFT_PX = 14;
-const TIME_LEFT_GAP_PX = 64;
 // Labels under the line have a white edge, so the «I dag» pin never runs through them.
 const LABEL_EDGE = { stroke: "var(--color-surface)", strokeWidth: 4, paintOrder: "stroke" } as const;
 
@@ -282,21 +277,6 @@ function centredOnTrack(x: number, widthPx: number | undefined): string {
   return `translateX(min(max(-50%, ${toStart}), calc(${toEnd} - 100%)))`;
 }
 
-function middle([from, to]: [number, number]): number {
-  return (from + to) / 2;
-}
-
-// Whether «3 uker igjen» has room under the dashed part, beside «Eksamen» and the
-// station labels shown. Without a measured width (jsdom) it is always shown.
-function timeLeftFits(dashed: [number, number], labelledXs: number[], widthPx: number | undefined): boolean {
-  if (!widthPx) return true;
-  const center = middle(dashed) * widthPx - TIME_LEFT_SHIFT_PX;
-  return (
-    (dashed[1] - dashed[0]) * widthPx >= TIME_LEFT_MIN_PX &&
-    labelledXs.every((x) => Math.abs(x * widthPx - center) >= TIME_LEFT_GAP_PX)
-  );
-}
-
 function SubjectRow({
   subject,
   row,
@@ -324,7 +304,7 @@ function SubjectRow({
   const shown = showLabels ? thinLabels(row.stations.map((station) => station.x), trackWidth, LABEL_GAP_PX, [row.examX]) : [];
   const timeLeft = timeLeftText(subject.exam_date, today);
   const labelledXs = row.stations.filter((_, index) => showLabels && shown[index]).map((station) => station.x);
-  const timeLeftX = timeLeft && row.dashed && timeLeftFits(row.dashed, labelledXs, trackWidth) ? middle(row.dashed) : null;
+  const timeLeftX = timeLeft && row.dashed ? timeLeftPosition(row.dashed, labelledXs, trackWidth) : null;
   const lectureCount =
     subject.lectures.length === 0 ? "Ingen forelesninger ennå" : lectureCountLabel(subject.lectures.length);
 
@@ -407,7 +387,6 @@ function SubjectRow({
             <text
               data-part="time-left"
               x={percent(timeLeftX)}
-              dx={-TIME_LEFT_SHIFT_PX}
               y={WEEK_Y}
               textAnchor="middle"
               className="fill-ink text-caption"
@@ -467,10 +446,10 @@ function Station({
       />
       {label ? (
         <>
-          <text x={x} y={WEEK_Y} textAnchor="middle" className="fill-ink text-caption font-semibold">
+          <text x={x} y={WEEK_Y} textAnchor="middle" className="fill-ink text-caption font-semibold" {...LABEL_EDGE}>
             {station.week}
           </text>
-          <text x={x} y={DATE_Y} textAnchor="middle" className="fill-ink-muted text-caption">
+          <text x={x} y={DATE_Y} textAnchor="middle" className="fill-ink-muted text-caption" {...LABEL_EDGE}>
             {station.dayMonth}
           </text>
         </>

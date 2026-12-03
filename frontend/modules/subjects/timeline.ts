@@ -144,8 +144,8 @@ function segments(
     // The exam has passed: the whole line is solid (no line without lectures).
     return { solid: firstX === null ? null : ordered(firstX, examX), dashed: null };
   }
-  if (firstX === null) {
-    // No lectures (E6): only the time left, dashed from today to the exam.
+  if (firstX === null || firstX > examX) {
+    // No lectures (E6), or none before the exam (#370): only the time left, dashed from today to the exam.
     return { solid: null, dashed: daysLeft === 0 ? null : [todayX, examX] };
   }
   if (firstX > todayX) {
@@ -179,10 +179,35 @@ export function thinLabels(
   });
 }
 
+// Where «3 uker igjen» stands under the dashed part (#370): in the middle of the
+// free stretch from today (or the last station label before the exam) to the text
+// «Eksamen», or null when there is no room. Without a measured width (jsdom, the
+// first drawing) it stands in the middle of the dashed part.
+const EXAM_LABEL_HALF_PX = 28;
+const STATION_LABEL_HALF_PX = 18;
+// The text (about 74 px) with 7 px of air on each side.
+const TIME_LEFT_WIDTH_PX = 88;
+
+export function timeLeftPosition(
+  dashed: [number, number],
+  labelledXs: number[],
+  widthPx: number | undefined,
+): number | null {
+  const [fromX, examX] = dashed;
+  if (!widthPx) return (fromX + examX) / 2;
+  const labelEnds = labelledXs.filter((x) => x < examX).map((x) => x * widthPx + STATION_LABEL_HALF_PX);
+  const from = Math.max(fromX * widthPx, ...labelEnds);
+  const to = examX * widthPx - EXAM_LABEL_HALF_PX;
+  return to - from >= TIME_LEFT_WIDTH_PX ? (from + to) / 2 / widthPx : null;
+}
+
 // The month labels: the short label (first letter) when the month is narrower
-// than `minWidthPx`. Without a measured width every label is long.
+// than `minWidthPx`. The last month is cut short after the exam (#370) and has
+// free space after it, so it is shortened only together with another month.
+// Without a measured width every label is long.
 export function monthLabels(months: TimelineMonth[], widthPx: number | undefined, minWidthPx = 36): string[] {
-  return months.map((month) =>
-    widthPx && (month.end - month.start) * widthPx < minWidthPx ? month.short : month.long,
-  );
+  const narrow = months.map((month) => Boolean(widthPx) && (month.end - month.start) * widthPx! < minWidthPx);
+  const last = months.length - 1;
+  narrow[last] = narrow[last] && narrow.slice(0, last).some(Boolean);
+  return months.map((month, index) => (narrow[index] ? month.short : month.long));
 }
