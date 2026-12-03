@@ -2,7 +2,7 @@
 title: 'Funn #383: teksten på formelmerket skal stemme også uten formel'
 type: 'bugfix'
 created: '2026-12-03'
-status: 'in-review'
+status: 'done'
 route: 'oneshot'
 review_loop_iteration: 0
 ---
@@ -31,3 +31,7 @@ Uavhengig gjennomgang av en egen KI-agent 03.12.2026: én reell bieffekt og tre 
 Rettet:
 1. Den lengre teksten presset spørsmålet sammen i listene over kort og quizspørsmål studenten ikke kunne, særlig på smale skjermer. Merket og kilden står nå på en egen rad under spørsmålet. En ny nettlesertest sjekker det i 768, 1024 og 1280 px. Den feilet før rettelsen.
 2. Gammel ordlyd i `EXPERIENCE.md` og `epic-6-context.md`, og en lang kommentarlinje.
+
+## Godkjenning
+
+Silje prøvde endringen 03.12.2026 og godkjente fletting.
