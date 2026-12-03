@@ -2,7 +2,7 @@
 title: 'Funn #381: si fra når det siste kortet kommer igjen'
 type: 'bugfix'
 created: '2026-12-03'
-status: 'in-review'
+status: 'done'
 route: 'oneshot'
 review_loop_iteration: 0
 context: []
@@ -25,3 +25,4 @@ context: []
 - Området rundt er en fast `aria-live="polite"`, ikke `role="status"`, fordi siden alt har ett statusfelt for «Økten er ferdig».
 - Ny test i `flashcard-session-page.test.tsx`. Den feilet før endringen. Vitest: 1087 grønne. `tsc`: rent.
 - Playwright mot en egen kopi i demomodus: 27 grønne i de fire filene for flashcard-økten, med axe på siden med beskjeden. Sett på i 1280 og 400 px. Hele Playwright-suiten er ikke kjørt.
+- Silje prøvde rettelsen 03.12.2026, og den virker. Hun valgte at denne lille endringen ikke trenger en uavhengig KI-gjennomgang.
