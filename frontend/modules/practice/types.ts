@@ -18,7 +18,7 @@ type CardBase = {
 };
 
 // A question/answer card ("qa") or a term/explanation card ("concept"); both
-// are shown the same way. The API sends points and mnemonic as null.
+// are shown the same way apart from the overline. The API sends points and mnemonic as null.
 export type PlainFlashcard = CardBase & {
   kind: "qa" | "concept";
   back: string;

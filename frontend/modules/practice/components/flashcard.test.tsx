@@ -54,6 +54,26 @@ describe("Flashcard", () => {
     expect(known.dataset.size).toBe("lg");
   });
 
+  it("#372: et begrepskort har FORKLAR BEGREPET over begrepet, før og etter at det er snudd", () => {
+    render(<Harness card={{ ...CARD, kind: "concept", front: "Begjær" }} />);
+    expect(screen.getByText("FORKLAR BEGREPET").nextElementSibling?.textContent).toBe("Begjær");
+    expect(screen.queryByText("SPØRSMÅL")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Snu kortet" }));
+    expect(screen.getByText("FORKLAR BEGREPET")).toBeTruthy();
+    expect(screen.getByText("SVAR")).toBeTruthy();
+  });
+
+  it("#372: et spørsmålskort uten spørsmålstegn beholder SPØRSMÅL", () => {
+    render(<Harness card={{ ...CARD, kind: "qa", front: "Drøft verdien av en merkevare." }} />);
+    expect(screen.getByText("SPØRSMÅL")).toBeTruthy();
+  });
+
+  it("#372: et begrepskort som er rettet til et spørsmål, har SPØRSMÅL", () => {
+    render(<Harness card={{ ...CARD, kind: "concept", front: "Hva er begjær? " }} />);
+    expect(screen.getByText("SPØRSMÅL")).toBeTruthy();
+    expect(screen.queryByText("FORKLAR BEGREPET")).toBeNull();
+  });
+
   it("FR-20: «Snu kortet» viser SVAR, svaret og kilden, og fokus går til «Kunne»", () => {
     const onMark = vi.fn();
     render(<Harness onMark={onMark} />);
@@ -159,6 +179,7 @@ describe("Flashcard", () => {
       const { container } = render(<Harness card={MODEL} />);
       expect(container.querySelector("ol")).toBeNull();
       expect(screen.queryByText("Huskeregel:")).toBeNull();
+      expect(screen.getByText("SPØRSMÅL")).toBeTruthy();
       fireEvent.click(screen.getByRole("button", { name: "Snu kortet" }));
       expect(screen.getByText("SVAR")).toBeTruthy();
       expect(container.querySelectorAll("ol > li")).toHaveLength(4);

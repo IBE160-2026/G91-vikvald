@@ -394,7 +394,7 @@ Hierarkiet kommer fra størrelse, vekt og farge, ikke fra flere skrifttyper. Sto
 | Etikett | `{typography.label}` | Feltetiketter, knappetekst |
 | Metatekst | `{typography.meta}`, `{typography.meta-strong}` | «12 sider · lastet opp 11.09», toppfeltet |
 | Kilde | `{typography.caption}` | Kildelenken, tall i menyen |
-| Overlinje | `{typography.overline}` | EMNER, ØKT, SPØRSMÅL, SVAR, NESTE Å ØVE PÅ, månedene på linjen. Versaler |
+| Overlinje | `{typography.overline}` | EMNER, ØKT, SPØRSMÅL, FORKLAR BEGREPET, SVAR, NESTE Å ØVE PÅ, månedene på linjen. Versaler |
 | Tast | `{typography.kbd}` | Tastene i hurtigtasthint |
 
 Regler:
@@ -491,7 +491,7 @@ Tre vanlige stiler og én for fare. Høyde 40 px (48 px under øving), hjørner 
 
 ### Øving
 
-- **Flashcard** (`flashcard`): hvitt kort, 768 px bredt, `{rounded.xl}` og `float`-skygge. Overlinjen SPØRSMÅL og spørsmålet i `{typography.card-question}`, en hårlinje, overlinjen SVAR og svaret i `{typography.card-answer}`. Nederst kildelenken. Under kortet: «Kunne ikke» (omriss) og «Kunne» (hovedknapp), like brede (208 px), og hurtigtasthint under. Skisse: [07](mockups/07-flashcard.svg).
+- **Flashcard** (`flashcard`): hvitt kort, 768 px bredt, `{rounded.xl}` og `float`-skygge. Overlinjen SPØRSMÅL (FORKLAR BEGREPET på begrepskort) og spørsmålet i `{typography.card-question}`, en hårlinje, overlinjen SVAR og svaret i `{typography.card-answer}`. Nederst kildelenken. Under kortet: «Kunne ikke» (omriss) og «Kunne» (hovedknapp), like brede (208 px), og hurtigtasthint under. Skisse: [07](mockups/07-flashcard.svg).
 - **Modellkort** (`model-card`): samme kort. Svaret viser punktene som rader med en bokstavboks foran hvert (A, I, D, A) bundet sammen av en tynn loddrett linje, det engelske ordet i 600 og den norske oversettelsen i parentes. Under står huskeregelen på merknadsflaten. Nederst kilden og tekstknappen «Endre huskeregel» med blyant. Skisse: [11](mockups/11-modellkort.svg).
 - **Svaralternativ** (`quiz-option`): rad på 62 px med bokstavboks (A–D) og tekst. Etter bekreftet svar: riktig alternativ får grønn tone, grønn kant og «✓ Riktig svar» til høyre. Feil valgt alternativ får rød tone, rød kant og «✗ Ditt svar». De andre står uendret. Skisse: [09](mockups/09-quiz.svg).
 - **Forklaringskort** (`explanation-card`): hvitt kort under alternativene med «Forklaring», brødtekst og kilde med forelesning og emneprikk.

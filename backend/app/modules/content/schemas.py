@@ -31,7 +31,7 @@ class FlashcardSource(BaseModel):
 
 class FlashcardOut(BaseModel):
     id: uuid.UUID
-    # "qa" or "concept" (both are shown the same way), or "model" (FR-42),
+    # "qa" or "concept" (shown the same way, with different overlines), or "model" (FR-42),
     # shown with its points and mnemonic in the same session.
     kind: Literal["qa", "concept", "model"]
     front: str
