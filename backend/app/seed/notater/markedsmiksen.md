@@ -8,7 +8,7 @@ Markedsføring er aktiviteten, institusjonene og prosessene for å skape, kommun
 
 # Markedsmiksen
 Markedsføringskomponentene omtales tradisjonelt som de fire P-ene.
-Markedsmiksen er en miks av disse fire komponentene i en markedsføringsplan.
+Markedsmiksen er en miks av de fire P-ene i en markedsføringsplan.
 De fire P-ene:
 • Produkt: varer og tjenester.
 • Påvirkning: kommunikasjon.

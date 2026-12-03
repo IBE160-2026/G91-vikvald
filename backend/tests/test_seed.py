@@ -495,7 +495,7 @@ def test_nfr3_note_pdf_text_matches_source(name: str) -> None:
 
 def test_nfr3_notes_licence_file() -> None:
     licence = (NOTES_DIR / "LISENS.md").read_text(encoding="utf-8")
-    for part in ("CC BY-NC-SA 4.0", "OpenStax", "Principles of Marketing", OPENSTAX_URL, "PLASSHOLDER", "#13"):
+    for part in ("CC BY-NC-SA 3.0", "LibreTexts", "CC BY-NC-SA 4.0", "OpenStax", "Principles of Marketing", OPENSTAX_URL, "PLASSHOLDER", "#13"):
         assert part in licence
 
 
