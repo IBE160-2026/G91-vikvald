@@ -27,7 +27,7 @@ function Harness({ card = CARD, onMark = vi.fn<(mark: Mark) => void>(), showHint
 function expectFlagRightAboveSource(root: ParentNode) {
   const flag = root.querySelector("[data-slot='formula-flag']");
   expect(flag).not.toBeNull();
-  expect(flag!.textContent).toBe("Inneholder formel – sjekk mot kilden");
+  expect(flag!.textContent).toBe("Siden kan ha formel, figur eller tabell – sjekk mot kilden");
   expect(flag!.nextElementSibling?.getAttribute("data-slot")).toBe("source-link");
 }
 

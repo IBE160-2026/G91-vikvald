@@ -355,7 +355,7 @@ export function sidebarLecture(page: Page, name: string): Locator {
 }
 
 // The formula flag (story 6.3, FR-41, UX-DR37), word for word.
-export const FORMULA_FLAG_TEXT = "Inneholder formel – sjekk mot kilden";
+export const FORMULA_FLAG_TEXT = "Siden kan ha formel, figur eller tabell – sjekk mot kilden";
 
 // The formula flag inside `scope` (a card, an explanation or a missed-list row).
 export function formulaFlag(scope: Locator): Locator {

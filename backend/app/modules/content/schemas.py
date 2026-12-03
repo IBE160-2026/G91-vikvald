@@ -41,7 +41,7 @@ class FlashcardOut(BaseModel):
     points: list[str] | None = None
     # Model cards only: the mnemonic, or None when the card has none (FR-44).
     mnemonic: str | None = None
-    # Shown as «Inneholder formel – sjekk mot kilden» above the source (FR-41).
+    # Shown as «Siden kan ha formel, figur eller tabell – sjekk mot kilden» above the source (FR-41).
     formula_flag: bool = False
     source: FlashcardSource
 

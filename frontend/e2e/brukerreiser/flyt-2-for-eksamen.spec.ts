@@ -52,7 +52,7 @@ import {
 // «Margin er forskjellen mellom pris og kostnad.» on page 5 of prising.pdf
 // also has a formula drawn as vector curves (Margin = pris - kostnad). The
 // backend marks that page needs_image at upload, so the card and the quiz
-// question from it carry «Inneholder formel – sjekk mot kilden» (story 6.3),
+// question from it carry «Siden kan ha formel, figur eller tabell – sjekk mot kilden» (story 6.3),
 // in demo mode too. That is the error path with the formula flag.
 // Step 4 has a model card (epic 7): merkevare.pdf has the list «AIDA-modellen»
 // on page 6, and the mock model makes one model card from it, «Forklar
@@ -798,7 +798,7 @@ test.describe("UJ-2 / flyt 2: Klara før eksamen", () => {
     await expectNoAxeViolations(page);
   });
 
-  test("Feilvei (formelmerke) – FR-40, FR-41, UX-DR37: et kort er merket «Inneholder formel – sjekk mot kilden», og hun slår opp i PDF-en på siden som står i kilden", async () => {
+  test("Feilvei (formelmerke) – FR-40, FR-41, UX-DR37: et kort er merket «Siden kan ha formel, figur eller tabell – sjekk mot kilden», og hun slår opp i PDF-en på siden som står i kilden", async () => {
     await sidebarLecture(page, FORMULA.lecture).click();
     await expect(page).toHaveURL(`/forelesninger/${lectureIds.get(FORMULA.lecture)}`);
     await expect(page.locator("main h1")).toHaveText(FORMULA.lecture);
@@ -817,7 +817,7 @@ test.describe("UJ-2 / flyt 2: Klara før eksamen", () => {
       if (question === FORMULA.front) {
         // The flag stands directly above the source, which names the page to look up.
         await expectFormulaFlagAboveSource(card, FORMULA_SOURCE);
-        await expect(formulaFlag(card).getByText("Inneholder formel – sjekk mot kilden")).toBeVisible();
+        await expect(formulaFlag(card).getByText("Siden kan ha formel, figur eller tabell – sjekk mot kilden")).toBeVisible();
         await expectNoAxeViolations(page);
         await page.keyboard.press("1");
       } else {

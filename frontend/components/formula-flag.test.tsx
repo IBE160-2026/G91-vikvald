@@ -7,9 +7,9 @@ import { FormulaFlag } from "./formula-flag";
 afterEach(cleanup);
 
 describe("FormulaFlag", () => {
-  it("FR-41: viser «Inneholder formel – sjekk mot kilden» som tekst på merknadsflaten med infoikon", () => {
+  it("FR-41: viser «Siden kan ha formel, figur eller tabell – sjekk mot kilden» som tekst på merknadsflaten med infoikon", () => {
     const { container } = render(<FormulaFlag flagged />);
-    expect(screen.getByText("Inneholder formel – sjekk mot kilden")).toBeTruthy();
+    expect(screen.getByText("Siden kan ha formel, figur eller tabell – sjekk mot kilden")).toBeTruthy();
     const surface = container.querySelector('[data-slot="formula-flag"] [data-slot="note-surface"]')!;
     expect(surface.className).toContain("bg-surface-note");
     const icon = surface.querySelector("svg")!;
@@ -29,6 +29,6 @@ describe("FormulaFlag", () => {
     const { container } = render(<FormulaFlag flagged={false} />);
     expect(container.innerHTML).toBe("");
     render(<FormulaFlag flagged={undefined} />);
-    expect(screen.queryByText("Inneholder formel – sjekk mot kilden")).toBeNull();
+    expect(screen.queryByText("Siden kan ha formel, figur eller tabell – sjekk mot kilden")).toBeNull();
   });
 });

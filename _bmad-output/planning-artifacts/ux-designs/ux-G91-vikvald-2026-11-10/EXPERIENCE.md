@@ -91,7 +91,7 @@ Prinsipper:
 | «Ikke øvd ennå», «Ingen ennå», «Ikke laget» | «Du har ikke gjort noe her» |
 | «✓ Økten er ferdig og lagret» | «Gratulerer, økten er fullført!» |
 | «Sammendraget er laget av en språkmodell. Sjekk viktige punkter mot kilden.» | Å skjule at innholdet er laget av KI |
-| «Inneholder formel – sjekk mot kilden» (FR-41, ordrett) | Egne varianter av denne teksten |
+| «Siden kan ha formel, figur eller tabell – sjekk mot kilden» (FR-41, ordrett) | Egne varianter av denne teksten |
 
 ### Meldinger som ikke er skissert
 
@@ -174,7 +174,7 @@ Oppførsel. Visuelt utseende står i DESIGN.md, «Komponenter». Navnene er de s
 | Fritekst før modellsvar | 12 | Tekstfeltet er åpent. Modellsvar og selvvurdering er skjult. Ikke skissert. |
 | Nytt sammendrag | 13 | «Lag nytt sammendrag» starter en jobb. Det gamle sammendraget står til det nye er ferdig, og blir så erstattet (FR-55). [ASSUMPTION] |
 | Økt ferdig | 08, 10 | Øktpanelet er fullt. Innholdet viser resultatet. Økten lagres med dato, type (flashcards, quiz eller fritekst; modellkort er flashcards), omfang (én forelesning eller hele emnet) og poengsum. Enkeltsvar og markeringer lagres ikke (FR-56). |
-| Innhold med formel | Kort, quiz, fritekst, sammendrag | Merket «Inneholder formel – sjekk mot kilden» (FR-41). Ikke skissert. |
+| Innhold med formel | Kort, quiz, fritekst, sammendrag | Merket «Siden kan ha formel, figur eller tabell – sjekk mot kilden» (FR-41). Ikke skissert. |
 | Innloggingsfeil | 01 | Feltet får feilkant og tekst under, og fokus flyttes til feltet (skisse 01). |
 | Konto | 15 | Passord-raden viser bare «Lagret kryptert, aldri i klartekst» (NFR-7). Det finnes ingen endring av e-post eller passord. |
 | Demomodus | 15 | Demomerket vises. Språkmodell-raden sier «Testmodell i demomodus (ellers Google, i EU)». |
@@ -287,7 +287,7 @@ Tre uker før eksamen har Klara lastet opp notater fra alle forelesningene i Mar
 **Feilveier:**
 
 - Et kort er faglig feil. Hun sjekker kilden og trykker «Slett» eller «Rediger» i bunnfeltet på kortet (FR-27, FR-37).
-- Et kort er merket «Inneholder formel – sjekk mot kilden». Hun slår opp i PDF-en på siden som står i kilden (FR-41).
+- Et kort er merket «Siden kan ha formel, figur eller tabell – sjekk mot kilden». Hun slår opp i PDF-en på siden som står i kilden (FR-41).
 - Hun avslutter en økt halvveis med Esc. Resultatet for det hun har gjort, vises og lagres.
 
 ### Flyt 3 — Klara rydder i filene (FR-12, FR-13)

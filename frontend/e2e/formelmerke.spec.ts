@@ -4,11 +4,11 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { makePdf } from "./pdf";
 
 // Story 6.3: a page with a formula drawn as vector curves gets needs_image at
-// upload (FR-40), and what is made from it carries «Inneholder formel – sjekk
+// upload (FR-40), and what is made from it carries «Siden kan ha formel, figur eller tabell – sjekk
 // mot kilden» directly above the source (FR-41), in demo mode too.
 
 const PASSWORD = "hemmelig1";
-const FLAG_TEXT = "Inneholder formel – sjekk mot kilden";
+const FLAG_TEXT = "Siden kan ha formel, figur eller tabell – sjekk mot kilden";
 const LETTERS = ["a", "b", "c", "d"] as const;
 // One definition per page (ASCII only); page 1 also has the drawn formula.
 const PAGES = [

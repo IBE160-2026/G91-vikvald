@@ -50,7 +50,7 @@ SK-13, SK-14 og andelen quizspørsmål med nøyaktig ett riktig alternativ regne
 
 CSV-en har kolonnene `innhold`, `kilde`, `vurdering` og `kommentar`, skilt med komma. Åpne den i Excel med **Data → Fra tekst/CSV**, velg filopprinnelse **UTF-8** og skilletegn **komma**. Dobbeltklikker du på fila i Excel med norske innstillinger, kan alt havne i én kolonne. Numbers åpner den direkte. Excel med norske innstillinger lagrer CSV med semikolon (`;`). Det går fint: `summary` leser både komma og semikolon.
 
-- **innhold** begynner med «Flashcard:» eller «Quiz:». En quizrad har alternativene A–D, hvilket som er riktig, og «Riktig svar er lengst: ja» eller «nei». Lengden er sammenlignet mekanisk i antall tegn, og likt regnes som ja. «[Formelmerke]» betyr at innholdet har merket «Inneholder formel – sjekk mot kilden».
+- **innhold** begynner med «Flashcard:» eller «Quiz:». En quizrad har alternativene A–D, hvilket som er riktig, og «Riktig svar er lengst: ja» eller «nei». Lengden er sammenlignet mekanisk i antall tegn, og likt regnes som ja. «[Formelmerke]» betyr at innholdet har merket «Siden kan ha formel, figur eller tabell – sjekk mot kilden».
 - **kilde** er fila og siden innholdet viser til, for eksempel «markedsmiksen.pdf, side 2».
 - **vurdering** fylles ut med én av disse:
 
