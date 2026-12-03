@@ -1,13 +1,14 @@
 "use client";
 
 import { useQuery, useQueryClient, type UseQueryResult } from "@tanstack/react-query";
-import { CircleAlert } from "lucide-react";
+import { CircleAlert, Info } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type Ref } from "react";
 
 import { DeleteConfirmDialog } from "@/components/delete-confirm-dialog";
 import { iconProps } from "@/components/icon";
+import { NoteSurface } from "@/components/note-surface";
 import { SideMenu, useCloseSideMenu, useOpenShortcuts, useSideMenuCollapsed } from "@/components/side-menu";
 import { Button } from "@/components/ui/button";
 import { notFoundOnMissing } from "@/lib/api";
@@ -39,6 +40,7 @@ import {
   isFinished,
   markCurrent,
   removeCard,
+  repeatingLeft,
   sessionCounts,
   shuffle,
   startSession,
@@ -48,6 +50,7 @@ import type { Flashcard as FlashcardData, Mark, SubjectFlashcard } from "../type
 import { useSessionSaver, type SaverSnapshot } from "../use-session-saver";
 
 const FINISHED = "Økten er ferdig";
+const LAST_CARD = "Dette er det siste kortet. Det kommer igjen til du svarer «Kunne», eller du kan avslutte økten.";
 
 // The cards of a session: copied once from the first answer, by id. A card
 // in a subject session also has its lecture (SubjectFlashcard).
@@ -208,6 +211,10 @@ function useScope({ lectureId, subjectId }: ScopeProps): Scope {
 // the card shows the new mnemonic at once and its marking is not changed.
 // With FEATURE_MNEMONICS off (or before the config has loaded) the button is
 // not shown, but the mnemonic a card has is.
+//
+// The last card (#381): with one card left to repeat, «Kunne ikke» brings the
+// same card straight back and the counter stands still. A note above the card
+// says so. Its live region is always there, so screen readers read the note.
 export function FlashcardSessionPage(props: ScopeProps) {
   const router = useRouter();
   const scope = useScope(props);
@@ -422,21 +429,30 @@ export function FlashcardSessionPage(props: ScopeProps) {
             showHints={shortcutsOn}
           />
         ) : card ? (
-          <Flashcard
-            key={step}
-            card={card}
-            flipped={flipped}
-            onFlip={() => setFlipped(true)}
-            onMark={mark}
-            focusOnMount={step > 0}
-            showHints={shortcutsOn}
-            onEdit={() => setEditing(true)}
-            onEditMnemonic={mnemonicsOn ? () => setEditingMnemonic(true) : undefined}
-            onDelete={() => {
-              setDeleteTarget(card);
-              setDeleting(true);
-            }}
-          />
+          <div className="flex w-full max-w-flashcard-width flex-col">
+            <div aria-live="polite">
+              {repeatingLeft(session.state) === 1 ? (
+                <NoteSurface icon={Info} className="mb-4">
+                  {LAST_CARD}
+                </NoteSurface>
+              ) : null}
+            </div>
+            <Flashcard
+              key={step}
+              card={card}
+              flipped={flipped}
+              onFlip={() => setFlipped(true)}
+              onMark={mark}
+              focusOnMount={step > 0}
+              showHints={shortcutsOn}
+              onEdit={() => setEditing(true)}
+              onEditMnemonic={mnemonicsOn ? () => setEditingMnemonic(true) : undefined}
+              onDelete={() => {
+                setDeleteTarget(card);
+                setDeleting(true);
+              }}
+            />
+          </div>
         ) : null}
       </div>
       {card ? <EditFlashcardDialog open={editing} card={card} onClose={() => setEditing(false)} onSaved={cardSaved} /> : null}
