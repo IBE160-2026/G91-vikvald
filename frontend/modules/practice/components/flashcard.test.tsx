@@ -63,6 +63,11 @@ describe("Flashcard", () => {
     expect(screen.getByText("SVAR")).toBeTruthy();
   });
 
+  it("#372: et spørsmålskort uten spørsmålstegn beholder SPØRSMÅL", () => {
+    render(<Harness card={{ ...CARD, kind: "qa", front: "Drøft verdien av en merkevare." }} />);
+    expect(screen.getByText("SPØRSMÅL")).toBeTruthy();
+  });
+
   it("#372: et begrepskort som er rettet til et spørsmål, har SPØRSMÅL", () => {
     render(<Harness card={{ ...CARD, kind: "concept", front: "Hva er begjær? " }} />);
     expect(screen.getByText("SPØRSMÅL")).toBeTruthy();
@@ -174,6 +179,7 @@ describe("Flashcard", () => {
       const { container } = render(<Harness card={MODEL} />);
       expect(container.querySelector("ol")).toBeNull();
       expect(screen.queryByText("Huskeregel:")).toBeNull();
+      expect(screen.getByText("SPØRSMÅL")).toBeTruthy();
       fireEvent.click(screen.getByRole("button", { name: "Snu kortet" }));
       expect(screen.getByText("SVAR")).toBeTruthy();
       expect(container.querySelectorAll("ol > li")).toHaveLength(4);

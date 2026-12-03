@@ -25,3 +25,7 @@ Bedre demoinnhold (punkt 2 i issuet og kommentaren om sammendraget) tas i en ege
 
 - Modellkort beholder «SPØRSMÅL».
 - Et begrepskort som studenten har rettet slik at forsiden slutter med «?», får «SPØRSMÅL».
+
+## Review
+
+Uavhengig gjennomgang av en egen KI-agent 03.12.2026. Ingen alvorlige funn. Rettet: to manglende tester (modellkort, og spørsmålskort uten «?»), unntaket for «?» i `EXPERIENCE.md` og en utdatert kommentar. Åpent for Silje: feltet i «Rediger» heter «Spørsmål» også på begrepskort.
