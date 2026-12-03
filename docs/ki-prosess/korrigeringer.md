@@ -4,6 +4,10 @@ Eksempler på at KI-forslag er avvist eller rettet, og på feil KI gjorde. Nyest
 
 | Dato | Hva KI gjorde | Hvem oppdaget det | Hva som ble gjort | Spor |
 |---|---|---|---|---|
+| 2026-12-03 | Første versjon av demomeldingene kunne lese opp feil tekst for skjermleseren når siden lastet tregt. | En egen KI-agent, i gjennomgangen | Rettet, med en ny test som feiler uten rettelsen. | #369, `8825b92` |
+| 2026-12-03 | Første versjon av demoinnholdet kunne miste et modellkort når en side hadde to punktlister. | En egen KI-agent, i gjennomgangen | Rettet, med strengere tester. | #372, `5296cab` |
+| 2026-12-03 | Anbefalte først å utvide demomodellen med en gang. | Jeg, da jeg spurte om omfang og verdi | Anbefalingen ble endret til lav prioritet og ført som egen sak. | #391 |
+| 2026-12-03 | Foreslo «Å utveksle» som begrep på et kort. Det var uklart hva jeg skulle svare. | Jeg, da jeg prøvde kortet | Endret til «Å utveksle tilbud». | #13, `a90d683` |
 | 2026-12-03 | KI sin første versjon av semesterlinja viste «N uker igjen» på feil side av eksamen når første forelesning lå etter eksamen. Den skjulte også teksten når det var plass. | En egen KI-agent, i gjennomgangen | Rettet sammen med fire andre små funn, med nye tester. | `7495128` |
 | 2026-12-02 | Sa at OpenStax-bøkene kunne sendes til Gemini. Bøkene krever skriftlig tillatelse. Sider fra begge ble brukt i testen 05.11. | KI, ved å sjekke vilkårene da Silje spurte om å kopiere tekst derfra | Videre testing bruker en bok fra LibreTexts. Ny kilde til stikkprøven og formeltesten er ført som #387. | #387 |
 | 2026-12-02 | Seks funn i brukertesten som de automatiske testene ikke stoppet, blant annet manglende æ, ø og å og ulike fagbegreper. | Silje, i brukertesten, og KI, ved å sjekke koden og databasen | Ført som issues. Ikke rettet ennå. | #381–#386 |

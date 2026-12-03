@@ -4,6 +4,10 @@ Viktige valg med begrunnelse. Nyeste først.
 
 | Dato | Beslutning | Begrunnelse | Spor |
 |---|---|---|---|
+| 2026-12-03 | I demomodus sier meldingene hva demomodellen gjorde. | «Notatene ga ikke grunnlag» hørtes ut som om notatene var dårlige. | #369, `2d8a077` |
+| 2026-12-03 | Demomodellen lager fortsatt bare begrepskort, ikke spørsmålskort. | Etiketten «FORKLAR BEGREPET» sier nå hva kortet ber om. | #372, `8939263` |
+| 2026-12-03 | Demomodellen skal ikke forstå flere typer setninger nå. Det tas bare hvis det blir tid. | Det øker omfanget og gjelder bare demomodus, ikke Gemini. | #391 |
+| 2026-12-03 | Notatet mitt om markedsmiksen erstatter plassholderen. Kilden er LibreTexts, kapittel 1.1. | Notatene skal være skrevet av meg, og kilden skal ha en åpen lisens. | #13, `b7e22a2` |
 | 2026-12-03 | Flashcard-økten sier fra når det siste kortet kommer igjen. Regelen om at kortet kommer igjen til jeg svarer «Kunne», er ikke endret. | Da jeg testet, så det ut som «Kunne ikke» ikke virket på det siste kortet. | #381, `8f82330` |
 | 2026-12-03 | «I dag» er den eneste merkelappen på semesterlinja. Forelesningen som er åpen, har ring, navn og dato. | «Du er her» og «I dag» så like ut og kunne forstås som to motstridende posisjoner. | #370, `71a951a` |
 | 2026-12-03 | En egen KI-agent ser over rettelsene før fletting, bortsett fra den lille i #381. Jeg prøver alle selv. | Den som ser over, bør ikke være den samme som skrev koden. #381 var liten, og jeg prøvde den selv. | #370, #381 |
