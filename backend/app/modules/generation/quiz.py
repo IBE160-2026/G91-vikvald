@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.modules.content.service import NewQuizQuestion, add_quiz_questions, quiz_question_texts
 from app.modules.generation.flashcards import definition_term, normalise, sentences
+from app.modules.generation.mock_text import inline_term
 from app.modules.generation.port import FormulaReport, GenerationOptions, Page
 from app.modules.generation.registry import ContentType, ValidItem, register_content_type
 
@@ -57,7 +58,7 @@ def mock_rule(pages: list[Page], options: GenerationOptions) -> list[dict[str, A
         return []
     questions: list[dict[str, Any]] = []
     for position, (term, answer, sentence, page) in enumerate(definitions):
-        question = f"Hva er {term}?"
+        question = f"Hva er {inline_term(term)}?"
         if question.casefold() in options.existing_keys:
             continue
         wrong = [definitions[(position + step) % len(definitions)][1] for step in range(1, OPTION_COUNT)]

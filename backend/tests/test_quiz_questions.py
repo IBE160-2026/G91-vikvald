@@ -36,7 +36,7 @@ async def test_fr32_sporsmalene_har_alle_feltene_og_fasit(client: AsyncClient, l
         assert len(item["options"]) == 4
         assert item["source"]["file_name"] == "definisjoner.pdf"
         assert item["lecture"] == {"id": lecture, "name": lecture_name}
-    first = next(item for item in questions if item["question"] == "Hva er Merkevare?")
+    first = next(item for item in questions if item["question"] == "Hva er merkevare?")
     # The answer key is sent (AR-15): options[correct_index] is the correct answer.
     assert first["options"][first["correct_index"]] == (
         "et navn, et symbol eller en design som skiller et produkt fra andre."
@@ -63,10 +63,10 @@ async def test_fr32_sporsmalene_kommer_i_fil_og_siderekkefolge(client: AsyncClie
 
     questions = await _quiz_questions(client, lecture_id)
     assert [(q["question"], q["source"]["file_name"], q["source"]["page_no"]) for q in questions] == [
-        ("Hva er Alfa?", "a-notater.pdf", 1),
-        ("Hva er Beta?", "a-notater.pdf", 1),
-        ("Hva er Gamma?", "a-notater.pdf", 2),
-        ("Hva er Delta?", "b-notater.pdf", 1),
+        ("Hva er alfa?", "a-notater.pdf", 1),
+        ("Hva er beta?", "a-notater.pdf", 1),
+        ("Hva er gamma?", "a-notater.pdf", 2),
+        ("Hva er delta?", "b-notater.pdf", 1),
     ]
     assert questions[0]["source"]["file_id"] == first_upload.json()["id"]
     assert questions[3]["source"]["file_id"] == second_upload.json()["id"]

@@ -8,6 +8,7 @@ import { FormulaFlag } from "@/components/formula-flag";
 import { SourceLink } from "@/components/source-link";
 import { Button } from "@/components/ui/button";
 
+import { asksForTerm } from "../card-label";
 import type { Flashcard as FlashcardData, Mark } from "../types";
 import { ModelCardBack } from "./model-card-back";
 import { FLASHCARD_HINTS, ShortcutHints } from "./shortcut-hints";
@@ -31,12 +32,6 @@ type Props = {
   // 7.2). Left out (FEATURE_MNEMONICS off), the button is not shown.
   onEditMnemonic?: () => void;
 };
-
-// What the card asks for (#372): a concept card has only a term on the front. A
-// concept card whose front ends as a question (after «Rediger») is a question.
-function frontLabel(card: FlashcardData): string {
-  return card.kind === "concept" && !card.front.trimEnd().endsWith("?") ? "FORKLAR BEGREPET" : "SPØRSMÅL";
-}
 
 // flashcard (DESIGN.md "Øving", mockup 07): white, at most 768 px, rounded.xl,
 // border-card and the float shadow. The overline SPØRSMÅL (FORKLAR BEGREPET on a concept card, #372) and the front.
@@ -96,7 +91,7 @@ export function Flashcard({
         }
       >
         <div className="px-7 pt-6 pb-5">
-          <p className="text-overline text-ink-muted">{frontLabel(card)}</p>
+          <p className="text-overline text-ink-muted">{asksForTerm(card) ? "FORKLAR BEGREPET" : "SPØRSMÅL"}</p>
           <p className="mt-2 text-card-question break-words whitespace-pre-line text-ink">{card.front}</p>
           {flipped ? null : (
             <Button

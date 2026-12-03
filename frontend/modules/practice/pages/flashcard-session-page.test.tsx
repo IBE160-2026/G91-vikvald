@@ -826,7 +826,7 @@ describe("FlashcardSessionPage", () => {
       flashcardsStatus = 500;
       fireEvent.click(button("Snu kortet"));
       fireEvent.click(button("Rediger"));
-      fireEvent.change(screen.getByLabelText("Spørsmål"), { target: { value: "Hva er en merkevare?" } });
+      fireEvent.change(screen.getByLabelText("Begrep"), { target: { value: "Hva er en merkevare?" } });
       fireEvent.click(button("Lagre"));
       await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
       fireEvent.click(button("Kunne"));
@@ -921,7 +921,7 @@ describe("FlashcardSessionPage", () => {
       const invalidate = vi.spyOn(client, "invalidateQueries");
       fireEvent.click(button("Snu kortet"));
       fireEvent.click(button("Rediger"));
-      fireEvent.change(screen.getByLabelText("Spørsmål"), { target: { value: "Hva er rabatt?" } });
+      fireEvent.change(screen.getByLabelText("Begrep"), { target: { value: "Hva er rabatt?" } });
       fireEvent.click(button("Lagre"));
       await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
       expect(front()).toBe("Hva er rabatt?");

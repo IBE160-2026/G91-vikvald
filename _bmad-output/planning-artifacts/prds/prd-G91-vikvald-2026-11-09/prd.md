@@ -197,6 +197,7 @@ Sensor skal kunne starte og teste appen uten studentens nøkler, kontoer eller t
   - **Modellkort:** Tre eller flere linjer etter hverandre som begynner med kulepunkt eller nummer, blir ett modellkort. Huskeregelen lages etter FR-43 og FR-44.
   - **Quiz:** «Hva er [begrep]?», med resten av definisjonssetningen som riktig svar. De tre andre alternativene er definisjoner av andre begreper i samme forelesning. Finnes det færre enn fire definisjoner, lages ingen quiz, og studenten får beskjed (FR-18).
   - **Fritekst:** «Forklar [begrep].», med definisjonssetningen som modellsvar.
+  - **Skrivemåte (#372, 03.12.2026):** Begrepet har liten forbokstav inne i spørsmålet, unntatt navn og forkortelser med flere store bokstaver. Overskrifter er ikke en del av en setning. De brukes som tema i sammendraget og som forside på modellkort når linja over lista er en hel setning.
   - **Sammendrag:** Første setning på hver side, med sidetall.
   - Samme fil gir samme resultat hver gang. Rekkefølgen under øving er likevel tilfeldig (FR-23).
   - Kontrollene i FR-38 gjelder også for mock-modellen. FR-31 og SK-13 til SK-17 gjelder bare ekte språkmodell.

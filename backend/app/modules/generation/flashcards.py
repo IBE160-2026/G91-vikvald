@@ -11,6 +11,7 @@ from pydantic import ValidationError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.modules.content.service import NewFlashcard, add_flashcards, flashcard_fronts
+from app.modules.generation.mock_text import heading_flags, text_lines
 from app.modules.generation.port import FormulaReport, GenerationOptions, Page
 from app.modules.generation.registry import ContentType, ValidItem, register_content_type
 
@@ -33,9 +34,25 @@ def normalise(text: str) -> str:
     return _WHITESPACE.sub(" ", text).strip()
 
 
-def sentences(text: str) -> list[str]:
+def _split(text: str) -> list[str]:
     normalised = normalise(text)
     return [part for part in _SENTENCE_END.split(normalised) if part] if normalised else []
+
+
+def sentences(text: str) -> list[str]:
+    """The sentences without the headings, which would otherwise run into the
+    next sentence (#372)."""
+    lines = text_lines(text)
+    found: list[str] = []
+    block: list[str] = []
+    for line, heading in zip(lines, heading_flags(lines), strict=True):
+        if heading:
+            found += _split(" ".join(block))
+            block = []
+        else:
+            block.append(line)
+    found += _split(" ".join(block))
+    return found
 
 
 def definition_term(sentence: str) -> str | None:

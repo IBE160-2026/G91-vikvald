@@ -93,7 +93,7 @@ test.describe("Rett og slett kort (story 3.7)", () => {
 
     const dialog = page.getByRole("dialog", { name: "Rediger kortet" });
     await expect(dialog).toBeVisible();
-    const questionField = dialog.getByLabel("Spørsmål");
+    const questionField = dialog.getByLabel("Begrep");
     const answerField = dialog.getByLabel("Svar");
     await expect(questionField).toBeFocused();
     await expect(questionField).toHaveValue(question);
@@ -101,7 +101,7 @@ test.describe("Rett og slett kort (story 3.7)", () => {
     // An empty question: red border, the text under it, and focus on it.
     await questionField.fill("   ");
     await dialog.getByRole("button", { name: "Lagre" }).click();
-    await expect(dialog.getByText("Skriv inn spørsmålet.")).toBeVisible();
+    await expect(dialog.getByText("Skriv inn begrepet.")).toBeVisible();
     await expect(questionField).toHaveAttribute("aria-invalid", "true");
     await expect(questionField).toBeFocused();
     await expectNoAxeViolations(page);

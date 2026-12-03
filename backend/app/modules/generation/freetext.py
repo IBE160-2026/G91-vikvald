@@ -18,6 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.modules.content.service import NewFreetextQuestion, add_freetext_questions, freetext_question_texts
 from app.modules.generation.flashcards import definition_term, sentences
+from app.modules.generation.mock_text import inline_term
 from app.modules.generation.port import FormulaReport, GenerationOptions, Page
 from app.modules.generation.registry import ContentType, ValidItem, register_content_type
 
@@ -51,7 +52,7 @@ def mock_rule(pages: list[Page], options: GenerationOptions) -> list[dict[str, A
             if term is None or term.casefold() in seen_terms:
                 continue
             seen_terms.add(term.casefold())
-            question = f"Forklar {term}."
+            question = f"Forklar {inline_term(term)}."
             if question.casefold() in options.existing_keys:
                 continue
             questions.append(

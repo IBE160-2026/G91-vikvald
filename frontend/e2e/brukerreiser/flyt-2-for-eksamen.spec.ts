@@ -491,7 +491,7 @@ test.describe("UJ-2 / flyt 2: Klara før eksamen", () => {
     const question = (await cardFront(page).textContent())!;
     await page.getByRole("button", { name: "Rediger" }).click();
     const dialog = page.getByRole("dialog", { name: "Rediger kortet" });
-    await expect(dialog.getByLabel("Spørsmål")).toHaveValue(question);
+    await expect(dialog.getByLabel("Begrep")).toHaveValue(question);
     await expectNoAxeViolations(page);
     await dialog.getByLabel("Svar").fill("Klaras eget svar, sjekket mot kilden.");
     await dialog.getByRole("button", { name: "Lagre" }).click();

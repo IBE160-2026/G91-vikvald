@@ -82,7 +82,7 @@ def list_page(heading: str, points: list[str]) -> str:
 def test_nfr2a_mock_lager_ett_modellkort_per_liste() -> None:
     [card] = mock([page(AIDA_PAGE)])
     assert card == {
-        "front": "Forklar Deler av modellen.",
+        "front": "Forklar deler av modellen.",
         "points": ["Attention, oppmerksomhet", "Interest, interesse", "Desire, begjær", "Action, handling"],
         "mnemonic": "AIDA",
         "file_id": FILE_ID,
@@ -101,7 +101,13 @@ def test_nfr2a_mock_lager_ett_modellkort_per_liste() -> None:
 )
 def test_nfr2a_linja_over_som_slutter_med_tegn_gir_ett_punktum(above: str) -> None:
     [card] = mock([page(list_page(above, ["Attention", "Interest", "Desire", "Action"]))])
-    assert card["front"] == "Forklar Rekkefølgen gir navnet til modellen."
+    assert card["front"] == "Forklar rekkefølgen gir navnet til modellen."
+
+
+def test_372_overskriften_brukes_naar_linja_over_er_en_setning() -> None:
+    text = "Fire måter å dele markedet på\nBedrifter bruker flere samtidig.\n• Geografi\n• Demografi\n• Atferd"
+    [card] = mock([page(text)])
+    assert card["front"] == "Forklar fire måter å dele markedet på."
 
 
 def test_nfr2a_linja_over_med_bare_tegn_gir_ingen_kort() -> None:
@@ -125,8 +131,8 @@ def test_nfr2a_nummerert_liste_gir_punkter_uten_nummer() -> None:
 def test_nfr2a_flere_lister_paa_flere_sider_i_rekkefolge() -> None:
     cards = mock([page(AIDA_PAGE), page(P_PAGE, 2)])
     assert [(card["front"], card["page_no"]) for card in cards] == [
-        ("Forklar Deler av modellen.", 1),
-        ("Forklar De fire P-ene.", 2),
+        ("Forklar deler av modellen.", 1),
+        ("Forklar de fire P-ene.", 2),
     ]
 
 
@@ -137,7 +143,7 @@ def test_nfr2a_samme_fil_gir_samme_kort_hver_gang() -> None:
 
 def test_fr22_kjent_forside_hoppes_over_uten_hensyn_til_store_og_smaa() -> None:
     cards = mock([page(AIDA_PAGE), page(P_PAGE, 2)], {"forklar deler av modellen."})
-    assert [card["front"] for card in cards] == ["Forklar De fire P-ene."]
+    assert [card["front"] for card in cards] == ["Forklar de fire P-ene."]
 
 
 def test_nfr2a_samme_forside_to_ganger_i_en_kjoring_gir_ett_kort() -> None:
@@ -226,7 +232,7 @@ async def test_sk4_ugyldig_mock_odelegger_tre_av_fire_modellkort() -> None:
     items = await InvalidMockGenerator().generate("models", pages, options())
     assert len(items) == 4
     valid = [item for item in items if model_cards.validate_item(item, pages) is not None]
-    assert [item["front"] for item in valid] == ["Forklar Modell 1."]
+    assert [item["front"] for item in valid] == ["Forklar modell 1."]
 
 
 # --- The registry, instructions and loose schema (AR-3, AR-5, AR-11) ----------
@@ -299,11 +305,11 @@ async def test_fr42_jobben_gir_202_og_lagrer_modellkortene(
     assert (job["status"], job["created"], job["discarded"]) == ("done", 2, 0)
 
     aida, four_p = await _model_cards(engine)
-    assert (aida.front, aida.back, aida.mnemonic, aida.page_no) == ("Forklar Deler av modellen.", None, "AIDA", 1)
+    assert (aida.front, aida.back, aida.mnemonic, aida.page_no) == ("Forklar deler av modellen.", None, "AIDA", 1)
     assert aida.points == ["Attention, oppmerksomhet", "Interest, interesse", "Desire, begjær", "Action, handling"]
     assert aida.formula_flag is False
     assert (four_p.front, four_p.mnemonic, four_p.points) == (
-        "Forklar De fire P-ene.",
+        "Forklar de fire P-ene.",
         None,
         ["Produkt", "Pris", "Plass", "Påvirkning"],
     )
@@ -370,7 +376,7 @@ async def test_sk4_mock_invalid_forkaster_modellkort(
     await _finish_jobs()
     [job] = await _latest(client, lecture_id)
     assert (job["status"], job["created"], job["discarded"]) == ("done", 1, 3)
-    assert [card.front for card in await _model_cards(engine)] == ["Forklar Modell 1."]
+    assert [card.front for card in await _model_cards(engine)] == ["Forklar modell 1."]
 
 
 async def test_fr21_port_som_feiler_gir_failed_og_ingen_modellkort(

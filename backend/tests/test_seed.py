@@ -19,6 +19,7 @@ from app.modules.files.models import File
 from app.modules.generation import flashcards
 from app.modules.generation.flashcards import definition_term, normalise, sentences
 from app.modules.generation.mock import MockGenerator
+from app.modules.generation.mock_text import inline_term
 from app.modules.generation.models import JOB_DONE, Job
 from app.modules.generation.port import GenerationOptions
 from app.modules.generation.registry import (
@@ -63,9 +64,9 @@ EXTRA_KIND = "test-summary"
 # The model card the mock makes from each note's list (FR-42-FR-44): AIDA and
 # the four ways to segment have different first letters, the four P's do not.
 EXPECTED_MODEL_CARDS = {
-    "Markedsmiksen": ("Forklar De fire P-ene.", None),
-    "Segmentering og målgrupper": ("Forklar Bedrifter bruker gjerne flere kriterier samtidig.", "GDPA"),
-    "AIDA-modellen": ("Forklar Rekkefølgen gir navnet til modellen.", "AIDA"),
+    "Markedsmiksen": ("Forklar de fire P-ene.", None),
+    "Segmentering og målgrupper": ("Forklar fire måter å dele markedet på.", "GDPA"),
+    "AIDA-modellen": ("Forklar de fire stegene i rekkefølge.", "AIDA"),
 }
 
 
@@ -152,7 +153,7 @@ async def test_nfr3_seed_creates_test_user_and_subject(
                 await session.scalars(select(FreetextQuestion).where(FreetextQuestion.file_id == files[0].id))
             )
             assert sorted(question.question for question in freetext) == sorted(
-                f"Forklar {front}." for front in EXPECTED_FRONTS[lecture.name]
+                f"Forklar {inline_term(front)}." for front in EXPECTED_FRONTS[lecture.name]
             )
             assert {question.kind for question in freetext} == {"short"}
             kinds = sorted(await session.scalars(select(Job.kind).where(Job.lecture_id == lecture.id)))
@@ -592,9 +593,9 @@ async def test_fr53_seed_makes_summary_for_aida_only_with_switch_on(
     assert {name for name, _point in rows} == {"AIDA-modellen"}
     points = [point for _name, point in rows]
     assert len(points) >= 5
-    # One point per page, the file name as theme (NFR-2a).
+    # One point per page, the newest heading as theme (NFR-2a, #372).
     assert [point.page_no for point in points] == list(range(1, len(points) + 1))
-    assert {point.theme for point in points} == {"aida.pdf"}
+    assert {point.theme for point in points} == {PLACEHOLDER, "AIDA-modellen", "De fire stegene i rekkefølge"}
     assert points[1].text == "Oppmerksomhet er det første steget, der budskapet fanger kundens blikk."
 
 

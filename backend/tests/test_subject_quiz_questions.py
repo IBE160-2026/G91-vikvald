@@ -55,14 +55,14 @@ async def test_fr34_sporsmal_fra_alle_forelesningene_med_kilde_og_forelesning(cl
         (item["question"], item["source"]["file_name"], item["source"]["page_no"], item["lecture"]["name"])
         for item in questions
     ] == [
-        ("Hva er Alfa?", "merkevare.pdf", 1, "Uke 37: Merkevare"),
-        ("Hva er Beta?", "merkevare.pdf", 1, "Uke 37: Merkevare"),
-        ("Hva er Gamma?", "merkevare.pdf", 2, "Uke 37: Merkevare"),
-        ("Hva er Delta?", "merkevare.pdf", 2, "Uke 37: Merkevare"),
-        ("Hva er Pris?", "pris.pdf", 1, "Uke 38: Pris"),
-        ("Hva er Rabatt?", "pris.pdf", 1, "Uke 38: Pris"),
-        ("Hva er Kupong?", "pris.pdf", 2, "Uke 38: Pris"),
-        ("Hva er Avslag?", "pris.pdf", 2, "Uke 38: Pris"),
+        ("Hva er alfa?", "merkevare.pdf", 1, "Uke 37: Merkevare"),
+        ("Hva er beta?", "merkevare.pdf", 1, "Uke 37: Merkevare"),
+        ("Hva er gamma?", "merkevare.pdf", 2, "Uke 37: Merkevare"),
+        ("Hva er delta?", "merkevare.pdf", 2, "Uke 37: Merkevare"),
+        ("Hva er pris?", "pris.pdf", 1, "Uke 38: Pris"),
+        ("Hva er rabatt?", "pris.pdf", 1, "Uke 38: Pris"),
+        ("Hva er kupong?", "pris.pdf", 2, "Uke 38: Pris"),
+        ("Hva er avslag?", "pris.pdf", 2, "Uke 38: Pris"),
     ]
     assert {item["lecture"]["id"] for item in questions[:4]} == {earlier}
     assert {item["lecture"]["id"] for item in questions[4:]} == {later}
@@ -87,10 +87,10 @@ async def test_fr34_sporsmalene_i_en_forelesning_kommer_i_fil_og_siderekkefolge(
     questions = await _subject_quiz_questions(client, subject_id)
 
     assert [(q["question"], q["source"]["file_id"], q["source"]["page_no"]) for q in questions] == [
-        ("Hva er Alfa?", first_upload.json()["id"], 1),
-        ("Hva er Beta?", first_upload.json()["id"], 1),
-        ("Hva er Gamma?", first_upload.json()["id"], 2),
-        ("Hva er Delta?", second_upload.json()["id"], 1),
+        ("Hva er alfa?", first_upload.json()["id"], 1),
+        ("Hva er beta?", first_upload.json()["id"], 1),
+        ("Hva er gamma?", first_upload.json()["id"], 2),
+        ("Hva er delta?", second_upload.json()["id"], 1),
     ]
 
 

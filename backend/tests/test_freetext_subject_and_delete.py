@@ -84,11 +84,11 @@ async def test_fr50_subject_sporsmal_fra_alle_forelesningene_med_kilde_og_forele
         (item["question"], item["source"]["file_name"], item["source"]["page_no"], item["lecture"]["name"])
         for item in questions
     ] == [
-        ("Forklar Alfa.", "merkevare.pdf", 1, "Uke 37: Merkevare"),
-        ("Forklar Beta.", "merkevare.pdf", 1, "Uke 37: Merkevare"),
-        ("Forklar Gamma.", "merkevare.pdf", 2, "Uke 37: Merkevare"),
-        ("Forklar Pris.", "pris.pdf", 1, "Uke 38: Pris"),
-        ("Forklar Rabatt.", "pris.pdf", 2, "Uke 38: Pris"),
+        ("Forklar alfa.", "merkevare.pdf", 1, "Uke 37: Merkevare"),
+        ("Forklar beta.", "merkevare.pdf", 1, "Uke 37: Merkevare"),
+        ("Forklar gamma.", "merkevare.pdf", 2, "Uke 37: Merkevare"),
+        ("Forklar pris.", "pris.pdf", 1, "Uke 38: Pris"),
+        ("Forklar rabatt.", "pris.pdf", 2, "Uke 38: Pris"),
     ]
     assert {item["lecture"]["id"] for item in questions[:3]} == {earlier}
     assert {item["lecture"]["id"] for item in questions[3:]} == {later}
@@ -115,10 +115,10 @@ async def test_fr50_subject_sporsmalene_i_en_forelesning_kommer_i_fil_og_siderek
     questions = await _subject_freetext_questions(client, subject_id)
 
     assert [(q["question"], q["source"]["file_id"], q["source"]["page_no"]) for q in questions] == [
-        ("Forklar Alfa.", first_upload.json()["id"], 1),
-        ("Forklar Beta.", first_upload.json()["id"], 1),
-        ("Forklar Gamma.", first_upload.json()["id"], 2),
-        ("Forklar Delta.", second_upload.json()["id"], 1),
+        ("Forklar alfa.", first_upload.json()["id"], 1),
+        ("Forklar beta.", first_upload.json()["id"], 1),
+        ("Forklar gamma.", first_upload.json()["id"], 2),
+        ("Forklar delta.", second_upload.json()["id"], 1),
     ]
 
 
