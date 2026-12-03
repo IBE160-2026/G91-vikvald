@@ -446,7 +446,7 @@ describe("forsiden «Dine emner»", () => {
 
       const bars = card().querySelectorAll('[data-slot="progress"] [aria-hidden="true"] span');
       expect(bars).toHaveLength(3);
-      expect(bars[0].className).toContain("bg-brand");
+      expect(bars[0].className).toContain("bg-subject-1");
       expect(bars[1].className).toContain("bg-progress-track");
       expect(bars[0].className).toContain("rounded-xs");
       expect(view.getByText("1 av 3 forelesninger øvd")).toBeTruthy();

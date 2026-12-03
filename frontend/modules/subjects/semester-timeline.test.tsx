@@ -172,16 +172,57 @@ describe("semesterlinja (story 5.5)", () => {
     expect(within(graphic()).queryByText("37")).toBeNull();
   });
 
-  it("UX-DR11: du er her står bare ved stasjonen til forelesningen som er åpen", async () => {
+  it("UX-DR11, #370: forelesningen som er åpen, har ringen og navn og dato, og «I dag» er den eneste merkelappen", async () => {
     renderTimeline(<SemesterTimeline variant="lecture" subjectId="a" currentLectureId="l2" />);
     await screen.findAllByRole("listitem");
     const hidden = graphic();
-    expect(within(hidden).getByText("Du er her")).toBeTruthy();
+    const label = hidden.querySelector('[data-part="current-label"]') as HTMLElement;
+    expect(label.textContent).toBe("l2 · 18.09");
+    expect(label.className).not.toContain("bg-brand");
+    expect(within(hidden).queryByText("Du er her")).toBeNull();
     expect(hidden.querySelectorAll('[data-part="current"]')).toHaveLength(1);
     expect(hidden.querySelector('[data-station="l2"] [data-part="current"]')).toBeTruthy();
     expect(hidden.querySelector('[data-station="l1"] [data-part="current"]')).toBeNull();
-    // «I dag» stands too, in its own row.
     expect(within(hidden).getByText("I dag 10.11")).toBeTruthy();
+  });
+
+  it("#370: «Eksamen» og datoen står under firkanten på alle tre variantene, med tiden igjen på den stiplede linja", async () => {
+    for (const element of [
+      <SemesterTimeline key="all" variant="all" subjectIds={["a"]} />,
+      <SemesterTimeline key="subject" variant="subject" subjectId="a" />,
+      <SemesterTimeline key="lecture" variant="lecture" subjectId="a" currentLectureId="l2" />,
+    ]) {
+      renderTimeline(element);
+      await screen.findAllByRole("listitem");
+      const texts = [...graphic().querySelectorAll("svg text")].map((text) => text.textContent);
+      expect(texts).toContain("Eksamen");
+      expect(texts).toContain("04.12");
+      expect(texts).toContain("3 uker igjen");
+      cleanup();
+    }
+  });
+
+  it("#370: etter eksamen står det ingen tid igjen på linja", async () => {
+    vi.setSystemTime(new Date(2026, 11, 10, 12));
+    renderTimeline(<SemesterTimeline variant="subject" subjectId="a" />);
+    await screen.findAllByRole("listitem");
+    expect(graphic().querySelector('[data-part="time-left"]')).toBeNull();
+  });
+
+  it("#370: forklaringen har emnets farge med ett emne og er nøytral med flere, og firkanten er lik den på linja", async () => {
+    renderTimeline(<SemesterTimeline variant="all" subjectIds={["a"]} />);
+    await screen.findAllByRole("listitem");
+    const legend = () => graphic().querySelector('[data-part="legend"]') as HTMLElement;
+    expect(legend().querySelector("circle")?.getAttribute("fill")).toBe("var(--color-subject-1)");
+    expect(legend().querySelector("line")?.getAttribute("stroke")).toBe("var(--color-subject-1)");
+    const fills = (root: Element) => [...root.querySelectorAll("rect")].map((rect) => rect.getAttribute("fill"));
+    expect(fills(legend())).toEqual(["var(--color-ink)", "var(--color-surface)"]);
+    expect(fills(legend())).toEqual(fills(graphic().querySelector('[data-part="exam"]') as Element));
+    cleanup();
+
+    renderTimeline(<SemesterTimeline variant="all" subjectIds={["a", "b"]} />);
+    await screen.findAllByRole("listitem");
+    expect(legend().querySelector("circle")?.getAttribute("fill")).toBe("var(--color-ink)");
   });
 
   it("FR-57: til oversikten er lastet, står bare overskriften i kortet", async () => {

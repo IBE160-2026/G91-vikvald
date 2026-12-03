@@ -196,7 +196,7 @@ Det finnes ingen ferdig startmal. Prosjektet er nytt, så **Epic 1 Story 1 må s
 
 **Oversikt**
 
-- UX-DR11: Semesterlinje (`semester-timeline`): kort med symbolforklaring, månedsoverlinjer, én linje per emne i emnefargen (heltrukket til i dag, stiplet til eksamen), stasjoner (fylt = øvd), eksamen som svart firkant, «I dag»-pille. Tekst ved siden av med emne, antall og «Eksamen 04.12 · om 3 uker», «Eksamen i dag» eller «Eksamen var 04.12». Starter ved første forelesning. På 04 vises ett emne med «Du er her». Har en tekstlig versjon for skjermleser. Månedsetiketter kan forkortes i smale vinduer, men «I dag» og eksamen synes alltid.
+- UX-DR11: Semesterlinje (`semester-timeline`): kort med symbolforklaring, månedsoverlinjer, én linje per emne i emnefargen (heltrukket til i dag, stiplet til eksamen), stasjoner (fylt = øvd), eksamen som svart firkant, «I dag»-pille. Tekst ved siden av med emne, antall og «Eksamen 04.12 · om 3 uker», «Eksamen i dag» eller «Eksamen var 04.12». Starter ved første forelesning. På 04 vises ett emne med «Du er her». Har en tekstlig versjon for skjermleser. Månedsetiketter kan forkortes i smale vinduer, men «I dag» og eksamen synes alltid. (endret i #370: navn og dato i stedet for «Du er her», og ingen nål)
 - UX-DR12: Emnekort (`subject-card`) på 02: emneprikk og navn, «Åpne ›», antall kort og spørsmål, NESTE Å ØVE PÅ med grunn og hovedknapp, fremdrift som stolper («4 av 8 forelesninger øvd»). Uten innhold: NESTE STEG med «Lag flashcards» til 04.
 - UX-DR13: Forelesningstabell (`lecture-table`) på 03: Dato, Forelesning, Filer, Kort, Quiz, Status. Tall høyrejustert, tomme som «–», status som «Øvd 03.11», «Ikke øvd ennå» eller «Ingen filer ennå». Hele raden lenker til 04.
 - UX-DR14: Kort «Øv på hele emnet» (`practice-all-card`) på 03: en rad per type som finnes (flashcards med hovedknapp, quiz og fritekst med «Start ›»), og SISTE ØKT nederst.
@@ -2504,7 +2504,7 @@ Kuttes denne storien, står tekstvarianten fra story 5.3 igjen, og FR-57 er oppf
 
 **Gitt** forelesningssiden (04)
 **Når** siden vises
-**Så** viser semesterlinja bare forelesningens emne, og denne forelesningen er merket med en ring rundt stasjonen, en nål og teksten «Du er her»
+**Så** viser semesterlinja bare forelesningens emne, og denne forelesningen er merket med en ring rundt stasjonen, en nål og teksten «Du er her» (endret i #370: navn og dato i stedet for «Du er her», og ingen nål)
 
 **Gitt** emnenes datoer
 **Når** linja tegnes

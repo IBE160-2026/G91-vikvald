@@ -55,7 +55,7 @@ const REPLACE_REJECTIONS = new Set([
 // demomodus sendes ingenting ut.». Next to it the h2 «Lag og øv» with the
 // Flashcards create-row (stories 3.1 and 3.2), which gets the file and page
 // counts for its dialog «Lag flashcards». Between the buttons and «Filer»
-// stands the semester line for the lecture's subject, with «Du er her» at this
+// stands the semester line for the lecture's subject, with a ring at this
 // lecture (story 5.5). Someone else's or a missing lecture shows
 // «Fant ikke siden».
 //

@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { monthLabels, thinLabels, timelineLayout, type TimelineSubjectInput } from "./timeline";
+import { monthLabels, thinLabels, timeLeftPosition, timelineLayout, type TimelineSubjectInput } from "./timeline";
 
 // Tuesday 10.11.2026 at noon, local time, as in mockup 02.
 const TODAY = new Date(2026, 10, 10, 12);
 
-// Days in the span 01.09-31.12.2026 (30 + 31 + 30 + 31).
-const SEP_DEC = 122;
+// Days in the span 01.09-11.12.2026: the exam 04.12 is day 94, plus 7 days after it.
+const SEP_DEC = 102;
 
 function at(daysFromSpanStart: number, total = SEP_DEC): number {
   return daysFromSpanStart / total;
@@ -22,7 +22,7 @@ const MARKETING: TimelineSubjectInput = {
 };
 
 describe("semesterlinja: spennet og månedene", () => {
-  it("E4: spennet går fra første dag i måneden med første forelesning til siste dag i eksamensmåneden", () => {
+  it("E4, #370: spennet går fra første dag i måneden med første forelesning til en uke etter eksamen", () => {
     const layout = timelineLayout([MARKETING], TODAY);
     expect(layout.months.map((month) => month.long)).toEqual(["SEP", "OKT", "NOV", "DES"]);
     expect(layout.months.map((month) => month.short)).toEqual(["S", "O", "N", "D"]);
@@ -43,8 +43,16 @@ describe("semesterlinja: spennet og månedene", () => {
     );
     expect(layout.months.map((month) => month.long)).toEqual(["AUG", "SEP", "OKT", "NOV", "DES", "JAN"]);
     expect(layout.rows.map((row) => row.subjectId)).toEqual(["a", "b"]);
-    // 01.08.2026-31.01.2027 is 184 days; 14.01.2027 is day 166.
-    expect(layout.rows[1].examX).toBeCloseTo(166 / 184);
+    // 01.08.2026-21.01.2027 is 174 days; 14.01.2027 is day 166.
+    expect(layout.rows[1].examX).toBeCloseTo(166 / 174);
+  });
+
+  it("#370: lufta etter eksamen går aldri inn i en ny måned", () => {
+    const layout = timelineLayout([{ ...MARKETING, exam_date: "2026-12-28" }], TODAY);
+    expect(layout.months.map((month) => month.long)).toEqual(["SEP", "OKT", "NOV", "DES"]);
+    // 01.09-31.12 is 122 days; 28.12 is day 118.
+    expect(layout.rows[0].examX).toBeCloseTo(118 / 122);
+    expect(layout.months[3].end).toBe(1);
   });
 
   it("E4: i dag er alltid med i spennet, også før første forelesning", () => {
@@ -97,6 +105,16 @@ describe("semesterlinja: linja og stasjonene", () => {
     expect(layout.months.map((month) => month.long)).toEqual(["NOV", "DES"]);
   });
 
+  it("#370: når første forelesning er etter eksamen, er linja stiplet fra i dag til eksamen", () => {
+    const layout = timelineLayout(
+      [{ id: "a", exam_date: "2026-12-04", lectures: [{ id: "l1", date: "2026-12-16", practiced: false }] }],
+      TODAY,
+    );
+    const [row] = layout.rows;
+    expect(row.solid).toBeNull();
+    expect(row.dashed).toEqual([layout.todayX, row.examX]);
+  });
+
   it("FR-57: eksamen i dag gir ingen stiplet del", () => {
     const layout = timelineLayout([{ ...MARKETING, exam_date: "2026-11-10" }], TODAY);
     const [row] = layout.rows;
@@ -108,7 +126,8 @@ describe("semesterlinja: linja og stasjonene", () => {
   it("FR-57: passert eksamen gir heltrukket linje hele veien til eksamen", () => {
     const [row] = timelineLayout([MARKETING], new Date(2026, 11, 10, 12)).rows;
     expect(row.dashed).toBeNull();
-    expect(row.solid?.[0]).toBeCloseTo(at(10));
+    // Today (10.12, day 100) is the latest day, so the span is 108 days.
+    expect(row.solid?.[0]).toBeCloseTo(at(10, 108));
     expect(row.solid?.[1]).toBeCloseTo(row.examX);
   });
 
@@ -139,8 +158,30 @@ describe("semesterlinja: etiketter som ville overlappe", () => {
 
   it("UX-DR11: en måned smalere enn 36 px forkortes til første bokstav", () => {
     const months = timelineLayout([MARKETING], TODAY).months;
-    // About 30 days of 122 on 120 px is about 30 px per month.
-    expect(monthLabels(months, 120)).toEqual(["S", "O", "N", "D"]);
+    // About 30 days of 102 on 110 px is about 33 px per month.
+    expect(monthLabels(months, 110)).toEqual(["S", "O", "N", "D"]);
     expect(monthLabels(months, 800)).toEqual(["SEP", "OKT", "NOV", "DES"]);
+  });
+
+  it("#370: den siste måneden kortes ikke av alene, for den har plass etter linja", () => {
+    const months = timelineLayout([{ ...MARKETING, exam_date: "2026-12-01" }], TODAY).months;
+    // December is 8 of 99 days, about 24 px on 300 px; the others are over 80 px.
+    expect(monthLabels(months, 300)).toEqual(["SEP", "OKT", "NOV", "DES"]);
+  });
+
+  it("#370: «N uker igjen» står midt mellom i dag og eksamensteksten, og skjules når det ikke er plass", () => {
+    // 500 px: today at 200, the exam at 400 with its text from 372.
+    expect(timeLeftPosition([0.4, 0.8], [], 500)! * 500).toBeCloseTo((200 + 372) / 2);
+    // The stretch is 115 and 117 px.
+    expect(timeLeftPosition([0.57, 0.8], [], 500)).toBeNull();
+    expect(timeLeftPosition([0.566, 0.8], [], 500)).not.toBeNull();
+  });
+
+  it("#370: «N uker igjen» står etter den siste stasjonsteksten før eksamen, aldri oppå den", () => {
+    // 1000 px: today at 200, a labelled station at 500 (its text to 518), the exam at 800.
+    expect(timeLeftPosition([0.2, 0.8], [0.1, 0.5], 1000)! * 1000).toBeCloseTo((518 + 772) / 2);
+    // A station close to the exam leaves no room; one after the exam does not matter.
+    expect(timeLeftPosition([0.2, 0.8], [0.7], 1000)).toBeNull();
+    expect(timeLeftPosition([0.2, 0.8], [0.9], 1000)! * 1000).toBeCloseTo((200 + 772) / 2);
   });
 });

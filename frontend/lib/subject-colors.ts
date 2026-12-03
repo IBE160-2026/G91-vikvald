@@ -1,7 +1,7 @@
 // The six subject colours (DESIGN.md "Emnefarger"), in the order new subjects
 // get them. The backend stores the position as color_index (0-5).
-// Subject colours are only for the dot and the timeline, never for buttons,
-// surfaces or text, and the name always stands next to the colour.
+// Subject colours are only for the dot, the timeline and the progress bars on
+// the subject card (#370), never for buttons, surfaces or text, and the name always stands next to the colour.
 
 export const SUBJECT_COLORS = ["#B83E0C", "#0B6585", "#2D6A3B", "#A8326E", "#8A6A00", "#00766E"] as const;
 
