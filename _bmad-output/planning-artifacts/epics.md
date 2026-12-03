@@ -78,7 +78,7 @@ Dette dokumentet deler kravene i PRD-en, UX-dokumentene og arkitekturen inn i ep
 - FR-38: Alt språkmodellen lager kontrolleres før lagring: sidetallet finnes i fila, quizspørsmål har nøyaktig fire alternativer med ett riktig, og ingen påkrevde felt er tomme. Det som ikke består, forkastes og telles med i «færre enn valgt» (FR-18).
 - FR-39: Sidetall i kilder er PDF-sidenummeret, telt fra første side i fila, ikke trykt sidetall.
 - FR-40: Sider der teksten mangler formler, sendes også som bilde til språkmodellen. Hellere en side for mye enn for lite. Kontrolleres på *Principles of Economics 3e*, PDF-side 127–128. *(Kan kuttes.)*
-- FR-41: Innhold fra en side sendt som bilde, eller der modellen melder at noe mangler, merkes «Inneholder formel – sjekk mot kilden». *(Kan kuttes sammen med FR-40.)*
+- FR-41: Innhold fra en side sendt som bilde, eller der modellen melder at noe mangler, merkes «Siden kan ha formel, figur eller tabell – sjekk mot kilden» (ny tekst i #383, fordi slike sider ofte har figur eller tabell og ikke formel). *(Kan kuttes sammen med FR-40.)*
 
 **Oversikt fram mot eksamen**
 
@@ -237,7 +237,7 @@ Det finnes ingen ferdig startmal. Prosjektet er nytt, så **Epic 1 Story 1 må s
 - UX-DR34: Resultatsammendrag (`result-summary`): overlinje, tittel, undertekst og tall uten feiring. Flashcards «Kunne 19» og «Kunne ikke 5» med prosent. Fritekst med tre tall. Hovedknappen starter samme økt på nytt, og tilbakevalget går dit økten startet.
 - UX-DR35: Liste over feil (`missed-list`): nummer, spørsmål, kilde, og for quiz «✗ Ditt svar», «✓ Riktig svar» og forklaring. For fritekst: Feil og Delvis riktig med modellsvar og kilde, uten studentens svar.
 - UX-DR36: Kildelenke (`source-link`) som tekst, ikke lenke: filikon og «merkevare-notater.pdf, side 4», uten understreking.
-- UX-DR37: Formelmerke (`formula-flag`): «Inneholder formel – sjekk mot kilden» ordrett, på merknadsflaten med infoikon over kilden.
+- UX-DR37: Formelmerke (`formula-flag`): «Siden kan ha formel, figur eller tabell – sjekk mot kilden» ordrett, på merknadsflaten med infoikon over kilden.
 - UX-DR38: Sammendragssiden (13): artikkelkolonne på 568 px, temaer som seksjonstitler, kilde på hvert punkt, merknaden «Sammendraget er laget av en språkmodell. Sjekk viktige punkter mot kilden.» («testmodell» i demomodus, #369), og «Lag nytt sammendrag» der det gamle står til det nye er ferdig.
 
 **Konto og andre sider**
@@ -2705,7 +2705,7 @@ slik at jeg vet når jeg bør sjekke en formel mot kilden.
 
 **Gitt** et flashcard eller quizspørsmål med `formula_flag = true`
 **Når** det vises under øving, i forklaringen etter bekreftet svar eller i listen over feil
-**Så** vises formelmerket (`formula-flag`) med teksten «Inneholder formel – sjekk mot kilden» ordrett, på merknadsflaten med infoikon, rett over kildelenken
+**Så** vises formelmerket (`formula-flag`) med teksten «Siden kan ha formel, figur eller tabell – sjekk mot kilden» ordrett, på merknadsflaten med infoikon, rett over kildelenken
 **Og** formelmerket er en felles komponent i `frontend/components/` som gjenbruker merknadsflaten, slik at epic 7–9 kan bruke den; det er ikke oransje eller rødt
 
 **Gitt** innhold uten `formula_flag`

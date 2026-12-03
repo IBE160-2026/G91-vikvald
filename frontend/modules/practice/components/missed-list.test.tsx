@@ -9,7 +9,7 @@ afterEach(cleanup);
 function expectFlagRightAboveSource(root: ParentNode) {
   const flag = root.querySelector("[data-slot='formula-flag']");
   expect(flag).not.toBeNull();
-  expect(flag!.textContent).toBe("Inneholder formel – sjekk mot kilden");
+  expect(flag!.textContent).toBe("Siden kan ha formel, figur eller tabell – sjekk mot kilden");
   expect(flag!.nextElementSibling?.getAttribute("data-slot")).toBe("source-link");
 }
 
@@ -176,7 +176,7 @@ describe("MissedList", () => {
     const rows = within(section).getAllByRole("listitem");
     expect(rows.map((row) => row.textContent)).toEqual([
       "Spørsmål 2:FeilForklar Merkevare.Merkevare er et navn.merkevare.pdf, side 1",
-      "Spørsmål 5:Delvis riktigForklar Pris.Pris er det kunden betaler.Inneholder formel – sjekk mot kildenmerkevare.pdf, side 2",
+      "Spørsmål 5:Delvis riktigForklar Pris.Pris er det kunden betaler.Siden kan ha formel, figur eller tabell – sjekk mot kildenmerkevare.pdf, side 2",
     ]);
     expect(rows[1].querySelector("svg[data-icon='partial']")?.getAttribute("aria-hidden")).toBe("true");
     expectFlagRightAboveSource(rows[1]);

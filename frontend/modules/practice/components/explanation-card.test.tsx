@@ -36,7 +36,7 @@ describe("ExplanationCard", () => {
     };
     const { container, rerender } = render(<ExplanationCard {...props} formulaFlag />);
     const flag = container.querySelector("[data-slot='formula-flag']")!;
-    expect(flag.textContent).toBe("Inneholder formel – sjekk mot kilden");
+    expect(flag.textContent).toBe("Siden kan ha formel, figur eller tabell – sjekk mot kilden");
     expect(flag.nextElementSibling?.getAttribute("data-slot")).toBe("source-link");
     rerender(<ExplanationCard {...props} formulaFlag={false} />);
     expect(container.querySelector("[data-slot='formula-flag']")).toBeNull();

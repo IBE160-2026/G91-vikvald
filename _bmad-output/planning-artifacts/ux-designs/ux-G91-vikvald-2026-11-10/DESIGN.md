@@ -518,7 +518,7 @@ Tre vanlige stiler og én for fare. Høyde 40 px (48 px under øving), hjørner 
 
 ### Ikke skissert
 
-- **Formelmerke** (`formula-flag`, FR-41): teksten «Inneholder formel – sjekk mot kilden». [ASSUMPTION] Vises på merknadsflaten (`{colors.surface-note}`) med et infoikon, rett over kildelenken. Ikke oransje eller rød, fordi det er en påminnelse, ikke en feil.
+- **Formelmerke** (`formula-flag`, FR-41): teksten «Siden kan ha formel, figur eller tabell – sjekk mot kilden». [ASSUMPTION] Vises på merknadsflaten (`{colors.surface-note}`) med et infoikon, rett over kildelenken. Ikke oransje eller rød, fordi det er en påminnelse, ikke en feil.
 - **Statusmelding** for feil og «færre enn valgt» (FR-18, FR-21) og **hurtigtastdialogen**. [ASSUMPTION] Bruker merknadsflaten og dialogen over. Se EXPERIENCE.md.
 
 ## Gjør og unngå (Do's and Don'ts)

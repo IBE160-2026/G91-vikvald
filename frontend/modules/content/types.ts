@@ -13,7 +13,7 @@ export type SummaryPoint = {
   id: string;
   // Generated text, shown as plain text.
   text: string;
-  // «Inneholder formel – sjekk mot kilden» above the source (FR-41).
+  // «Siden kan ha formel, figur eller tabell – sjekk mot kilden» above the source (FR-41).
   formula_flag: boolean;
   source: SummarySource;
 };

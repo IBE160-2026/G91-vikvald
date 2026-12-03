@@ -287,7 +287,7 @@ describe("FreetextSessionPage", () => {
     const list = screen.getByRole("region", { name: "Feil og delvis riktig" });
     expect(within(list).getByText("2 spørsmål")).toBeTruthy();
     expect(within(list).getAllByRole("listitem").map((item) => item.textContent)).toEqual([
-      "Spørsmål 2:Delvis riktigForklar Pris.Pris er et begrep i faget.Inneholder formel – sjekk mot kildenmerkevare-notater.pdf, side 2",
+      "Spørsmål 2:Delvis riktigForklar Pris.Pris er et begrep i faget.Siden kan ha formel, figur eller tabell – sjekk mot kildenmerkevare-notater.pdf, side 2",
       "Spørsmål 3:FeilForklar Segment.Segment er et begrep i faget.merkevare-notater.pdf, side 3",
     ]);
     // Her answers are never shown or sent.
