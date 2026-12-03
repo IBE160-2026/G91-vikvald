@@ -4,6 +4,7 @@ Eksempler på at KI-forslag er avvist eller rettet, og på feil KI gjorde. Nyest
 
 | Dato | Hva KI gjorde | Hvem oppdaget det | Hva som ble gjort | Spor |
 |---|---|---|---|---|
+| 2026-12-03 | Den nye, lengre teksten på merket presset spørsmålet sammen i feillistene på smale skjermer. | En egen KI-agent, i gjennomgangen | Merket står nå under spørsmålet, med en ny test som feilet før rettelsen. | #383, `2993fcc` |
 | 2026-12-03 | Første versjon av demomeldingene kunne lese opp feil tekst for skjermleseren når siden lastet tregt. | En egen KI-agent, i gjennomgangen | Rettet, med en ny test som feiler uten rettelsen. | #369, `8825b92` |
 | 2026-12-03 | Første versjon av demoinnholdet kunne miste et modellkort når en side hadde to punktlister. | En egen KI-agent, i gjennomgangen | Rettet, med strengere tester. | #372, `5296cab` |
 | 2026-12-03 | Anbefalte først å utvide demomodellen med en gang. | Jeg, da jeg spurte om omfang og verdi | Anbefalingen ble endret til lav prioritet og ført som egen sak. | #391 |

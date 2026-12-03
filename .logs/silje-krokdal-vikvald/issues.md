@@ -201,6 +201,6 @@
 - [ ] 2026-12-03 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — skriv notatene om AIDA (minst fem korte sider, ett steg per side) og segmentering (én side) før kodestopp 07.12 (#13)
 - [ ] 2026-12-03 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — rett resten av funnene fra brukertestene: #373, #382, #385, #386 og #387; #384 bare hvis det blir tid
 - [ ] 2026-12-03 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — finn årsaken til de ustabile Playwright-testene, og la `logg-inn.spec.ts` bruke riktig adresse (#396)
-- [ ] 2026-12-03 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — før #383 i KI-sporet etter at Silje har godkjent teksten
+- [x] 2026-12-03 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — før #383 i KI-sporet etter at Silje har godkjent teksten (løst 2026-12-03)
 - [ ] 2026-12-03 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — utvid demomodellen bare hvis det blir tid før kodestopp (#391)
 - [ ] 2026-12-03 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — bygg Siljes egen app på port 3000 på nytt, så den får rettelsene
