@@ -19,7 +19,7 @@ Skissene ligger i [`mockups/`](mockups/). **Dokumentene vinner ved konflikt med 
 - **Språk:** norsk bokmål i hele grensesnittet (FR-1). Sidene har `lang="nb"` (NFR-12).
 - **Teknologi:** teknisk stakk og eventuelt UI-bibliotek er ikke bestemt i UX-arbeidet. Det avgjøres i arkitekturen. Dette dokumentet beskriver oppførsel uavhengig av bibliotek.
 - **Visuell referanse:** [DESIGN.md](DESIGN.md). Tokens henvises som `{colors.brand}` osv.
-- **Demomodus** er standard (NFR-2). Grensesnittet er likt i demomodus og med ekte språkmodell. Forskjellen vises på kontosiden. Vilkårsteksten (05) er den samme i begge moduser og har alltid innholdet i NFR-6, slik FR-11 krever. I demomodus får den i tillegg setningen «I demomodus sendes ingenting ut.» Merknadene på 04 og 13, kontosiden og ventetiden tilpasses modusen: i demomodus står det at ingenting sendes ut, og at innholdet tar noen sekunder å lage (NFR-2, NFR-17).
+- **Demomodus** er standard (NFR-2). Grensesnittet er likt i demomodus og med ekte språkmodell. Forskjellen vises på kontosiden. Vilkårsteksten (05) er den samme i begge moduser og har alltid innholdet i NFR-6, slik FR-11 krever. I demomodus får den i tillegg setningen «I demomodus sendes ingenting ut.» Merknadene på 04 og 13, kontosiden og ventetiden tilpasses modusen: i demomodus står det at ingenting sendes ut, og at innholdet tar noen sekunder å lage (NFR-2, NFR-17). Meldingene om ingenting nytt, færre enn valgt og for få sammendragspunkter sier hva demomodellen gjorde (#369).
 - **Tre moduser:** forsiden uten sidemeny, arbeidssider med sidemeny (emnetre), og øving der sidemenyen blir et øktpanel.
 
 ## Informasjonsarkitektur (Information Architecture)
@@ -105,6 +105,11 @@ PRD-en sier hva meldingene skal inneholde. Ordlyden under er godkjent av Silje 1
 | Generering feilet | FR-21 | «Vi klarte ikke å lage quizspørsmålene. Ingenting er lagret. Prøv igjen.» |
 | Færre enn valgt | FR-18, FR-38 | «Det ble laget 12 av inntil 20 spørsmål. Notatene ga ikke grunnlag for flere.» |
 | Ingen modeller funnet | FR-47 | «Vi fant ingen modeller eller lister i denne forelesningen.» |
+| Demomodus: ingenting nytt | FR-18, FR-47, NFR-2a (#369) | «Demomodellen fant ikke noe nytt å lage fra disse notatene. Den følger enkle regler og lager ikke det samme to ganger.» |
+| Demomodus: færre enn valgt | FR-18, NFR-2a (#369) | «Det ble laget 3 av inntil 20 flashcards. Demomodellen fant ikke flere i disse notatene.» |
+| Demomodus: for få punkter til sammendrag | FR-53, NFR-2a (#369) | «Demomodellen lager høyst ett punkt per side, og et sammendrag trenger minst 5 punkter. Har du et sammendrag fra før, er det beholdt.» |
+
+De tre tekstene for demomodus er godkjent av Silje 03.12.2026. I demomodus sier merknaden på sammendragssiden «testmodell» i stedet for «språkmodell» (#369).
 
 ## Komponentmønstre (Component Patterns)
 

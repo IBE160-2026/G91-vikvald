@@ -8,6 +8,7 @@ import { iconProps } from "@/components/icon";
 import { JobStatus } from "@/components/job-status";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api";
+import { useAppConfig } from "@/lib/config";
 import { FALLBACK_MESSAGE, messageFor } from "@/lib/messages";
 
 import { contentCountsQueryKey, fetchLatestJobs, latestJobsQueryKey, startJob } from "../api";
@@ -47,6 +48,8 @@ export function SummaryRemake({ lectureId, lectureName, onJobEnded }: SummaryRem
   const queryClient = useQueryClient();
   const followJob = useFollowJob();
   const jobs = useQuery({ queryKey: latestJobsQueryKey(lectureId), queryFn: () => fetchLatestJobs(lectureId) });
+  const config = useAppConfig();
+  const demo = config.data?.demo_mode === true;
   const [starting, setStarting] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const [startError, setStartError] = useState<string | null>(null);
@@ -100,7 +103,8 @@ export function SummaryRemake({ lectureId, lectureName, onJobEnded }: SummaryRem
   }
 
   const running = starting || job?.status === "running";
-  const outcome = job && !starting ? jobOutcome(job) : null;
+  // It waits for the config, so the text does not change after it is read out.
+  const outcome = job && !starting && config.isFetched ? jobOutcome(job, demo) : null;
   const failed = outcome?.type === "failed" && !startError ? outcome.text : null;
   const waitingText = !running && otherRunning ? generationTexts[otherRunning.kind].waiting : null;
   const error = startError ?? failed ?? (jobs.isError ? FALLBACK_MESSAGE : null);

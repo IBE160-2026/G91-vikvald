@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { CreateRow, type CreateRowState } from "@/components/create-row";
 import { ApiError } from "@/lib/api";
+import { useAppConfig } from "@/lib/config";
 import { FALLBACK_MESSAGE, messageFor } from "@/lib/messages";
 import { filesQueryKey } from "@/modules/files/api";
 
@@ -123,6 +124,10 @@ export function GenerationRow({
   const followJob = useFollowJob();
   const jobs = useQuery({ queryKey: latestJobsQueryKey(lectureId), queryFn: () => fetchLatestJobs(lectureId) });
   const counts = useQuery({ queryKey: contentCountsQueryKey(lectureId), queryFn: () => fetchContentCounts(lectureId) });
+  const config = useAppConfig();
+  const demo = config.data?.demo_mode === true;
+  // True from the first answer or error on, also while it is asked for again.
+  const configAsked = config.isFetched;
   const [starting, setStarting] = useState(false);
   // The kind being started, for the job text before the job is known.
   const [startingKind, setStartingKind] = useState<JobKind>(kind);
@@ -158,17 +163,18 @@ export function GenerationRow({
       }
       return;
     }
-    if (followed.current !== job.id) return;
+    // The text depends on demo mode, so it is not read out before the config is known.
+    if (followed.current !== job.id || !configAsked) return;
     followed.current = null;
     // An older error (e.g. a 409 while this job ran) no longer applies.
     setStartError(null);
     void queryClient.invalidateQueries({ queryKey: contentCountsQueryKey(lectureId) });
-    const outcome = jobOutcome(job);
+    const outcome = jobOutcome(job, demo);
     if (outcome.type === "complete") setAnnouncement(texts.done(job.created ?? 0, lectureName));
     else if (outcome.type === "fewer" || outcome.type === "nothing") setAnnouncement(outcome.text);
     // A failed job is read out by its alert.
     else setAnnouncement("");
-  }, [job, lectureId, lectureName, queryClient, followJob, texts]);
+  }, [job, lectureId, lectureName, queryClient, followJob, texts, demo, configAsked]);
 
   async function start(startKind: JobKind, params: JobParams) {
     setStarting(true);
@@ -244,7 +250,8 @@ export function GenerationRow({
   else if (state === "waiting" && otherRunning) reason = generationTexts[otherRunning.kind].waiting;
 
   // While a new job is being started, the old result no longer applies.
-  const outcome = job && !starting ? jobOutcome(job) : null;
+  // It waits for the config, so the text does not change after it is read out.
+  const outcome = job && !starting && configAsked ? jobOutcome(job, demo) : null;
   const message = outcome?.type === "fewer" || outcome?.type === "nothing" ? outcome.text : null;
   const failed = outcome?.type === "failed" ? outcome.text : null;
   const loadError = jobs.isError || counts.isError ? FALLBACK_MESSAGE : null;

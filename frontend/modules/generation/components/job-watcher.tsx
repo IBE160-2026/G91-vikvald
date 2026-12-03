@@ -8,6 +8,7 @@ import { toast } from "sonner";
 
 import { Toaster } from "@/components/ui/sonner";
 import { ApiError } from "@/lib/api";
+import { useAppConfig } from "@/lib/config";
 import { isSubjectFileCountsQueryKey } from "@/modules/files/api";
 import { isSubjectPracticeQueryKey } from "@/modules/practice/api";
 
@@ -54,12 +55,15 @@ export function JobWatcher({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const pathname = usePathname();
   const pathnameRef = useRef(pathname);
+  const demo = useAppConfig().data?.demo_mode === true;
+  const demoRef = useRef(demo);
   const [followed, setFollowed] = useState<ReadonlySet<string>>(() => new Set());
   const followedRef = useRef(followed);
   useEffect(() => {
     pathnameRef.current = pathname;
+    demoRef.current = demo;
     followedRef.current = followed;
-  }, [pathname, followed]);
+  }, [pathname, demo, followed]);
   // Jobs whose result is being fetched, so each is fetched once at a time.
   const checking = useRef(new Set<string>());
   // False after unmount (logout): a result that arrives then is not shown.
@@ -114,7 +118,7 @@ export function JobWatcher({ children }: { children: ReactNode }) {
             isSubjectPracticeQueryKey(query.queryKey) || isSubjectFileCountsQueryKey(query.queryKey),
         });
         if (!reportsItself(pathnameRef.current, job)) {
-          toast(finishedText(job, job.lecture_name), { duration: TOAST_MS });
+          toast(finishedText(job, job.lecture_name, demoRef.current), { duration: TOAST_MS });
         }
       } catch (error) {
         // Gone (e.g. the lecture was deleted): stop following. Otherwise try

@@ -124,6 +124,7 @@ Dette dokumentet deler kravene i PRD-en, UX-dokumentene og arkitekturen inn i ep
   - Sammendrag: første setning på hver side, med sidetall. Overskriften er tema, eller filnavnet når den mangler (#372).
   - Overskrifter regnes aldri som en del av en setning (#372).
   - Samme fil gir samme resultat; rekkefølgen under øving er likevel tilfeldig. FR-38 gjelder også mock-modellen. FR-31 og SK-13–SK-17 gjelder bare ekte modell.
+  - Meldingene om ingenting nytt, færre enn valgt og for få sammendragspunkter sier hva demomodellen gjorde, ikke at notatene manglet grunnlag (#369).
   - README sier at demoinnholdet er enkelt og mekanisk og viser at funksjonene virker, ikke kvaliteten med ekte modell.
 - NFR-3: Appen leveres med en testbruker og et eksempelemne med forelesninger, filer og ferdig generert innhold. Materialet er skrevet med egne ord eller åpent lisensiert. OpenStax-basert materiale krediteres og deles under CC BY-NC-SA 4.0. OpenStax-PDF-er ligger ikke i repoet; README forklarer hvor de lastes ned.
 - NFR-4: Språkmodellen velges med én innstilling (mock eller Gemini), uten kodeendring. Modellen kalles bare fra serveren, og nøkler sendes aldri til nettleseren. Hemmeligheter ligger i `.env` utenfor Git, og repoet har `.env.example`.
@@ -237,7 +238,7 @@ Det finnes ingen ferdig startmal. Prosjektet er nytt, så **Epic 1 Story 1 må s
 - UX-DR35: Liste over feil (`missed-list`): nummer, spørsmål, kilde, og for quiz «✗ Ditt svar», «✓ Riktig svar» og forklaring. For fritekst: Feil og Delvis riktig med modellsvar og kilde, uten studentens svar.
 - UX-DR36: Kildelenke (`source-link`) som tekst, ikke lenke: filikon og «merkevare-notater.pdf, side 4», uten understreking.
 - UX-DR37: Formelmerke (`formula-flag`): «Inneholder formel – sjekk mot kilden» ordrett, på merknadsflaten med infoikon over kilden.
-- UX-DR38: Sammendragssiden (13): artikkelkolonne på 568 px, temaer som seksjonstitler, kilde på hvert punkt, merknaden «Sammendraget er laget av en språkmodell. Sjekk viktige punkter mot kilden.», og «Lag nytt sammendrag» der det gamle står til det nye er ferdig.
+- UX-DR38: Sammendragssiden (13): artikkelkolonne på 568 px, temaer som seksjonstitler, kilde på hvert punkt, merknaden «Sammendraget er laget av en språkmodell. Sjekk viktige punkter mot kilden.» («testmodell» i demomodus, #369), og «Lag nytt sammendrag» der det gamle står til det nye er ferdig.
 
 **Konto og andre sider**
 

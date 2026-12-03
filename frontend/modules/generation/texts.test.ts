@@ -195,3 +195,38 @@ describe("tekstene for fritekstspørsmål", () => {
     }
   });
 });
+
+describe("tekstene i demomodus (#369)", () => {
+  const NOTHING =
+    "Demomodellen fant ikke noe nytt å lage fra disse notatene. Den følger enkle regler og lager ikke det samme to ganger.";
+
+  it.each(["flashcards", "quiz", "models", "freetext"] as const)("ingenting nytt sier ikke at notatene er dårlige (%s)", (kind) => {
+    const nothing = job({ kind, created: 0 });
+    expect(jobOutcome(nothing, true)).toEqual({ type: "nothing", text: NOTHING });
+    expect(finishedText(nothing, "Uke 37", true)).toBe(NOTHING);
+  });
+
+  it.each([
+    ["flashcards", "flashcards"],
+    ["quiz", "spørsmål"],
+    ["freetext", "spørsmål"],
+  ] as const)("færre enn valgt (%s)", (kind, content) => {
+    expect(jobOutcome(job({ kind, created: 3 }), true)).toEqual({
+      type: "fewer",
+      text: `Det ble laget 3 av inntil 20 ${content}. Demomodellen fant ikke flere i disse notatene.`,
+    });
+  });
+
+  it("for få punkter til sammendrag, men andre feil har den vanlige teksten", () => {
+    const text =
+      "Demomodellen lager høyst ett punkt per side, og et sammendrag trenger minst 5 punkter. Har du et sammendrag fra før, er det beholdt.";
+    const tooFew = job({ kind: "summary", status: "failed", created: null, error_code: "TOO_FEW_SUMMARY_POINTS" });
+    expect(jobOutcome(tooFew, true)).toEqual({ type: "failed", text });
+    expect(finishedText(tooFew, "Uke 37", true)).toBe(text);
+    expect(finishedText(job({ status: "failed", error_code: "GENERATION_FAILED" }), "Uke 37", true)).toBe(FAILED);
+  });
+
+  it("ferdigmeldingen er den samme", () => {
+    expect(finishedText(job(), "Uke 37", true)).toBe(finishedText(job(), "Uke 37"));
+  });
+});

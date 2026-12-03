@@ -4,9 +4,9 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { makePdf } from "./pdf";
 
 const PASSWORD = "hemmelig1";
-const NOTHING_MADE = "Notatene ga ikke grunnlag for flashcards. Ingenting er lagret.";
+const NOTHING_MADE = "Demomodellen fant ikke noe nytt å lage fra disse notatene. Den følger enkle regler og lager ikke det samme to ganger.";
 const FAILED = "Vi klarte ikke å lage flashcardene. Ingenting er lagret. Prøv igjen.";
-const FEWER_3_OF_10 = "Det ble laget 3 av inntil 10 flashcards. Notatene ga ikke grunnlag for flere.";
+const FEWER_3_OF_10 = "Det ble laget 3 av inntil 10 flashcards. Demomodellen fant ikke flere i disse notatene.";
 
 function uniqueEmail(): string {
   return `klara-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@eksempel.no`;
@@ -191,7 +191,7 @@ test.describe("Flashcards (story 3.1 og 3.2)", () => {
     await expect(section.getByText("3 kort", { exact: true })).toBeVisible({ timeout: 10_000 });
     await expect(section.getByRole("alert")).toHaveCount(0);
     await expect(section.getByRole("status")).toHaveText(
-      "Det ble laget 3 av inntil 30 flashcards. Notatene ga ikke grunnlag for flere.",
+      "Det ble laget 3 av inntil 30 flashcards. Demomodellen fant ikke flere i disse notatene.",
     );
   });
 

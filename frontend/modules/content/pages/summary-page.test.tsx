@@ -107,6 +107,7 @@ let outcome: { status: "done" | "failed"; created: number | null; error_code: st
 let holdJob: boolean;
 let startError: { status: number; code: string } | null;
 let running: Job | null;
+let demoMode: boolean;
 
 function job(changes: Partial<Job> = {}): Job {
   return {
@@ -140,6 +141,7 @@ beforeEach(() => {
   holdJob = false;
   startError = null;
   running = null;
+  demoMode = false;
   notFound.mockReset();
   push.mockReset();
   vi.stubGlobal("fetch", fetchMock);
@@ -153,6 +155,9 @@ beforeEach(() => {
     if (path === "/api/subjects/s1") return jsonResponse(200, SUBJECT);
     if (path === "/api/subjects") return jsonResponse(200, [SUBJECT]);
     if (path === "/api/subjects/s1/lectures") return jsonResponse(200, [LECTURE]);
+    if (path === "/api/config") {
+      return jsonResponse(200, { demo_mode: demoMode, feature_mnemonics: true, feature_freetext: true, feature_summary: true });
+    }
     if (path === "/api/overview") return jsonResponse(200, { subjects: [] });
     if (path === "/api/lectures/l1/summary") {
       if (summaryError) return errorResponse(summaryError.status, summaryError.code);
@@ -312,6 +317,20 @@ describe("SummaryPage", () => {
     );
     expect(within(card()).getByRole("button", { name: "Lag nytt sammendrag" })).toBeTruthy();
     expect(notFound).not.toHaveBeenCalled();
+  });
+
+  it("#369: i demomodus er sammendraget laget av en testmodell, og for få punkter forklares med demomodellen", async () => {
+    demoMode = true;
+    outcome = { status: "failed", created: null, error_code: "TOO_FEW_SUMMARY_POINTS" };
+    renderPage();
+    await heading();
+    expect(await screen.findByText("Sammendraget er laget av en testmodell. Sjekk viktige punkter mot kilden.")).toBeTruthy();
+    expect(screen.queryByText(/språkmodell/)).toBeNull();
+    fireEvent.click(await within(card()).findByRole("button", { name: "Lag nytt sammendrag" }));
+    const alert = await within(card()).findByRole("alert", {}, { timeout: 3000 });
+    expect(alert.textContent).toBe(
+      "Demomodellen lager høyst ett punkt per side, og et sammendrag trenger minst 5 punkter. Har du et sammendrag fra før, er det beholdt.",
+    );
   });
 
   it("FR-55: TOO_FEW_SUMMARY_POINTS beholder det gamle med feilteksten og «Prøv igjen»", async () => {

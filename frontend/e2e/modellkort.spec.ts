@@ -16,7 +16,7 @@ import {
 // numbered list of three or more lines under a line of text). Story 7.2: the
 // model cards in the flashcard session, and changing the mnemonic.
 
-const NOTHING = "Vi fant ingen modeller eller lister i denne forelesningen.";
+const NOTHING = "Demomodellen fant ikke noe nytt å lage fra disse notatene. Den følger enkle regler og lager ikke det samme to ganger.";
 
 // Two definitions (two flashcards) and two lists (two model cards).
 const PAGES = [
@@ -98,7 +98,7 @@ test.describe("Modellkort (story 7.1)", () => {
     await expectNoAxeViolations(page);
   });
 
-  test("FR-47: uten lister gir jobben «Vi fant ingen modeller eller lister …» uten «Prøv igjen»", async ({ page }) => {
+  test("FR-47: uten lister gir jobben demomodellens melding uten «Prøv igjen»", async ({ page }) => {
     const lectureId = await lectureWith(page, ["Merkevare er et navn. Pris er det kunden betaler."]);
     await page.goto(`/forelesninger/${lectureId}`);
     const row = createSection(page);

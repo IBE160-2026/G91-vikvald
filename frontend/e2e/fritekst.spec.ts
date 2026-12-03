@@ -19,7 +19,7 @@ import {
 const WIDE = { width: 1280, height: 900 };
 const NARROW = { width: 768, height: 1024 };
 const LECTURE_NAME = "Uke 37: Merkevare";
-const NOTHING = "Notatene ga ikke grunnlag for fritekstspørsmål. Ingenting er lagret.";
+const NOTHING = "Demomodellen fant ikke noe nytt å lage fra disse notatene. Den følger enkle regler og lager ikke det samme to ganger.";
 
 // Seven definitions over two pages: seven questions at most. One sentence per
 // line, so no line runs past the edge of the test PDF's page and gets cut.

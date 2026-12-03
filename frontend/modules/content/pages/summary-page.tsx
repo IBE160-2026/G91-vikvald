@@ -11,6 +11,7 @@ import { iconProps } from "@/components/icon";
 import { NoteSurface } from "@/components/note-surface";
 import { SourceLink } from "@/components/source-link";
 import { ApiError, notFoundOnMissing } from "@/lib/api";
+import { useAppConfig } from "@/lib/config";
 import { formatLocalDate } from "@/lib/dates";
 import { FALLBACK_MESSAGE } from "@/lib/messages";
 import { useDocumentTitle } from "@/lib/use-document-title";
@@ -56,8 +57,8 @@ export function summarySubtitle(summary: Summary): string {
 // After the article in the DOM (to the right on a wide screen) stands the
 // content card: INNHOLD (the themes and their number of points), KILDER (the
 // files the points come from and their pages), and «Lag nytt sammendrag»
-// (SummaryRemake). Under the card the note that a language model made the
-// summary. While a new summary is made, the old one stays.
+// (SummaryRemake). Under the card the note that a language model (in demo mode
+// a test model, #369) made the summary. While a new summary is made, the old one stays.
 //
 // Reading saves no session and does not mark the lecture as practised (FR-56).
 export function SummaryPage({ lectureId }: { lectureId: string }) {
@@ -69,6 +70,7 @@ export function SummaryPage({ lectureId }: { lectureId: string }) {
     queryFn: () => fetchSubject(subjectId!),
     enabled: subjectId !== undefined,
   });
+  const demo = useAppConfig().data?.demo_mode === true;
   const summary = useQuery({ queryKey: summaryQueryKey(lectureId), queryFn: () => fetchSummary(lectureId) });
   const lectureName = lecture.data?.name;
   useDocumentTitle(lectureName ? `Sammendrag – ${lectureName} – Studiekamerat` : null);
@@ -164,7 +166,9 @@ export function SummaryPage({ lectureId }: { lectureId: string }) {
                 </div>
               </div>
               <NoteSurface icon={Info} className="mt-4">
-                <p className="text-ink">Sammendraget er laget av en språkmodell. Sjekk viktige punkter mot kilden.</p>
+                <p className="text-ink">
+                  {`Sammendraget er laget av en ${demo ? "testmodell" : "språkmodell"}. Sjekk viktige punkter mot kilden.`}
+                </p>
               </NoteSurface>
             </aside>
           </div>
