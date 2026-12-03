@@ -45,6 +45,8 @@ const ECONOMICS: Subject = { ...MARKETING, id: "b", name: "Samfunnsøkonomi", co
 type UploadAnswer = { code: string; details?: Record<string, unknown> } | undefined;
 
 let demoMode = true;
+// When set, /api/config answers only after it resolves.
+let configGate: Promise<void> | null = null;
 // The student's terms_accepted_at in the fake backend, and the status the terms call answers with.
 let termsAcceptedAt: string | null = "2026-09-01T08:00:00Z";
 let termsStatus = 200;
@@ -156,6 +158,7 @@ function respond() {
     }
     if (path === "/api/subjects/b/lectures") return jsonResponse(200, []);
     if (path === "/api/config") {
+      if (configGate) await configGate;
       return jsonResponse(200, { demo_mode: demoMode, feature_mnemonics: mnemonics, feature_freetext: freetextFeature, feature_summary: summaryFeature });
     }
     if (path === "/api/lectures/l2/files") {
@@ -278,6 +281,7 @@ function lectureHrefs(nav: HTMLElement): (string | null)[] {
 
 beforeEach(() => {
   demoMode = true;
+  configGate = null;
   termsAcceptedAt = "2026-09-01T08:00:00Z";
   termsStatus = 200;
   uploadAnswer = () => undefined;
@@ -1184,6 +1188,23 @@ describe("Lag og øv (story 3.1 og 3.2)", () => {
     renderPage();
     await startJobWith("Vanlig");
     await waitFor(() => expect(rowStatus().textContent).toBe(text), { timeout: 3000 });
+    expect(within(createRegion()).getByText(text, { selector: "p" })).toBeTruthy();
+  });
+
+  it("#369: kommer demomodus etter at jobben er ferdig, vises og leses bare demoteksten", async () => {
+    files = [uploadedFile("merkevare.pdf", 3)];
+    jobOutcome = { status: "done", created: 3, error_code: null };
+    let answerConfig = () => {};
+    configGate = new Promise((resolve) => (answerConfig = resolve));
+    renderPage();
+    await startJobWith("Vanlig");
+    expect(await within(createRegion()).findByText("3 kort", {}, { timeout: 3000 })).toBeTruthy();
+    expect(rowStatus().textContent).toBe("Lager flashcards …");
+    expect(within(createRegion()).queryByText(/^Det ble laget/)).toBeNull();
+
+    answerConfig();
+    const text = "Det ble laget 3 av inntil 20 flashcards. Demomodellen fant ikke flere i disse notatene.";
+    await waitFor(() => expect(rowStatus().textContent).toBe(text));
     expect(within(createRegion()).getByText(text, { selector: "p" })).toBeTruthy();
   });
 

@@ -19,7 +19,7 @@ Skissene ligger i [`mockups/`](mockups/). **Dokumentene vinner ved konflikt med 
 - **Språk:** norsk bokmål i hele grensesnittet (FR-1). Sidene har `lang="nb"` (NFR-12).
 - **Teknologi:** teknisk stakk og eventuelt UI-bibliotek er ikke bestemt i UX-arbeidet. Det avgjøres i arkitekturen. Dette dokumentet beskriver oppførsel uavhengig av bibliotek.
 - **Visuell referanse:** [DESIGN.md](DESIGN.md). Tokens henvises som `{colors.brand}` osv.
-- **Demomodus** er standard (NFR-2). Grensesnittet er likt i demomodus og med ekte språkmodell. Forskjellen vises på kontosiden. Vilkårsteksten (05) er den samme i begge moduser og har alltid innholdet i NFR-6, slik FR-11 krever. I demomodus får den i tillegg setningen «I demomodus sendes ingenting ut.» Merknadene på 04 og 13, kontosiden og ventetiden tilpasses modusen: i demomodus står det at ingenting sendes ut, og at innholdet tar noen sekunder å lage (NFR-2, NFR-17).
+- **Demomodus** er standard (NFR-2). Grensesnittet er likt i demomodus og med ekte språkmodell. Forskjellen vises på kontosiden. Vilkårsteksten (05) er den samme i begge moduser og har alltid innholdet i NFR-6, slik FR-11 krever. I demomodus får den i tillegg setningen «I demomodus sendes ingenting ut.» Merknadene på 04 og 13, kontosiden og ventetiden tilpasses modusen: i demomodus står det at ingenting sendes ut, og at innholdet tar noen sekunder å lage (NFR-2, NFR-17). Meldingene om ingenting nytt, færre enn valgt og for få sammendragspunkter sier hva demomodellen gjorde (#369).
 - **Tre moduser:** forsiden uten sidemeny, arbeidssider med sidemeny (emnetre), og øving der sidemenyen blir et øktpanel.
 
 ## Informasjonsarkitektur (Information Architecture)

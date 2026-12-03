@@ -126,6 +126,8 @@ export function GenerationRow({
   const counts = useQuery({ queryKey: contentCountsQueryKey(lectureId), queryFn: () => fetchContentCounts(lectureId) });
   const config = useAppConfig();
   const demo = config.data?.demo_mode === true;
+  // True from the first answer or error on, also while it is asked for again.
+  const configAsked = config.isFetched;
   const [starting, setStarting] = useState(false);
   // The kind being started, for the job text before the job is known.
   const [startingKind, setStartingKind] = useState<JobKind>(kind);
@@ -161,7 +163,8 @@ export function GenerationRow({
       }
       return;
     }
-    if (followed.current !== job.id) return;
+    // The text depends on demo mode, so it is not read out before the config is known.
+    if (followed.current !== job.id || !configAsked) return;
     followed.current = null;
     // An older error (e.g. a 409 while this job ran) no longer applies.
     setStartError(null);
@@ -171,7 +174,7 @@ export function GenerationRow({
     else if (outcome.type === "fewer" || outcome.type === "nothing") setAnnouncement(outcome.text);
     // A failed job is read out by its alert.
     else setAnnouncement("");
-  }, [job, lectureId, lectureName, queryClient, followJob, texts, demo]);
+  }, [job, lectureId, lectureName, queryClient, followJob, texts, demo, configAsked]);
 
   async function start(startKind: JobKind, params: JobParams) {
     setStarting(true);
@@ -248,7 +251,7 @@ export function GenerationRow({
 
   // While a new job is being started, the old result no longer applies.
   // It waits for the config, so the text does not change after it is read out.
-  const outcome = job && !starting && !config.isPending ? jobOutcome(job, demo) : null;
+  const outcome = job && !starting && configAsked ? jobOutcome(job, demo) : null;
   const message = outcome?.type === "fewer" || outcome?.type === "nothing" ? outcome.text : null;
   const failed = outcome?.type === "failed" ? outcome.text : null;
   const loadError = jobs.isError || counts.isError ? FALLBACK_MESSAGE : null;

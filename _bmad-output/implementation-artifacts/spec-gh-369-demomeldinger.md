@@ -27,4 +27,16 @@ Med Gemini er alle tekstene som før.
 
 - Jobben lagrer ikke hvorfor ingenting ble laget (alt fantes fra før, eller ingen regel passet). Tekstene er derfor skrevet slik at de stemmer i begge tilfeller, og backend er ikke endret.
 - Raden venter med resultatet til `/api/config` har svart, så teksten ikke bytter etter at skjermleseren har lest den.
-- «Testmodell» følger modusen appen kjører i nå, ikke modusen sammendraget ble laget i.
+- «Testmodell» og de tre meldingene følger modusen appen kjører i nå, ikke modusen innholdet ble laget i. Byttes modus etter en jobb, kan resultatet av den jobben få teksten til den andre modusen. Jobben lagrer ikke modusen, og det endres ikke her.
+
+## Review
+
+Uavhengig gjennomgang av en egen KI-agent 03.12.2026: ingen alvorlige funn, fire mindre og to småting.
+
+Rettet:
+1. Skjermleseren kunne få Gemini-teksten i demomodus når `/api/config` svarte etter at jobben var ferdig.
+2. Feilet `/api/config`, kunne resultatet og «Prøv igjen» forsvinne mens den ble hentet på nytt.
+3. Ventingen på `/api/config` hadde ingen test.
+4. `EXPERIENCE.md` nevner nå meldingene blant forskjellene i demomodus.
+
+Ikke rettet: modusbytte etter en jobb (se over), og at meldingen på andre sider bruker Gemini-teksten hvis `/api/config` ikke har svart.
