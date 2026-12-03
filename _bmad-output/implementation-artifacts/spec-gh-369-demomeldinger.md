@@ -2,7 +2,7 @@
 title: 'Funn #369: si hva demomodellen gjorde når den ikke lager noe nytt'
 type: 'bugfix'
 created: '2026-12-03'
-status: 'in-review'
+status: 'done'
 route: 'oneshot'
 review_loop_iteration: 0
 ---
@@ -40,3 +40,7 @@ Rettet:
 4. `EXPERIENCE.md` nevner nå meldingene blant forskjellene i demomodus.
 
 Ikke rettet: modusbytte etter en jobb (se over), og at meldingen på andre sider bruker Gemini-teksten hvis `/api/config` ikke har svart.
+
+## Godkjenning
+
+Silje prøvde endringen 03.12.2026, og alt fungerte.
