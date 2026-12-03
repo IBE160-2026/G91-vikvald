@@ -66,6 +66,8 @@ Testbrukeren har godtatt vilkårene og har emnet «Markedsføring» med eksamen 
 
 Innholdet er laget av demomodellen. Demoinnholdet er enkelt og mekanisk: det viser at funksjonene virker, ikke hvor godt en ekte språkmodell er.
 
+Demomodellen er ikke en språkmodell. Den leter etter setninger av typen «X er …» og lager flashcards, quiz og fritekstspørsmål av dem. Punktlister med minst tre punkter blir modellkort. Vil du prøve med egne notater i demomodus, bør de ha minst fire slike setninger, hver med punktum til slutt. Med Gemini gjelder ikke dette.
+
 Godt å vite:
 
 - **Bare på tom database.** Testbrukeren lages bare når `APP_ENV=local` og databasen ikke har noen kontoer. Har du startet appen før og laget kontoer, lages hun ikke. Vil du begynne på nytt, sletter denne kommandoen databasen og de opplastede filene (alt forsvinner), og neste `docker compose up` lager testbrukeren:
@@ -75,8 +77,8 @@ Godt å vite:
   ```
 
   En ny oppstart lager aldri en ekstra testbruker. Feiler fyllingen, slettes testbrukeren igjen, appen starter likevel, og neste oppstart prøver på nytt.
-- **Notatene er plassholdere.** De tre notatene i `backend/app/seed/notater/` er laget av KI og merket «PLASSHOLDER – skrives av Silje» øverst. De byttes ut med notater Silje skriver eller godkjenner selv (issue #13).
-- **Kilde og lisens.** Notatene bygger på OpenStax *Principles of Marketing*, som lastes ned gratis fra <https://openstax.org/details/books/principles-marketing>. Notatene krediterer boka nederst, sier at teksten er endret, og deles under CC BY-NC-SA 4.0, som boka (se `backend/app/seed/notater/LISENS.md`). Ingen PDF fra OpenStax ligger i repoet. Vil du prøve appen med et kapittel fra en OpenStax-bok, laster du ned PDF-en fra openstax.org selv, og krediterer OpenStax hvis du deler noe du har laget av den.
+- **Hvem har skrevet notatene.** Silje har skrevet notatet om markedsmiksen. KI har tilpasset setningene til demomodellen og rettet to oversettelsesfeil, og Silje har godkjent teksten. De to andre er plassholdere laget av KI, merket «PLASSHOLDER – skrives av Silje», og byttes ut (issue #13).
+- **Kilde og lisens.** `markedsmiksen` bygger på *Principles of Marketing* (LibreTexts), kapittel 1.1, og deles under CC BY-NC-SA 3.0, som kilden. Teksten er oversatt, forkortet og endret. De to plassholderne bygger på OpenStax *Principles of Marketing*, som lastes ned gratis fra <https://openstax.org/details/books/principles-marketing>. Plassholderne krediterer boka nederst, sier at teksten er endret, og deles under CC BY-NC-SA 4.0, som boka (se `backend/app/seed/notater/LISENS.md`). Ingen PDF fra OpenStax ligger i repoet. Vil du prøve appen med et kapittel fra en OpenStax-bok, laster du ned PDF-en fra openstax.org selv, og krediterer OpenStax hvis du deler noe du har laget av den.
 - **Principles of Economics.** OpenStax *Principles of Economics 3e* ble brukt til å måle regelen for formelsider i story 6.3. Den lastes ned gratis fra <https://openstax.org/details/books/principles-economics-3e> og krediteres OpenStax slik bokas egen lisensside sier. Ingen PDF fra den ligger i repoet.
 - **Endre et notat.** PDF-ene lages fra kildeteksten (`*.md`) med denne kommandoen:
 
@@ -331,6 +333,6 @@ Alle innstillingene har standardverdier, så `.env` er valgfri. Vil du endre noe
 
 Koden er lisensiert under **GNU Affero General Public License versjon 3 (AGPL-3.0)**, se [`LICENSE`](LICENSE). Grunnen er at backenden bruker [PyMuPDF](https://pymupdf.readthedocs.io/) til å lese PDF-er, og PyMuPDF er lisensiert under AGPL-3.0. Den som deler et program som bygger på PyMuPDF, eller lar andre bruke det over nett, må dele kildekoden under AGPL-3.0. Repoet er offentlig og deles, så koden har samme lisens. Lar du andre bruke en endret utgave av appen over nett, må du også tilby dem kildekoden til endringene.
 
-Eksempelnotatene i `backend/app/seed/notater/` er ikke under AGPL. De bygger på OpenStax *Principles of Marketing* og deles under **CC BY-NC-SA 4.0**, som boka (se [`backend/app/seed/notater/LISENS.md`](backend/app/seed/notater/LISENS.md)). Ingen PDF fra OpenStax ligger i repoet.
+Eksempelnotatene i `backend/app/seed/notater/` er ikke under AGPL. `markedsmiksen` bygger på *Principles of Marketing* (LibreTexts), kapittel 1.1, og deles under **CC BY-NC-SA 3.0**. De to plassholderne bygger på OpenStax *Principles of Marketing* og deles under **CC BY-NC-SA 4.0**. Begge følger lisensen til kilden (se [`backend/app/seed/notater/LISENS.md`](backend/app/seed/notater/LISENS.md)). Ingen PDF fra OpenStax ligger i repoet.
 
 Appen bygger på åpen kildekode, blant annet FastAPI, SQLAlchemy, PyMuPDF og pydantic-ai i backenden og Next.js og React i frontenden. Pakkene og versjonene står i `backend/uv.lock` og `frontend/package-lock.json`, og lisensen til hver pakke følger med pakken når den installeres.

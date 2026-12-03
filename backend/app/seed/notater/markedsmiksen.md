@@ -1,21 +1,19 @@
-PLASSHOLDER – skrives av Silje
-Dette notatet ble laget av KI som plassholder. Silje bytter det ut med egne notater.
+# Definisjon av markedsføring
+Definisjonen kommer fra American Marketing Association.
+Markedsføring er aktiviteten, institusjonene og prosessene for å skape, kommunisere, levere og utveksle tilbud som har verdi for kunder, klienter, partnere og samfunnet.
+Å skape tilbud er å samarbeide med leverandører og kunder om noe som har verdi.
+Å kommunisere tilbud er å beskrive dem og lære fra kundene.
+Å levere tilbud er å gi dem til kunder på en måte som optimaliserer verdien.
+Å utveksle tilbud er å bytte noe av verdi mot dem.
 
 # Markedsmiksen
-Notatet handler om verktøyene en bedrift bruker for å nå kundene sine.
-Markedsmiksen er settet av verktøy en bedrift bruker for å skape verdi for kundene.
-Et produkt er alt som kan tilbys et marked for å dekke et ønske eller et behov.
-Prisen er summen kunden gir i bytte mot fordelene ved produktet.
-Distribusjon er arbeidet med å gjøre produktet tilgjengelig for kundene.
-Markedskommunikasjon er måten bedriften informerer og overtaler kundene på.
-
-# De fire P-ene
-Verktøyene deles ofte inn i fire grupper.
-• Produkt: varen eller tjenesten bedriften tilbyr.
-• Pris: hva kunden betaler for produktet.
-• Plass: hvordan produktet når fram til kunden.
-• Påvirkning: hvordan bedriften snakker med markedet.
-En god miks gjør at de fire delene støtter hverandre.
+Markedsføringskomponentene omtales tradisjonelt som de fire P-ene.
+Markedsmiksen er en miks av de fire P-ene i en markedsføringsplan.
+De fire P-ene:
+• Produkt: varer og tjenester.
+• Påvirkning: kommunikasjon.
+• Plass: få produktet til et sted der det blir tilgjengelig for kunder.
+• Pris: beløpet produktet eller tjenesten koster.
 
 # Kilde
-Bygger på OpenStax, Principles of Marketing, https://openstax.org/details/books/principles-marketing. Teksten har blitt endret og forkortet. Lisens: CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/.
+Bygger på Principles of Marketing (LibreTexts), kapittel 1.1. Teksten har blitt oversatt, forkortet og endret. Lisens: CC BY-NC-SA 3.0, https://creativecommons.org/licenses/by-nc-sa/3.0/.
