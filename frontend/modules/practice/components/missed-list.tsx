@@ -3,6 +3,7 @@ import { useId } from "react";
 
 import { FormulaFlag } from "@/components/formula-flag";
 import { SourceLink, type Source } from "@/components/source-link";
+import { cn } from "@/lib/utils";
 
 import { PartialIcon } from "./answer-grid";
 
@@ -62,6 +63,10 @@ type Props =
 // answer is never shown (it is never kept). An item with a lecture (a
 // whole-subject session, story 8.3) shows the lecture's name under the source,
 // as in the quiz list.
+//
+// In the flashcard and quiz lists, a flagged item has the flag and the source
+// on their own row under the question: next to it, the flag's long text would
+// leave the question too little width (#383).
 export function MissedList(props: Props) {
   if (props.kind === "quiz") return <QuizMissedList items={props.items} />;
   if (props.kind === "freetext") return <FreetextMissedList items={props.items} />;
@@ -87,7 +92,7 @@ function FlashcardMissedList({ items }: { items: readonly MissedItem[] }) {
               <span className="sr-only">:</span>
             </span>
             <p className="min-w-0 flex-1 text-body-sm font-medium break-words text-ink">{item.front}</p>
-            <div className="ml-10 flex min-w-0 flex-col gap-2 sm:ml-0">
+            <div className={cn("ml-10 flex min-w-0 flex-col gap-2", item.formula_flag ? "basis-full" : "sm:ml-0")}>
               <FormulaFlag flagged={item.formula_flag} />
               <SourceLink source={item.source} />
             </div>
@@ -115,7 +120,7 @@ function QuizMissedList({ items }: { items: readonly MissedQuizItem[] }) {
                 {item.lecture === undefined && !item.formula_flag ? (
                   <SourceLink source={item.source} />
                 ) : (
-                  <div className="flex min-w-0 flex-col gap-1">
+                  <div className={cn("flex min-w-0 flex-col gap-1", item.formula_flag && "basis-full")}>
                     <FormulaFlag flagged={item.formula_flag} className="mb-1" />
                     <SourceLink source={item.source} />
                     {item.lecture === undefined ? null : (

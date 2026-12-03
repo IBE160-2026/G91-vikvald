@@ -174,7 +174,7 @@ Oppførsel. Visuelt utseende står i DESIGN.md, «Komponenter». Navnene er de s
 | Fritekst før modellsvar | 12 | Tekstfeltet er åpent. Modellsvar og selvvurdering er skjult. Ikke skissert. |
 | Nytt sammendrag | 13 | «Lag nytt sammendrag» starter en jobb. Det gamle sammendraget står til det nye er ferdig, og blir så erstattet (FR-55). [ASSUMPTION] |
 | Økt ferdig | 08, 10 | Øktpanelet er fullt. Innholdet viser resultatet. Økten lagres med dato, type (flashcards, quiz eller fritekst; modellkort er flashcards), omfang (én forelesning eller hele emnet) og poengsum. Enkeltsvar og markeringer lagres ikke (FR-56). |
-| Innhold med formel | Kort, quiz, fritekst, sammendrag | Merket «Siden kan ha formel, figur eller tabell – sjekk mot kilden» (FR-41). Ikke skissert. |
+| Innhold fra side med formel, figur eller tabell | Kort, quiz, fritekst, sammendrag | Merket «Siden kan ha formel, figur eller tabell – sjekk mot kilden» (FR-41). Ikke skissert. |
 | Innloggingsfeil | 01 | Feltet får feilkant og tekst under, og fokus flyttes til feltet (skisse 01). |
 | Konto | 15 | Passord-raden viser bare «Lagret kryptert, aldri i klartekst» (NFR-7). Det finnes ingen endring av e-post eller passord. |
 | Demomodus | 15 | Demomerket vises. Språkmodell-raden sier «Testmodell i demomodus (ellers Google, i EU)». |

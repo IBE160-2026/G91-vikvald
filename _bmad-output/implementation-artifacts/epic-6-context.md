@@ -43,7 +43,7 @@ Let the app generate content with real Gemini on Vertex AI in the EU behind the 
 ## UX & Interaction Patterns
 
 - With `demo_mode=false`: no demo badge; the sentence «I demomodus sendes ingenting ut.» disappears from the terms dialog; account page model row «Gemini fra Google, behandlet i EU»; waiting text «Tar vanligvis under to minutter.»; privacy notice on 04: «Notatene sendes til Googles språkmodell i EU.» and «Ikke last opp personopplysninger, f.eks. navn på medstudenter.» (verbatim).
-- Formula flag (`formula-flag`): shared component in `frontend/components/` on the note surface with info icon, text «Inneholder formel – sjekk mot kilden» verbatim, directly above the source link; shown during practice, in the quiz explanation and in the missed list; not orange or red; read as text by screen readers; hidden when unflagged.
+- Formula flag (`formula-flag`): shared component in `frontend/components/` on the note surface with info icon, text «Siden kan ha formel, figur eller tabell – sjekk mot kilden» (changed in #383) verbatim, directly above the source link; shown during practice, in the quiz explanation and in the missed list; not orange or red; read as text by screen readers; hidden when unflagged.
 - 768 px: no horizontal scroll; sidebar and session panel behind the menu button.
 
 ## Cross-Story Dependencies

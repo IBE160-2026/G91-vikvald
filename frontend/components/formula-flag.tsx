@@ -8,7 +8,8 @@ import { cn } from "@/lib/utils";
 export const FORMULA_FLAG_TEXT = "Siden kan ha formel, figur eller tabell – sjekk mot kilden";
 
 // formula-flag (DESIGN.md, UX-DR37): content made from a page sent as an
-// image (it may have a formula, figure or table the text lacks), or where the model reported something missing. The note
+// image (it may have a formula, figure or table the text lacks), or where the
+// model reported something missing. The note
 // surface with the info icon, never orange or red, placed directly above the
 // source link. Plain text, so screen readers read it with the content. Shared
 // by the flashcard, the quiz explanation and both missed lists. Shows nothing

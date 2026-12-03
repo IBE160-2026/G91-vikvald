@@ -4,8 +4,8 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { makePdf } from "./pdf";
 
 // Story 6.3: a page with a formula drawn as vector curves gets needs_image at
-// upload (FR-40), and what is made from it carries «Siden kan ha formel, figur eller tabell – sjekk
-// mot kilden» directly above the source (FR-41), in demo mode too.
+// upload (FR-40), and what is made from it carries «Siden kan ha formel, figur
+// eller tabell – sjekk mot kilden» directly above the source (FR-41), in demo mode too.
 
 const PASSWORD = "hemmelig1";
 const FLAG_TEXT = "Siden kan ha formel, figur eller tabell – sjekk mot kilden";
@@ -66,6 +66,19 @@ async function expectFlagRightAboveSource(scope: Locator) {
   await expect(flag.locator('xpath=following-sibling::*[1][@data-slot="source-link"]')).toHaveCount(1);
 }
 
+// In the missed list the flag is under the question, so the question keeps its
+// width also on a narrow screen (#383).
+async function expectFlagUnderQuestion(page: Page, row: Locator, question: string) {
+  const front = row.getByText(question, { exact: true });
+  for (const width of [768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const text = (await front.boundingBox())!;
+    const flag = (await row.locator('[data-slot="formula-flag"]').boundingBox())!;
+    expect(flag.y).toBeGreaterThanOrEqual(text.y + text.height);
+    expect(text.width).toBeGreaterThan(300);
+  }
+}
+
 test.describe("Formelmerke (story 6.3)", () => {
   test("FR-40, FR-41: kort fra formelsiden har merket i øvingen og feillista, kort fra tekstsiden ikke", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
@@ -100,6 +113,7 @@ test.describe("Formelmerke (story 6.3)", () => {
     await expect(rows).toHaveCount(2);
     const flagged = rows.filter({ hasText: "formler.pdf, side 1" });
     await expectFlagRightAboveSource(flagged);
+    await expectFlagUnderQuestion(page, flagged, "Elastisitet");
     await expect(rows.filter({ hasText: "formler.pdf, side 2" }).locator('[data-slot="formula-flag"]')).toHaveCount(0);
     await expectNoAxeViolations(page);
   });
@@ -133,7 +147,9 @@ test.describe("Formelmerke (story 6.3)", () => {
     const rows = page.locator('[data-slot="missed-list"]').getByRole("listitem");
     await expect(rows).toHaveCount(questions.length);
     await expect(page.locator('[data-slot="missed-list"] [data-slot="formula-flag"]')).toHaveCount(1);
-    await expectFlagRightAboveSource(rows.filter({ hasText: "formler.pdf, side 1" }));
+    const flagged = rows.filter({ hasText: "formler.pdf, side 1" });
+    await expectFlagRightAboveSource(flagged);
+    await expectFlagUnderQuestion(page, flagged, "Hva er elastisitet?");
     await expectNoAxeViolations(page);
   });
 });
