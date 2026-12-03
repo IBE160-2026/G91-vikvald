@@ -47,11 +47,11 @@ test.describe("UJ-1 / flyt 1: Klara etter en forelesning", () => {
     "Bare PDF-filer kan lastes opp. Lagre Word-dokumentet som PDF (Fil → Lagre som → PDF) og prøv igjen.";
   const NO_TEXT = "Vi fant ingen tekst i denne PDF-en. Den kan være skannet. Last opp en PDF der teksten kan merkes.";
   const TOO_MANY = "Fila har 51 sider. Grensen er 50 sider. Del den opp og last opp delene hver for seg.";
-  const FEWER = "Det ble laget 4 av inntil 20 flashcards. Notatene ga ikke grunnlag for flere.";
-  const QUIZ_FEWER = "Det ble laget 4 av inntil 20 spørsmål. Notatene ga ikke grunnlag for flere.";
+  const FEWER = "Det ble laget 4 av inntil 20 flashcards. Demomodellen fant ikke flere i disse notatene.";
+  const QUIZ_FEWER = "Det ble laget 4 av inntil 20 spørsmål. Demomodellen fant ikke flere i disse notatene.";
   const QUIZ_DONE = "Quizspørsmålene er ferdige: 4 spørsmål i Uke 37: Merkevare.";
   const FAILED = "Vi klarte ikke å lage flashcardene. Ingenting er lagret. Prøv igjen.";
-  const NOTHING_NEW = "Notatene ga ikke grunnlag for flashcards. Ingenting er lagret.";
+  const NOTHING_NEW = "Demomodellen fant ikke noe nytt å lage fra disse notatene. Den følger enkle regler og lager ikke det samme to ganger.";
   const SUMMARY_DONE = "Sammendraget er ferdig: 5 punkter i Uke 37: Merkevare.";
   const NOTES = [
     "Merkevare er et navn som skiller et produkt fra andre.",
@@ -606,7 +606,7 @@ test.describe("UJ-1 / flyt 1: Klara etter en forelesning", () => {
     const card = page.getByRole("complementary", { name: "Om sammendraget" });
     await expect(card.getByText("5 sider", { exact: true })).toBeVisible();
     await expect(card.getByRole("button", { name: "Lag nytt sammendrag" })).toBeVisible();
-    await expect(card.getByText("Sammendraget er laget av en språkmodell. Sjekk viktige punkter mot kilden.")).toBeVisible();
+    await expect(card.getByText("Sammendraget er laget av en testmodell. Sjekk viktige punkter mot kilden.")).toBeVisible();
     await expectNoAxeViolations(page);
 
     // Reading is not a session (FR-56): nothing is saved.

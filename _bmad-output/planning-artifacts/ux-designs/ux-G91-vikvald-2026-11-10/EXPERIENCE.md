@@ -105,6 +105,11 @@ PRD-en sier hva meldingene skal inneholde. Ordlyden under er godkjent av Silje 1
 | Generering feilet | FR-21 | «Vi klarte ikke å lage quizspørsmålene. Ingenting er lagret. Prøv igjen.» |
 | Færre enn valgt | FR-18, FR-38 | «Det ble laget 12 av inntil 20 spørsmål. Notatene ga ikke grunnlag for flere.» |
 | Ingen modeller funnet | FR-47 | «Vi fant ingen modeller eller lister i denne forelesningen.» |
+| Demomodus: ingenting nytt | FR-18, FR-47, NFR-2a (#369) | «Demomodellen fant ikke noe nytt å lage fra disse notatene. Den følger enkle regler og lager ikke det samme to ganger.» |
+| Demomodus: færre enn valgt | FR-18, NFR-2a (#369) | «Det ble laget 3 av inntil 20 flashcards. Demomodellen fant ikke flere i disse notatene.» |
+| Demomodus: for få punkter til sammendrag | FR-53, NFR-2a (#369) | «Demomodellen lager høyst ett punkt per side, og et sammendrag trenger minst 5 punkter. Har du et sammendrag fra før, er det beholdt.» |
+
+De tre tekstene for demomodus er godkjent av Silje 03.12.2026. I demomodus sier merknaden på sammendragssiden «testmodell» i stedet for «språkmodell» (#369).
 
 ## Komponentmønstre (Component Patterns)
 

@@ -1157,6 +1157,7 @@ describe("Lag og øv (story 3.1 og 3.2)", () => {
   });
 
   it("FR-18, UX-DR44: færre enn valgt står på merknadsflaten og leses opp, og står til neste jobb starter", async () => {
+    demoMode = false;
     files = [uploadedFile("merkevare.pdf", 3)];
     jobOutcome = { status: "done", created: 1, error_code: null };
     renderPage();
@@ -1174,7 +1175,20 @@ describe("Lag og øv (story 3.1 og 3.2)", () => {
     expect(within(createRegion()).queryByText(text, { selector: "p" })).toBeNull();
   });
 
+  it.each([
+    ["ingenting nytt", 0, "Demomodellen fant ikke noe nytt å lage fra disse notatene. Den følger enkle regler og lager ikke det samme to ganger."],
+    ["færre enn valgt", 3, "Det ble laget 3 av inntil 20 flashcards. Demomodellen fant ikke flere i disse notatene."],
+  ])("#369: i demomodus sier meldingen hva demomodellen gjorde (%s), synlig og opplest", async (_name, created, text) => {
+    files = [uploadedFile("merkevare.pdf", 3)];
+    jobOutcome = { status: "done", created, error_code: null };
+    renderPage();
+    await startJobWith("Vanlig");
+    await waitFor(() => expect(rowStatus().textContent).toBe(text), { timeout: 3000 });
+    expect(within(createRegion()).getByText(text, { selector: "p" })).toBeTruthy();
+  });
+
   it("FR-18: færre enn valgt fra en tidligere jobb står etter omlasting, uten å leses opp", async () => {
+    demoMode = false;
     files = [uploadedFile("merkevare.pdf", 3)];
     cardCount = 12;
     latestJob = job({ status: "done", created: 12, discarded: 0, finished_at: "2026-11-21T10:00:03Z" });
@@ -1186,6 +1200,7 @@ describe("Lag og øv (story 3.1 og 3.2)", () => {
   });
 
   it("FR-18, FR-22, UX-DR44: ingen nye kort gir «Notatene ga ikke grunnlag for flashcards. Ingenting er lagret.» synlig og opplest", async () => {
+    demoMode = false;
     files = [uploadedFile("merkevare.pdf", 3)];
     cardCount = 24;
     jobOutcome = { status: "done", created: 0, error_code: null };
@@ -1409,6 +1424,7 @@ describe("Quiz-raden (story 4.1)", () => {
   });
 
   it("FR-30: færre enn valgt og ingenting har quiztekstene", async () => {
+    demoMode = false;
     files = [uploadedFile("merkevare.pdf", 3)];
     quizCount = 12;
     otherJobs = [
@@ -1514,6 +1530,7 @@ describe("Modellkort (story 7.1)", () => {
   });
 
   it("FR-47: ingen modeller funnet gir teksten i det levende området og ingen «Prøv igjen»", async () => {
+    demoMode = false;
     files = [uploadedFile("merkevare.pdf", 3)];
     jobOutcome = { status: "done", created: 0, error_code: null };
     renderPage();
@@ -1695,6 +1712,7 @@ describe("Fritekstspørsmål (story 8.1)", () => {
   });
 
   it("FR-48: «Lag flere» uten nye spørsmål gir «ingenting»-teksten", async () => {
+    demoMode = false;
     files = [uploadedFile("merkevare.pdf", 3)];
     freetextCount = 7;
     jobOutcome = { status: "done", created: 0, error_code: null };
@@ -1708,6 +1726,7 @@ describe("Fritekstspørsmål (story 8.1)", () => {
   });
 
   it("FR-48: færre enn valgt gir den godkjente teksten", async () => {
+    demoMode = false;
     files = [uploadedFile("merkevare.pdf", 3)];
     freetextCount = 7;
     otherJobs = [
@@ -1854,6 +1873,7 @@ describe("Sammendrag (story 9.1 og 9.2)", () => {
   });
 
   it("FR-53: for få punkter gir meldingen for TOO_FEW_SUMMARY_POINTS og «Prøv igjen»", async () => {
+    demoMode = false;
     files = [uploadedFile("merkevare.pdf", 3)];
     jobOutcome = { status: "failed", created: null, error_code: "TOO_FEW_SUMMARY_POINTS" };
     renderPage();

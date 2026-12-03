@@ -2,6 +2,7 @@
 // approved word for word in story 3.2, the quiz texts in story 4.1, the
 // model-card texts in story 7.1 (except the done text, which follows the
 // others), the free-text texts in story 8.1, and the summary texts in story 9.1.
+// The demo-mode texts were approved in #369.
 
 import { messageFor, messageWithDetails } from "@/lib/messages";
 
@@ -14,7 +15,7 @@ export type GenerationTexts = {
   failed: (code: string | null) => string;
   // Done with fewer than chosen. Missing for a type where the student chooses
   // no scope (model cards, the summary): then fewer than requested is no message.
-  fewer?: (created: number, requested: number) => string;
+  fewer?: (created: number, requested: number, demo?: boolean) => string;
   // Done with nothing made.
   nothing: string;
   // Done, for the message on other pages and the end of a full job.
@@ -32,6 +33,21 @@ function failedText(content: string) {
     messageWithDetails(code && FAILED_CODES.has(code) ? code : "GENERATION_FAILED", { content });
 }
 
+// Demo mode (#369): the demo model follows fixed rules and skips what already
+// exists, so «Notatene ga ikke grunnlag …» would blame the notes. The job does
+// not say whether everything was made before or no rule matched, so the texts
+// fit both.
+const DEMO_NOTHING =
+  "Demomodellen fant ikke noe nytt å lage fra disse notatene. Den følger enkle regler og lager ikke det samme to ganger.";
+const DEMO_TOO_FEW_SUMMARY_POINTS =
+  "Demomodellen lager høyst ett punkt per side, og et sammendrag trenger minst 5 punkter. Har du et sammendrag fra før, er det beholdt.";
+
+function fewerText(content: string) {
+  return (created: number, requested: number, demo = false) =>
+    `Det ble laget ${created} av inntil ${requested} ${content}. ` +
+    (demo ? "Demomodellen fant ikke flere i disse notatene." : "Notatene ga ikke grunnlag for flere.");
+}
+
 // A summary job also fails with TOO_FEW_SUMMARY_POINTS (fewer than 5 valid
 // points), which has its own text in the message file.
 const summaryFailed = failedText("sammendraget");
@@ -40,8 +56,7 @@ export const generationTexts: Record<JobKind, GenerationTexts> = {
   flashcards: {
     jobText: "Lager flashcards …",
     failed: failedText("flashcardene"),
-    fewer: (created, requested) =>
-      `Det ble laget ${created} av inntil ${requested} flashcards. Notatene ga ikke grunnlag for flere.`,
+    fewer: fewerText("flashcards"),
     nothing: "Notatene ga ikke grunnlag for flashcards. Ingenting er lagret.",
     done: (created, lectureName) => `Flashcardene er ferdige: ${created} kort i ${lectureName}.`,
     waiting: "Venter til flashcardene er ferdige",
@@ -49,8 +64,7 @@ export const generationTexts: Record<JobKind, GenerationTexts> = {
   quiz: {
     jobText: "Lager quizspørsmål …",
     failed: failedText("quizspørsmålene"),
-    fewer: (created, requested) =>
-      `Det ble laget ${created} av inntil ${requested} spørsmål. Notatene ga ikke grunnlag for flere.`,
+    fewer: fewerText("spørsmål"),
     nothing: "Notatene ga ikke grunnlag for spørsmål. Ingenting er lagret.",
     done: (created, lectureName) => `Quizspørsmålene er ferdige: ${created} spørsmål i ${lectureName}.`,
     waiting: "Venter til quizspørsmålene er ferdige",
@@ -65,8 +79,7 @@ export const generationTexts: Record<JobKind, GenerationTexts> = {
   freetext: {
     jobText: "Lager fritekstspørsmål …",
     failed: failedText("fritekstspørsmålene"),
-    fewer: (created, requested) =>
-      `Det ble laget ${created} av inntil ${requested} spørsmål. Notatene ga ikke grunnlag for flere.`,
+    fewer: fewerText("spørsmål"),
     nothing: "Notatene ga ikke grunnlag for fritekstspørsmål. Ingenting er lagret.",
     done: (created, lectureName) => `Fritekstspørsmålene er ferdige: ${created} spørsmål i ${lectureName}.`,
     waiting: "Venter til fritekstspørsmålene er ferdige",
@@ -83,6 +96,15 @@ export const generationTexts: Record<JobKind, GenerationTexts> = {
   },
 };
 
+function failedJobText(job: Job, demo: boolean): string {
+  if (demo && job.error_code === "TOO_FEW_SUMMARY_POINTS") return DEMO_TOO_FEW_SUMMARY_POINTS;
+  return generationTexts[job.kind].failed(job.error_code);
+}
+
+function nothingText(job: Job, demo: boolean): string {
+  return demo ? DEMO_NOTHING : generationTexts[job.kind].nothing;
+}
+
 // What a row shows about its latest job. failed: the error and «Prøv igjen».
 // nothing/fewer: a calm note. complete/running: nothing.
 export type JobOutcome =
@@ -92,22 +114,23 @@ export type JobOutcome =
   | { type: "complete" }
   | { type: "running" };
 
-export function jobOutcome(job: Job): JobOutcome {
+export function jobOutcome(job: Job, demo = false): JobOutcome {
   const texts = generationTexts[job.kind];
   if (job.status === "running") return { type: "running" };
-  if (job.status === "failed") return { type: "failed", text: texts.failed(job.error_code) };
+  if (job.status === "failed") return { type: "failed", text: failedJobText(job, demo) };
   const created = job.created ?? 0;
-  if (created === 0) return { type: "nothing", text: texts.nothing };
-  if (created < job.requested && texts.fewer) return { type: "fewer", text: texts.fewer(created, job.requested) };
+  if (created === 0) return { type: "nothing", text: nothingText(job, demo) };
+  if (created < job.requested && texts.fewer) {
+    return { type: "fewer", text: texts.fewer(created, job.requested, demo) };
+  }
   return { type: "complete" };
 }
 
 // The message when a job ends while the student is on another page: the
 // result («Flashcardene er ferdige: 18 kort i Uke 37: Merkevare.»), the
 // nothing-made text or the error text.
-export function finishedText(job: Job, lectureName: string): string {
-  const texts = generationTexts[job.kind];
-  if (job.status === "failed") return texts.failed(job.error_code);
+export function finishedText(job: Job, lectureName: string, demo = false): string {
+  if (job.status === "failed") return failedJobText(job, demo);
   const created = job.created ?? 0;
-  return created === 0 ? texts.nothing : texts.done(created, lectureName);
+  return created === 0 ? nothingText(job, demo) : generationTexts[job.kind].done(created, lectureName);
 }

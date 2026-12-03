@@ -21,7 +21,7 @@ import {
 const WIDE = { width: 1280, height: 900 };
 const NARROW = { width: 768, height: 1024 };
 const LECTURE_NAME = "Uke 37: Merkevare";
-const TOO_FEW = "Notatene ga ikke grunnlag for et sammendrag med minst 5 punkter. Det gamle sammendraget er beholdt.";
+const TOO_FEW = "Demomodellen lager høyst ett punkt per side, og et sammendrag trenger minst 5 punkter. Har du et sammendrag fra før, er det beholdt.";
 
 function pages(count: number): string[] {
   return Array.from({ length: count }, (_, index) => `Poeng ${index + 1} står på denne siden.\nMer tekst.`);
@@ -231,7 +231,7 @@ test.describe("Les sammendraget og lag et nytt (story 9.2)", () => {
     await expect(card.getByRole("heading", { level: 2, name: "Innhold" })).toBeVisible();
     await expect(card.getByRole("heading", { level: 2, name: "Kilder" })).toBeVisible();
     await expect(card.getByText("6 sider", { exact: true })).toBeVisible();
-    await expect(card.getByText("Sammendraget er laget av en språkmodell. Sjekk viktige punkter mot kilden.")).toBeVisible();
+    await expect(card.getByText("Sammendraget er laget av en testmodell. Sjekk viktige punkter mot kilden.")).toBeVisible();
     await axeInBothWidths(page);
 
     // A second file, so the new summary differs from the old one.

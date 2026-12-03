@@ -40,6 +40,7 @@ let ended: Partial<TrackedJob>;
 // Statuses /api/jobs/{id} answers with, one per call; then 200.
 let jobStatus = 200;
 let jobStatuses: number[] = [];
+let demoMode = false;
 
 beforeEach(() => {
   pathname = "/";
@@ -47,8 +48,12 @@ beforeEach(() => {
   ended = { status: "done", created: 18, discarded: 0, finished_at: "2026-11-21T10:00:03Z" };
   jobStatus = 200;
   jobStatuses = [];
+  demoMode = false;
   fetchMock.mockImplementation(async (url) => {
     const path = String(url);
+    if (path === "/api/config") {
+      return jsonResponse(200, { demo_mode: demoMode, feature_mnemonics: true, feature_freetext: true, feature_summary: true });
+    }
     if (path === "/api/jobs/active") return jsonResponse(200, current?.status === "running" ? [current] : []);
     if (current && path === `/api/jobs/${current.id}`) {
       const status = jobStatuses.shift() ?? jobStatus;
@@ -140,6 +145,17 @@ describe("JobWatcher", () => {
     finish();
     expect(
       await screen.findByText("Vi klarte ikke å lage flashcardene. Ingenting er lagret. Prøv igjen.", {}, { timeout: 3000 }),
+    ).toBeTruthy();
+  });
+
+  it("#369: i demomodus sier meldingen hva demomodellen gjorde når ingenting ble laget", async () => {
+    demoMode = true;
+    ended = { status: "done", created: 0, discarded: 0, finished_at: "2026-11-21T10:00:03Z" };
+    renderWatcher();
+    await waitFor(() => expect(calls("/api/jobs/active")).toBe(1));
+    finish();
+    expect(
+      await screen.findByText(/^Demomodellen fant ikke noe nytt å lage fra disse notatene\./, {}, { timeout: 3000 }),
     ).toBeTruthy();
   });
 
