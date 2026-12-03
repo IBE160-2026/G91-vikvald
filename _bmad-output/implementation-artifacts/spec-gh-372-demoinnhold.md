@@ -2,7 +2,7 @@
 title: 'Funn #372, del 2: bedre formuleringer i demoinnholdet'
 type: 'bugfix'
 created: '2026-12-03'
-status: 'in-review'
+status: 'done'
 route: 'oneshot'
 review_loop_iteration: 0
 ---
@@ -45,3 +45,8 @@ Kjente begrensninger som ikke rettes, fordi demomodellen skal være enkel:
 - En bunntekst på flere linjer kan bli tema på neste side i sammendraget.
 - En kort linje før et navn («Den norske dagligvarekjeden / Rema 1000 er …») kan bli tatt for en overskrift.
 - Har en forelesning modellkort fra før denne endringen, kan «Lag flere» lage ett av dem på nytt med den nye forsiden.
+- Sammendraget har ett punkt per side. Står to steg på samme side, kommer bare det første med, for eksempel «Handling» i plassholderen for AIDA. Løses i Siljes eget notat med ett steg per side (#13).
+
+## Godkjenning
+
+Silje prøvde endringen 03.12.2026, fant at «Handling» mangler i sammendraget for AIDA-modellen, og godkjente fletting.
