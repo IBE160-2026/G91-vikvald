@@ -405,9 +405,9 @@ test.describe("Universell utforming med eksempelemnet (story 6.6)", () => {
   test("NFR-13, NFR-14, SK-9: forelesningssiden med eksempelnotatene, i 1280 og 768 px", async ({ page }) => {
     await page.goto(`/forelesninger/${lectureId}`);
     await expect(page.locator("main h1")).toHaveText("Markedsmiksen");
-    // 5 flashcards, and 1 model card when the database was seeded with
+    // 6 flashcards, and 1 model card when the database was seeded with
     // FEATURE_MNEMONICS on after story 7.1 (an older seed has none).
-    await expect(createSection(page).getByText(/^[56] kort$/)).toBeVisible();
+    await expect(createSection(page).getByText(/^[67] kort$/)).toBeVisible();
     await checkBothWidths(page, "app");
   });
 
@@ -427,7 +427,7 @@ test.describe("Universell utforming med eksempelemnet (story 6.6)", () => {
     page,
   }) => {
     await page.goto(`/forelesninger/${lectureId}/quiz`);
-    await expect(page.getByText("SPØRSMÅL 1 AV 5")).toBeVisible();
+    await expect(page.getByText("SPØRSMÅL 1 AV 6")).toBeVisible();
     await checkBothWidths(page, "session", "Quiz");
     // Chosen, not confirmed: nothing is answered, so nothing is saved.
     await quizQuestion(page).getByRole("radio").first().check();

@@ -43,9 +43,19 @@ REPO_ROOT = BACKEND.parent
 PLACEHOLDER = "PLASSHOLDER – skrives av Silje"
 OPENSTAX_URL = "https://openstax.org/details/books/principles-marketing"
 NOTE_NAMES = ("markedsmiksen", "segmentering", "aida")
+# Silje's own notes (#13). The others are still placeholders made by AI.
+OWN_NOTES = ("markedsmiksen",)
+PLACEHOLDER_NOTES = tuple(name for name in NOTE_NAMES if name not in OWN_NOTES)
 # The definitions in each note, in order: the fronts of the mock model's cards.
 EXPECTED_FRONTS = {
-    "Markedsmiksen": ["Markedsmiksen", "Et produkt", "Prisen", "Distribusjon", "Markedskommunikasjon"],
+    "Markedsmiksen": [
+        "Markedsføring",
+        "Å skape tilbud",
+        "Å kommunisere tilbud",
+        "Å levere tilbud",
+        "Å utveksle tilbud",
+        "Markedsmiksen",
+    ],
     "Segmentering og målgrupper": ["Segmentering", "Et segment", "En målgruppe", "Posisjonering", "Differensiering"],
     "AIDA-modellen": ["AIDA-modellen", "Oppmerksomhet", "Interesse", "Begjær", "Handling"],
 }
@@ -53,7 +63,7 @@ EXTRA_KIND = "test-summary"
 # The model card the mock makes from each note's list (FR-42-FR-44): AIDA and
 # the four ways to segment have different first letters, the four P's do not.
 EXPECTED_MODEL_CARDS = {
-    "Markedsmiksen": ("Forklar Verktøyene deles ofte inn i fire grupper.", None),
+    "Markedsmiksen": ("Forklar De fire P-ene.", None),
     "Segmentering og målgrupper": ("Forklar Bedrifter bruker gjerne flere kriterier samtidig.", "GDPA"),
     "AIDA-modellen": ("Forklar Rekkefølgen gir navnet til modellen.", "AIDA"),
 }
@@ -440,8 +450,11 @@ def test_nfr3_three_notes_with_pdfs() -> None:
 
 @pytest.mark.parametrize("name", NOTE_NAMES)
 def test_nfr3_note_is_marked_placeholder(name: str) -> None:
-    lines = (NOTES_DIR / f"{name}.md").read_text(encoding="utf-8").splitlines()
-    assert lines[0] == PLACEHOLDER
+    source = (NOTES_DIR / f"{name}.md").read_text(encoding="utf-8")
+    if name in PLACEHOLDER_NOTES:
+        assert source.splitlines()[0] == PLACEHOLDER
+    else:
+        assert "PLASSHOLDER" not in source
 
 
 @pytest.mark.parametrize("name", NOTE_NAMES)
@@ -457,7 +470,16 @@ def test_nfr3_note_has_definitions_and_a_bullet_list(name: str) -> None:
     assert len(bullets) >= 3
 
 
-@pytest.mark.parametrize("name", NOTE_NAMES)
+@pytest.mark.parametrize("name", OWN_NOTES)
+def test_nfr3_own_note_credits_its_source_at_the_bottom(name: str) -> None:
+    lines = (NOTES_DIR / f"{name}.md").read_text(encoding="utf-8").strip().splitlines()
+    assert lines[-2] == "# Kilde"
+    for part in ("LibreTexts", "Principles of Marketing", "kapittel", "oversatt", "endret", "CC BY-NC-SA 3.0"):
+        assert part in lines[-1]
+    assert "OpenStax" not in lines[-1]
+
+
+@pytest.mark.parametrize("name", PLACEHOLDER_NOTES)
 def test_nfr3_note_credits_openstax_at_the_bottom(name: str) -> None:
     lines = (NOTES_DIR / f"{name}.md").read_text(encoding="utf-8").strip().splitlines()
     bottom = " ".join(lines[-2:])
@@ -480,7 +502,7 @@ def test_nfr3_note_pdf_text_matches_source(name: str) -> None:
 
 def test_nfr3_notes_licence_file() -> None:
     licence = (NOTES_DIR / "LISENS.md").read_text(encoding="utf-8")
-    for part in ("CC BY-NC-SA 4.0", "OpenStax", "Principles of Marketing", OPENSTAX_URL, "PLASSHOLDER", "#13"):
+    for part in ("CC BY-NC-SA 3.0", "LibreTexts", "CC BY-NC-SA 4.0", "OpenStax", "Principles of Marketing", OPENSTAX_URL, "PLASSHOLDER", "#13"):
         assert part in licence
 
 
