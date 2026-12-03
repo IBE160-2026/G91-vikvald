@@ -39,7 +39,7 @@ def test_372_en_setning_over_flere_linjer_er_ikke_en_overskrift() -> None:
     [
         "Pris er viktig",
         "en liten bokstav først",
-        "Dette er en altfor lang linje til å kunne være en overskrift",
+        "Denne altfor lange linja med ni ord passer ikke",
         "Linja slutter med punktum.",
         "• Et kulepunkt",
     ],
@@ -51,3 +51,20 @@ def test_372_linjer_som_ikke_er_overskrifter(line: str) -> None:
 def test_372_den_siste_linja_er_aldri_en_overskrift() -> None:
     assert sentences("Pris\nPlass") == ["Plass"]
     assert sentences("Pris") == ["Pris"]
+
+
+def test_372_en_linje_som_slutter_med_et_bindeord_fortsetter_paa_neste_linje() -> None:
+    assert sentences("Markedsmiksen til\nPhilip Kotler er et rammeverk.") == [
+        "Markedsmiksen til Philip Kotler er et rammeverk."
+    ]
+
+
+def test_372_mange_korte_linjer_er_innhold_og_bare_den_forste_er_overskrift() -> None:
+    lines = ["Fordeler med merkevare", "Høyere pris", "Lojale kunder", "Lettere lansering"]
+    assert heading_flags(lines) == [True, False, False, False]
+    # A title and a subtitle are both headings.
+    assert heading_flags(["Markedsføring", "Innledning", "Kunden har behov."]) == [True, True, False]
+
+
+def test_372_overskrift_kan_staa_etter_og_rett_foer_en_punktliste() -> None:
+    assert heading_flags(["• Kjerneprodukt", "Prisstrategier", "• Skumming"]) == [False, True, False]

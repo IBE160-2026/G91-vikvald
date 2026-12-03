@@ -79,7 +79,7 @@ def test_372_overskriften_er_tema_og_staar_aldri_i_punktet() -> None:
     pages = [
         page("AIDA-modellen\nNotatet beskriver fire steg.\nDe fire stegene\nFørst kommer oppmerksomhet.", 1),
         page("Interesse kommer etterpå.", 2),
-        page("Begjær\nKunden ønsker seg produktet.", 3),
+        page("Del to\nBegjær\nKunden ønsker seg produktet.", 3),
         page("En annen fil uten overskrift.", 1, OTHER_FILE_ID, "b.pdf"),
     ]
     assert [(item["theme"], item["text"]) for item in summary.mock_rule(pages, options())] == [

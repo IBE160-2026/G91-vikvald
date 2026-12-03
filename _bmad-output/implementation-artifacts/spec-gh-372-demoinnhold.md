@@ -29,3 +29,19 @@ review_loop_iteration: 0
 - Tomt felt på et begrepskort gir «Skriv inn begrepet.»
 - Plassholderlinja øverst i `aida.md` blir tema på side 1 i sammendraget til Siljes eget notat erstatter den (#13).
 - Boksen «Sammendraget er laget av en språkmodell» i demomodus er ikke endret.
+
+## Review
+
+Uavhengig gjennomgang av en egen KI-agent 03.12.2026: én reell feil og seks mindre funn.
+
+Rettet:
+1. Med to punktlister på samme side kunne det ene modellkortet forsvinne.
+2. En linje som slutter med «til», «og» eller lignende, regnes ikke lenger som overskrift.
+3. Mange korte linjer etter hverandre regnes som innhold, ikke overskrifter.
+4. Testene av reglene er strengere.
+
+Kjente begrensninger som ikke rettes, fordi demomodellen skal være enkel:
+- «Det er …» under flere overskrifter gir bare ett kort, «Det».
+- En bunntekst på flere linjer kan bli tema på neste side i sammendraget.
+- En kort linje før et navn («Den norske dagligvarekjeden / Rema 1000 er …») kan bli tatt for en overskrift.
+- Har en forelesning modellkort fra før denne endringen, kan «Lag flere» lage ett av dem på nytt med den nye forsiden.

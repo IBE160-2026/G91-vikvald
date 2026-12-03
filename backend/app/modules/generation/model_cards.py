@@ -50,7 +50,8 @@ def mnemonic_for(points: list[str]) -> str | None:
 def _lists_on_page(page: Page) -> list[tuple[str, list[str]]]:
     """(what the list is about, the points) for every run of three or more list
     lines on the page that has a line above it. That is the line above, or the
-    nearest heading when the line above is a whole sentence (#372). Blank lines
+    nearest heading after the list before, when the line above is a whole
+    sentence (#372). Blank lines
     are skipped."""
     lines = text_lines(page.text)
     headings = heading_flags(lines)
@@ -67,7 +68,13 @@ def _lists_on_page(page: Page) -> list[tuple[str, list[str]]]:
         if start > 0 and len(points) >= MIN_POINTS:
             above = lines[start - 1]
             if above[-1] in ".!?":
-                above = next((lines[i] for i in range(start - 2, -1, -1) if headings[i]), above)
+                # Never past the list before, whose heading belongs to that list.
+                for i in range(start - 2, -1, -1):
+                    if LIST_MARKER.match(lines[i]):
+                        break
+                    if headings[i]:
+                        above = lines[i]
+                        break
             found.append((above, points))
     return found
 

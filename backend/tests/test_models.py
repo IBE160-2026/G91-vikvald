@@ -110,6 +110,26 @@ def test_372_overskriften_brukes_naar_linja_over_er_en_setning() -> None:
     assert card["front"] == "Forklar fire måter å dele markedet på."
 
 
+def test_372_to_lister_med_hver_sin_overskrift_gir_to_kort() -> None:
+    text = (
+        "Produktnivåer\nEt produkt består av tre nivåer.\n• Kjerneprodukt\n• Fysisk produkt\n• Utvidet produkt\n"
+        "Prisstrategier\nBedriften velger mellom tre strategier.\n• Skumming\n• Penetrering\n• Konkurransebasert"
+    )
+    assert [card["front"] for card in mock([page(text)])] == ["Forklar produktnivåer.", "Forklar prisstrategier."]
+
+
+def test_372_to_lister_under_samme_overskrift_gir_to_kort() -> None:
+    text = (
+        "Innledning\nTeksten handler om miksen.\nMarkedsmiksen\nFørst kommer fire deler.\n• Produkt\n• Pris\n• Plass\n"
+        "Tjenester har tre til.\n• Personer\n• Prosess\n• Fysiske bevis"
+    )
+    assert [card["front"] for card in mock([page(text)])] == [
+        # The nearest heading, not the first on the page.
+        "Forklar markedsmiksen.",
+        "Forklar tjenester har tre til.",
+    ]
+
+
 def test_nfr2a_linja_over_med_bare_tegn_gir_ingen_kort() -> None:
     assert mock([page(list_page("...", ["Attention", "Interest", "Desire", "Action"]))]) == []
 
