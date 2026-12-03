@@ -14,7 +14,9 @@ from app.modules.generation.mock_text import heading_flags, inline_term
         ("Segmentering", "segmentering"),
         ("De fire P-ene", "de fire P-ene"),
         ("The marketing mix", "the marketing mix"),
-        # Another capital letter: a name or an abbreviation.
+        ("Deler av AIDA", "deler av AIDA"),
+        ("Modellen AIDA", "modellen AIDA"),
+        # An abbreviation first, or a name of two words.
         ("AIDA-modellen", "AIDA-modellen"),
         ("Philip Kotler", "Philip Kotler"),
     ],

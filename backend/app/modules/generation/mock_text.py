@@ -61,10 +61,13 @@ def heading_flags(lines: list[str]) -> list[bool]:
 
 def inline_term(term: str) -> str:
     """The term as it is written inside a sentence: «Et produkt» -> «et
-    produkt», «De fire P-ene» -> «de fire P-ene». A term with another capital
-    letter («AIDA-modellen», «Philip Kotler») is left as it is. A name of one
-    word («Porter») cannot be told from a term and gets a small letter."""
-    first = term.split(" ")[0]
-    if first.casefold() in _ARTICLES or not any(char.isupper() for char in term[1:]):
+    produkt», «Deler av AIDA» -> «deler av AIDA». The first word is left as it is
+    when it has another capital letter («AIDA-modellen») or a name follows
+    («Philip Kotler»). A name of one word («Porter») cannot be told from a term
+    and gets a small letter."""
+    first, _, rest = term.partition(" ")
+    abbreviation = any(char.isupper() for char in first[1:])
+    name = rest[:1].isupper() and rest[1:2].islower()
+    if first.casefold() in _ARTICLES or not (abbreviation or name):
         return term[:1].lower() + term[1:]
     return term
