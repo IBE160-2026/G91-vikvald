@@ -51,7 +51,7 @@ const DATE_Y = 60;
 const LABEL_GAP_PX = 40;
 // «3 uker igjen»: the narrowest dashed part it fits under (beside «Eksamen»), how
 // far it is moved away from «Eksamen», and its distance to a station's label.
-const TIME_LEFT_MIN_PX = 130;
+const TIME_LEFT_MIN_PX = 116;
 const TIME_LEFT_SHIFT_PX = 14;
 const TIME_LEFT_GAP_PX = 64;
 // Labels under the line have a white edge, so the «I dag» pin never runs through them.
