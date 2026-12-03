@@ -152,7 +152,7 @@ test.describe("Øv på modellkort (story 7.2)", () => {
     await expect(page).toHaveURL(new RegExp(`/forelesninger/${lectureId}/flashcards$`));
 
     const card = page.locator("[data-slot='flashcard']");
-    await expect(card.getByText("Forklar Deler av AIDA.")).toBeVisible();
+    await expect(card.getByText("Forklar deler av AIDA.", { exact: true })).toBeVisible();
     await expect(card.locator("ol")).toHaveCount(0);
     await page.keyboard.press(" ");
     const points = card.locator("[data-slot='model-card-back'] ol > li");

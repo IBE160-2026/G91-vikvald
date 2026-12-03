@@ -98,11 +98,11 @@ async def lecture(client: AsyncClient) -> str:
 async def test_nfr2a_mock_gir_ett_sporsmal_per_definisjon_i_leserekkefolge() -> None:
     questions = await MockGenerator().generate("quiz", fixture_pages(), options())
     assert [(q["question"], q["page_no"]) for q in questions] == [
-        ("Hva er Merkevare?", 1),
-        ("Hva er Segmentering?", 1),
-        ("Hva er Posisjonering?", 1),
-        ("Hva er A brand?", 2),
-        ("Hva er The marketing mix?", 2),
+        ("Hva er merkevare?", 1),
+        ("Hva er segmentering?", 1),
+        ("Hva er posisjonering?", 1),
+        ("Hva er a brand?", 2),
+        ("Hva er the marketing mix?", 2),
     ]
     first = questions[0]
     assert first["options"] == [
@@ -138,12 +138,12 @@ async def test_nfr2a_faerre_enn_fire_definisjoner_gir_ingenting() -> None:
 async def test_nfr2a_samme_begrep_to_ganger_teller_en_gang() -> None:
     pages = [Page(FILE_ID, 1, definitions(["En", "To", "en", "Tre", "Fire"]))]
     questions = await MockGenerator().generate("quiz", pages, options())
-    assert [q["question"] for q in questions] == ["Hva er En?", "Hva er To?", "Hva er Tre?", "Hva er Fire?"]
+    assert [q["question"] for q in questions] == ["Hva er en?", "Hva er to?", "Hva er tre?", "Hva er fire?"]
 
 
 async def test_fr33_kjente_sporsmal_hoppes_over_uten_forskjell_paa_store_og_smaa() -> None:
     questions = await MockGenerator().generate("quiz", fixture_pages(), options({"hva er merkevare?"}))
-    assert [q["question"] for q in questions][0] == "Hva er Segmentering?"
+    assert [q["question"] for q in questions][0] == "Hva er segmentering?"
     assert len(questions) == 4
 
 
@@ -152,7 +152,7 @@ async def test_sk4_ugyldig_mock_odelegger_tre_av_fire_quizsporsmal() -> None:
     assert len(items) == 5
     pages = fixture_pages()
     valid = [item for item in items if quiz.validate_item(item, pages) is not None]
-    assert [item["question"] for item in valid] == ["Hva er Merkevare?", "Hva er The marketing mix?"]
+    assert [item["question"] for item in valid] == ["Hva er merkevare?", "Hva er the marketing mix?"]
 
 
 # --- validate_item -----------------------------------------------------------
@@ -216,10 +216,10 @@ def test_fr30_validate_item_godtar_gyldig_sporsmal() -> None:
 
 def test_fr30_blandingen_er_fast_og_riktig_svar_folger_med() -> None:
     options_in = ("riktig", "feil 1", "feil 2", "feil 3")
-    shuffled, correct = shuffle_options("Hva er X?", options_in, 0)
+    shuffled, correct = shuffle_options("Hva er x?", options_in, 0)
     assert sorted(shuffled) == sorted(options_in)
     assert shuffled[correct] == "riktig"
-    assert shuffle_options("Hva er X?", options_in, 0) == (shuffled, correct)
+    assert shuffle_options("Hva er x?", options_in, 0) == (shuffled, correct)
 
 
 async def test_fr30_riktig_svar_staar_ikke_paa_samme_plass_i_alle(
@@ -385,7 +385,7 @@ async def test_sk4_mock_invalid_forkaster_quizsporsmal_og_gir_faerre(
     await _finish_jobs()
     [job] = await _latest(client, lecture)
     assert (job["status"], job["created"], job["discarded"]) == ("done", 2, 3)
-    assert [q.question for q in await _questions(engine)] == ["Hva er Merkevare?", "Hva er The marketing mix?"]
+    assert [q.question for q in await _questions(engine)] == ["Hva er merkevare?", "Hva er the marketing mix?"]
 
 
 async def test_fr21_port_som_feiler_gir_failed_og_ingen_sporsmal(

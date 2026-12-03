@@ -7,7 +7,6 @@ The module is called model_cards (not models) because generation/models.py
 already holds the module's tables; the kind is still "models".
 """
 
-import re
 import uuid
 from pathlib import Path
 from typing import Any
@@ -16,6 +15,7 @@ from pydantic import StrictInt, StrictStr, ValidationError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.modules.content.service import NewModelCard, add_model_cards, model_card_fronts
+from app.modules.generation.mock_text import LIST_MARKER, heading_flags, inline_term, text_lines
 from app.modules.generation.port import FormulaReport, GenerationOptions, Page
 from app.modules.generation.registry import ContentType, ValidItem, register_content_type
 
@@ -23,10 +23,8 @@ KIND = "models"
 INSTRUCTIONS_FILE = Path(__file__).resolve().parent / "instructions" / "models.md"
 # A model or list needs at least three points, for the mock and the real model (FR-45).
 MIN_POINTS = 3
-# The front the mock writes: «Forklar [the line above the list].»
+# The front the mock writes: «Forklar [the heading or the line above the list].»
 FRONT_PREFIX = "Forklar "
-# A list line: a bullet (•, ◦, ▪, -, –, *) or a number with «.» or «)», then a space.
-_LIST_MARKER = re.compile(r"^\s*(?:[•◦▪\-–*]|\d{1,3}[.)])\s+")
 # What ends the line above the list and is dropped before «.» is added.
 _FRONT_END = ".:;?!"
 
@@ -50,28 +48,42 @@ def mnemonic_for(points: list[str]) -> str | None:
 
 
 def _lists_on_page(page: Page) -> list[tuple[str, list[str]]]:
-    """(the line above, the points) for every run of three or more list lines
-    on the page that has a line above it. Blank lines are skipped."""
-    lines = [line.strip() for line in page.text.splitlines() if line.strip()]
+    """(what the list is about, the points) for every run of three or more list
+    lines on the page that has a line above it. That is the line above, or the
+    nearest heading after the list before, when the line above is a whole
+    sentence (#372). Blank lines
+    are skipped."""
+    lines = text_lines(page.text)
+    headings = heading_flags(lines)
     found: list[tuple[str, list[str]]] = []
     index = 0
     while index < len(lines):
-        if not _LIST_MARKER.match(lines[index]):
+        if not LIST_MARKER.match(lines[index]):
             index += 1
             continue
         start = index
-        while index < len(lines) and _LIST_MARKER.match(lines[index]):
+        while index < len(lines) and LIST_MARKER.match(lines[index]):
             index += 1
-        points = [_LIST_MARKER.sub("", line, count=1).strip() for line in lines[start:index]]
+        points = [LIST_MARKER.sub("", line, count=1).strip() for line in lines[start:index]]
         if start > 0 and len(points) >= MIN_POINTS:
-            found.append((lines[start - 1], points))
+            above = lines[start - 1]
+            if above[-1] in ".!?":
+                # Never past the list before, whose heading belongs to that list.
+                for i in range(start - 2, -1, -1):
+                    if LIST_MARKER.match(lines[i]):
+                        break
+                    if headings[i]:
+                        above = lines[i]
+                        break
+            found.append((above, points))
     return found
 
 
 def mock_rule(pages: list[Page], options: GenerationOptions) -> list[dict[str, Any]]:
     """One model card per list (NFR-2a): a line followed by three or more lines
     that start with a bullet or a number, on one page. The front is «Forklar
-    [the line above, without a closing . : ; ? or !].», the points are the list
+    [the line above, or the heading when that line is a sentence, without a
+    closing . : ; ? or !].», the points are the list
     lines without bullet or number, and the mnemonic follows FR-43/FR-44. A list
     with a point without any letter gives no card. Cards whose front (ignoring
     case) is in options.existing_keys, or was made earlier in this run, are
@@ -86,7 +98,7 @@ def mock_rule(pages: list[Page], options: GenerationOptions) -> list[dict[str, A
             # A line of only punctuation names nothing to explain.
             if not above_text:
                 continue
-            front = f"{FRONT_PREFIX}{above_text}."
+            front = f"{FRONT_PREFIX}{inline_term(above_text)}."
             if front.casefold() in seen:
                 continue
             seen.add(front.casefold())

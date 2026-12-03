@@ -117,10 +117,12 @@ Dette dokumentet deler kravene i PRD-en, UX-dokumentene og arkitekturen inn i ep
 - NFR-2: Demomodus er standard. En mock-modell lager innhold fra teksten i den opplastede fila etter NFR-2a, med sidetall som finnes, og samme svar for samme fil. Ingen nøkkel, konto eller internett trengs, og alle funksjoner kan prøves, også med en ny PDF.
 - NFR-2a: Mock-modellen bruker bare teksten i filene og leter etter definisjonssetninger («er»/«is»):
   - Flashcards: ett begrepskort per definisjonssetning; ordene før «er»/«is» foran, hele setningen bak; kilden er siden.
-  - Modellkort: tre eller flere linjer etter hverandre med kulepunkt eller nummer blir ett modellkort, med huskeregel etter FR-43 og FR-44.
+  - Modellkort: tre eller flere linjer etter hverandre med kulepunkt eller nummer blir ett modellkort, med huskeregel etter FR-43 og FR-44. Forsiden er «Forklar [linja over lista].», eller overskriften når linja over er en hel setning (#372).
   - Quiz: «Hva er [begrep]?», resten av setningen som riktig svar, og tre andre definisjoner fra forelesningen som feilalternativer. Færre enn fire definisjoner gir ingen quiz og beskjed (FR-18).
   - Fritekst: «Forklar [begrep].», med definisjonssetningen som modellsvar.
-  - Sammendrag: første setning på hver side, med sidetall.
+  - Begrepet har liten forbokstav inne i spørsmålet, unntatt navn og forkortelser med flere store bokstaver (#372).
+  - Sammendrag: første setning på hver side, med sidetall. Overskriften er tema, eller filnavnet når den mangler (#372).
+  - Overskrifter regnes aldri som en del av en setning (#372).
   - Samme fil gir samme resultat; rekkefølgen under øving er likevel tilfeldig. FR-38 gjelder også mock-modellen. FR-31 og SK-13–SK-17 gjelder bare ekte modell.
   - README sier at demoinnholdet er enkelt og mekanisk og viser at funksjonene virker, ikke kvaliteten med ekte modell.
 - NFR-3: Appen leveres med en testbruker og et eksempelemne med forelesninger, filer og ferdig generert innhold. Materialet er skrevet med egne ord eller åpent lisensiert. OpenStax-basert materiale krediteres og deles under CC BY-NC-SA 4.0. OpenStax-PDF-er ligger ikke i repoet; README forklarer hvor de lastes ned.
@@ -3057,7 +3059,7 @@ slik at jeg øver på modellene sammen med de andre kortene og husker dem på mi
 ### Avgjort av Silje 2026-11-14
 
 1. «Lag modellkort» står på Flashcards-raden, som avgjort 12.11 og i UX-DR18. Skisse 04 er utdatert på dette punktet.
-2. Forsiden på modellkort i demomodus er «Forklar [linja rett over lista].», og en liste teller bare når den står på én side.
+2. Forsiden på modellkort i demomodus er «Forklar [linja rett over lista].» (endret i #372: overskriften når linja er en hel setning), og en liste teller bare når den står på én side.
 3. Et modellkort må ha minst tre punkter, også med ekte modell.
 4. Det vises ingen egen melding når noen modellkort forkastes, bare FR-47 når ingen blir laget.
 5. Er huskeregler slått av, øves modellkort som finnes, som vanlige flashcards uten «Endre huskeregel».
@@ -3296,7 +3298,7 @@ slik at jeg kan repetere forelesningen raskt.
 
 **Gitt** `LLM_PROVIDER=mock`
 **Når** et sammendrag lages
-**Så** lager `MockGenerator` ett punkt per side: første setning på siden, med fil og sidetall som kilde, og temaet er filnavnet (NFR-2a)
+**Så** lager `MockGenerator` ett punkt per side: første setning på siden, med fil og sidetall som kilde, og temaet er filnavnet (NFR-2a) (endret i #372: overskriften, eller filnavnet når den mangler)
 **Og** samme filer gir samme sammendrag hver gang (NFR-2)
 
 **Gitt** et generert sammendragspunkt

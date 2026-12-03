@@ -69,9 +69,9 @@ def definitions(terms: list[str]) -> str:
 
 def test_nfr2a_fr48_mock_lager_forklar_sporsmal_per_definisjon() -> None:
     assert mock([page(PAGE_TEXT)]) == [
-        {"question": "Forklar Merkevare.", "model_answer": "Merkevare er et navn.", "file_id": FILE_ID, "page_no": 1},
+        {"question": "Forklar merkevare.", "model_answer": "Merkevare er et navn.", "file_id": FILE_ID, "page_no": 1},
         {
-            "question": "Forklar Pris.",
+            "question": "Forklar pris.",
             "model_answer": "Pris er det kunden betaler.",
             "file_id": FILE_ID,
             "page_no": 1,
@@ -82,9 +82,9 @@ def test_nfr2a_fr48_mock_lager_forklar_sporsmal_per_definisjon() -> None:
 def test_nfr2a_mock_ett_sporsmal_per_begrep_i_fil_og_siderekkefolge() -> None:
     pages = [page("Pris er verdi. Merkevare er et navn.", 1), page("Merkevare er noe annet. Segment er en gruppe.", 2)]
     assert [(item["question"], item["page_no"]) for item in mock(pages)] == [
-        ("Forklar Pris.", 1),
-        ("Forklar Merkevare.", 1),
-        ("Forklar Segment.", 2),
+        ("Forklar pris.", 1),
+        ("Forklar merkevare.", 1),
+        ("Forklar segment.", 2),
     ]
 
 
@@ -94,7 +94,7 @@ def test_nfr2a_samme_fil_gir_samme_sporsmal_hver_gang() -> None:
 
 
 def test_fr48_kjent_sporsmal_hoppes_over_uten_hensyn_til_store_og_smaa() -> None:
-    assert [item["question"] for item in mock([page(PAGE_TEXT)], {"forklar merkevare."})] == ["Forklar Pris."]
+    assert [item["question"] for item in mock([page(PAGE_TEXT)], {"forklar merkevare."})] == ["Forklar pris."]
 
 
 @pytest.mark.parametrize("question_kind", ["short", "long"])
@@ -108,7 +108,7 @@ def test_fr48_mock_er_lik_for_kortsvar_og_langsvar(question_kind: str) -> None:
 
 def _question(**changes: object) -> dict[str, object]:
     item: dict[str, object] = {
-        "question": "Forklar Merkevare.",
+        "question": "Forklar merkevare.",
         "model_answer": "Merkevare er et navn.",
         "file_id": FILE_ID,
         "page_no": 1,
@@ -146,7 +146,7 @@ def test_fr49_validate_item_forkaster_ugyldige(item: object) -> None:
 def test_fr48_validate_item_godtar_gyldig_og_ignorerer_kind_fra_modellen() -> None:
     checked = freetext.validate_item(_question(kind="long", formula_missing=True), PAGES)
     assert checked is not None
-    assert (checked.question, checked.formula_missing) == ("Forklar Merkevare.", True)
+    assert (checked.question, checked.formula_missing) == ("Forklar merkevare.", True)
     assert not hasattr(checked, "kind")
 
 
@@ -156,7 +156,7 @@ async def test_sk4_ugyldig_mock_odelegger_tre_av_fire_sporsmal() -> None:
     items = await InvalidMockGenerator().generate("freetext", pages, options())
     assert len(items) == 8
     valid = [item for item in items if freetext.validate_item(item, pages) is not None]
-    assert [item["question"] for item in valid] == ["Forklar Begrep1.", "Forklar Begrep5."]
+    assert [item["question"] for item in valid] == ["Forklar begrep1.", "Forklar begrep5."]
 
 
 # --- The registry, instructions and loose schema (AR-3, AR-5, AR-11) ----------
@@ -264,13 +264,13 @@ async def test_fr48_fr49_jobben_gir_202_og_lagrer_kortsvar_med_modellsvar_og_kil
 
     questions = await _questions(engine)
     assert [question.question for question in questions] == [
-        "Forklar Merkevare.",
-        "Forklar Pris.",
-        "Forklar Segment.",
-        "Forklar Målgruppe.",
-        "Forklar Posisjon.",
-        "Forklar Kanal.",
-        "Forklar Budskap.",
+        "Forklar merkevare.",
+        "Forklar pris.",
+        "Forklar segment.",
+        "Forklar målgruppe.",
+        "Forklar posisjon.",
+        "Forklar kanal.",
+        "Forklar budskap.",
     ]
     first = questions[0]
     assert (first.kind, first.model_answer, first.page_no, first.formula_flag) == (
@@ -300,11 +300,11 @@ async def test_fr48_langsvar_rask_gir_requested_5_og_lagres_som_long(
     questions = await _questions(engine)
     # The first five in file and page order.
     assert [question.question for question in questions] == [
-        "Forklar Merkevare.",
-        "Forklar Pris.",
-        "Forklar Segment.",
-        "Forklar Målgruppe.",
-        "Forklar Posisjon.",
+        "Forklar merkevare.",
+        "Forklar pris.",
+        "Forklar segment.",
+        "Forklar målgruppe.",
+        "Forklar posisjon.",
     ]
     assert {question.kind for question in questions} == {"long"}
 
@@ -421,7 +421,7 @@ async def test_sk4_mock_invalid_forkaster_fritekstsporsmal(
     await _finish_jobs()
     [job] = await _latest(client, lecture_id)
     assert (job["status"], job["created"], job["discarded"]) == ("done", 2, 6)
-    assert [question.question for question in await _questions(engine)] == ["Forklar Begrep1.", "Forklar Begrep5."]
+    assert [question.question for question in await _questions(engine)] == ["Forklar begrep1.", "Forklar begrep5."]
 
 
 @pytest.mark.parametrize(

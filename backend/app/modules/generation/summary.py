@@ -21,6 +21,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.errors import ErrorCode
 from app.modules.content.service import NewSummaryPoint, replace_summary
 from app.modules.generation.flashcards import sentences
+from app.modules.generation.mock_text import heading_flags, text_lines
 from app.modules.generation.port import FormulaReport, GenerationOptions, Page
 from app.modules.generation.registry import ContentType, ValidItem, register_content_type
 
@@ -36,18 +37,31 @@ MAX_WORDS = 50
 
 def mock_rule(pages: list[Page], options: GenerationOptions) -> list[dict[str, Any]]:
     """One point per page (NFR-2a), in the order file, page: the page's first
-    sentence as the text, the file name as the theme (one theme per file) and
-    the page as the source. A page without a sentence gives no point. The
+    sentence (not a heading) as the text, the newest heading above it in the
+    file as the theme (#372; the file name when there is none) and the page as
+    the source. A page without a sentence gives no point. The
     same pages always give the same summary. existing_keys is not used: a
     new summary replaces the old one."""
     points: list[dict[str, Any]] = []
+    # The newest heading in each file, also from the pages before.
+    themes: dict[uuid.UUID, str] = {}
     for page in pages:
         found = sentences(page.text)
         if not found:
             continue
+        lines = text_lines(page.text)
+        headings = heading_flags(lines)
+        # The headings the page starts with stand above its first sentence.
+        first_body = next((i for i, heading in enumerate(headings) if not heading), len(lines))
+        if first_body:
+            themes[page.file_id] = lines[first_body - 1]
+        theme = themes.get(page.file_id, page.file_name)
+        later = [line for line, heading in zip(lines, headings, strict=True) if heading]
+        if later:
+            themes[page.file_id] = later[-1]
         points.append(
             {
-                "theme": page.file_name,
+                "theme": theme,
                 "text": found[0],
                 "file_id": page.file_id,
                 "page_no": page.page_no,

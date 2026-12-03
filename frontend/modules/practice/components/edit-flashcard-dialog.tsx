@@ -12,6 +12,7 @@ import { ApiError, isUnauthenticated } from "@/lib/api";
 import { FALLBACK_MESSAGE, messageFor } from "@/lib/messages";
 
 import { updateFlashcard } from "../api";
+import { asksForTerm } from "../card-label";
 import type { Flashcard } from "../types";
 
 type Field = "front" | "back";
@@ -25,6 +26,8 @@ const REQUIRED: Record<Field, string> = {
 // A model card's points are edited as one point per line; the field's own
 // text when no line has text (the API's FLASHCARD_BACK_REQUIRED is about the answer).
 export const POINTS_REQUIRED = "Skriv inn minst ett punkt.";
+// The front of a concept card is a term, not a question (#372).
+export const TERM_REQUIRED = "Skriv inn begrepet.";
 
 // The text in the «Svar» or «Punkter» field when the dialog opens.
 function backText(card: Flashcard): string {
@@ -54,15 +57,19 @@ type Props = {
 // one point per line. Empty lines are dropped (by the API), and at least one
 // point must be left, else «Skriv inn minst ett punkt.». The mnemonic is not
 // changed here and is never recomputed from the points (AR-4).
+//
+// #372: on a concept card the first field is «Begrep», and empty it says
+// «Skriv inn begrepet.», like the overline FORKLAR BEGREPET on the card.
 export function EditFlashcardDialog({ open, card, onClose, onSaved }: Props) {
   const frontRef = useRef<HTMLTextAreaElement>(null);
   const backRef = useRef<HTMLTextAreaElement>(null);
   const [front, setFront] = useState(card.front);
   const [back, setBack] = useState(() => backText(card));
   const isModel = card.kind === "model";
+  const isTerm = asksForTerm(card);
   // The message for each field when it is empty.
   const required: Record<Field, string> = {
-    front: messageFor(REQUIRED.front),
+    front: isTerm ? TERM_REQUIRED : messageFor(REQUIRED.front),
     back: isModel ? POINTS_REQUIRED : messageFor(REQUIRED.back),
   };
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
@@ -135,7 +142,7 @@ export function EditFlashcardDialog({ open, card, onClose, onSaved }: Props) {
       <div className="flex flex-col gap-4">
         <TextAreaField
           ref={frontRef}
-          label="Spørsmål"
+          label={isTerm ? "Begrep" : "Spørsmål"}
           name="front"
           value={front}
           error={errors.front}

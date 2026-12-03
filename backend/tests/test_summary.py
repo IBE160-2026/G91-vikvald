@@ -75,6 +75,22 @@ def test_nfr2a_fr53_mock_lager_ett_punkt_per_side_med_filnavnet_som_tema() -> No
     ]
 
 
+def test_372_overskriften_er_tema_og_staar_aldri_i_punktet() -> None:
+    pages = [
+        page("AIDA-modellen\nNotatet beskriver fire steg.\nDe fire stegene\nFørst kommer oppmerksomhet.", 1),
+        page("Interesse kommer etterpå.", 2),
+        page("Del to\nBegjær\nKunden ønsker seg produktet.", 3),
+        page("En annen fil uten overskrift.", 1, OTHER_FILE_ID, "b.pdf"),
+    ]
+    assert [(item["theme"], item["text"]) for item in summary.mock_rule(pages, options())] == [
+        ("AIDA-modellen", "Notatet beskriver fire steg."),
+        # The newest heading, from the page before.
+        ("De fire stegene", "Interesse kommer etterpå."),
+        ("Begjær", "Kunden ønsker seg produktet."),
+        ("b.pdf", "En annen fil uten overskrift."),
+    ]
+
+
 def test_nfr2a_mock_hopper_over_side_uten_setning_og_folger_fil_og_side() -> None:
     pages = [
         page("Første side.", 1),

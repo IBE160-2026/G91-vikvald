@@ -54,7 +54,7 @@ async def test_fr49_fr50_sporsmalene_har_alle_feltene_med_modellsvar_og_kilde(cl
     first = questions[0]
     # The model answer is sent with the question (AR-15).
     assert (first["question"], first["model_answer"], first["source"]["page_no"]) == (
-        "Forklar Merkevare.",
+        "Forklar merkevare.",
         "Merkevare er et navn.",
         1,
     )
@@ -95,10 +95,10 @@ async def test_fr50_sporsmalene_kommer_i_fil_og_siderekkefolge(client: AsyncClie
     questions = await _freetext_questions(client, lecture_id)
 
     assert [(q["question"], q["source"]["file_name"], q["source"]["page_no"]) for q in questions] == [
-        ("Forklar Alfa.", "a-notater.pdf", 1),
-        ("Forklar Beta.", "a-notater.pdf", 1),
-        ("Forklar Gamma.", "a-notater.pdf", 2),
-        ("Forklar Delta.", "b-notater.pdf", 1),
+        ("Forklar alfa.", "a-notater.pdf", 1),
+        ("Forklar beta.", "a-notater.pdf", 1),
+        ("Forklar gamma.", "a-notater.pdf", 2),
+        ("Forklar delta.", "b-notater.pdf", 1),
     ]
     assert questions[0]["source"]["file_id"] == first_upload.json()["id"]
     assert questions[3]["source"]["file_id"] == second_upload.json()["id"]

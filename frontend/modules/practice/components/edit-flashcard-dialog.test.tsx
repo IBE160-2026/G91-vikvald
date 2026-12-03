@@ -109,6 +109,22 @@ describe("EditFlashcardDialog", () => {
     await waitFor(() => expect(document.activeElement).toBe(opener));
   });
 
+  it("#372: et begrepskort har feltet «Begrep», og tomt felt gir «Skriv inn begrepet.»", () => {
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <Harness onSaved={vi.fn()} card={{ ...CARD, kind: "concept", front: "Begjær" } as Flashcard} />
+      </QueryClientProvider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Rediger" }));
+    expect(screen.queryByLabelText("Spørsmål")).toBeNull();
+    const term = screen.getByLabelText("Begrep") as HTMLTextAreaElement;
+    expect(term.value).toBe("Begjær");
+    fireEvent.change(term, { target: { value: " " } });
+    save();
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(document.getElementById(term.getAttribute("aria-describedby")!)!.textContent).toBe("Skriv inn begrepet.");
+  });
+
   it("SK-6, UX-DR22: tomt spørsmål sjekkes før kallet: rød kant, feilteksten koblet til feltet og fokus", () => {
     const { front, back } = setup();
     fireEvent.change(front, { target: { value: "   " } });
