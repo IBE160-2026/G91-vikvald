@@ -4,6 +4,14 @@ Viktige valg med begrunnelse. Nyeste først.
 
 | Dato | Beslutning | Begrunnelse | Spor |
 |---|---|---|---|
+| 2026-12-03 | Merket sier «Siden kan ha formel, figur eller tabell – sjekk mot kilden». | Den gamle teksten var feil på sider uten formel. | #383, `96386a8` |
+| 2026-12-03 | I demomodus sier meldingene hva demomodellen gjorde. | «Notatene ga ikke grunnlag» hørtes ut som om notatene var dårlige. | #369, `2d8a077` |
+| 2026-12-03 | Demomodellen lager fortsatt bare begrepskort, ikke spørsmålskort. | Etiketten «FORKLAR BEGREPET» sier nå hva kortet ber om. | #372, `8939263` |
+| 2026-12-03 | Demomodellen skal ikke forstå flere typer setninger nå. Det tas bare hvis det blir tid. | Det øker omfanget og gjelder bare demomodus, ikke Gemini. | #391 |
+| 2026-12-03 | Notatet mitt om markedsmiksen erstatter plassholderen. Kilden er LibreTexts, kapittel 1.1. | Notatene skal være skrevet av meg, og kilden skal ha en åpen lisens. | #13, `b7e22a2` |
+| 2026-12-03 | Flashcard-økten sier fra når det siste kortet kommer igjen. Regelen om at kortet kommer igjen til jeg svarer «Kunne», er ikke endret. | Da jeg testet, så det ut som «Kunne ikke» ikke virket på det siste kortet. | #381, `8f82330` |
+| 2026-12-03 | «I dag» er den eneste merkelappen på semesterlinja. Forelesningen som er åpen, har ring, navn og dato. | «Du er her» og «I dag» så like ut og kunne forstås som to motstridende posisjoner. | #370, `71a951a` |
+| 2026-12-03 | En egen KI-agent ser over rettelsene før fletting, bortsett fra den lille i #381. Jeg prøver alle selv. | Den som ser over, bør ikke være den samme som skrev koden. #381 var liten, og jeg prøvde den selv. | #370, #381 |
 | 2026-12-02 | Stikkprøven reduseres til 25 flashcards og 10 quizspørsmål, med mulighet for å utvide til 50 og 20. Avvik fra SK-13 til SK-15. Om den utvides, avgjøres av om det er tid, og det bestemmes før tallene regnes ut. Utvides den, telles alle vurderte kort og spørsmål med. | Tiden fram til innlevering 15. desember. Resultatet er mindre sikkert med 25 kort, og det skal stå i `docs/kvalitet/README.md` og rapporten. | #299 |
 | 2026-12-02 | Edge testes ikke. Avvik fra NFR-15. Safari tas senere. | Edge bygger på samme motor som Chrome, og kjerneflyten er bestått i Chrome. Tiden brukes heller på feilene fra brukertesten. Safari har en annen motor. | #297, #298 |
 | 2026-12-02 | Begrepskort får etiketten «FORKLAR BEGREPET». | «SPØRSMÅL» over ett ord så ut som en feil. «FLASHCARD» på alle kort ble valgt bort, fordi det ikke sier hva studenten skal gjøre. | #372 |
