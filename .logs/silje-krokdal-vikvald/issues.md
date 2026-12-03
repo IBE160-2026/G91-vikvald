@@ -187,9 +187,14 @@
 - [ ] 2026-11-26 [orkestrator-epic-5-til-9](938-2026-11-26-06-30-53-orkestrator-epic-5-til-9.md) — gå gjennom epic 5–9 i gjennomgangsissuene #266, #311, #328, #351 og #367
 - [ ] 2026-11-26 [orkestrator-epic-5-til-9](938-2026-11-26-06-30-53-orkestrator-epic-5-til-9.md) — frigjør 10–15 GB på disken; bare rundt 4 GB er ledig etter sluttsjekken
 - [ ] 2026-11-27 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — rett funnene fra brukertesten (#369–#373) samlet, og før dem i korrigeringer.md og beslutninger.md
-- [ ] 2026-11-27 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — test resten av appen: hel økt, quiz, modellkort, fritekst, egne notater med Gemini, rette/slette, konto, mobil
+- [x] 2026-11-27 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — test resten av appen: hel økt, quiz, modellkort, fritekst, egne notater med Gemini, rette/slette, konto, mobil (løst 2026-12-02)
 - [ ] 2026-11-27 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — appen kjører med Gemini lokalt; bytt til `LLM_PROVIDER=mock` før rettelsene i #369 og #372 sjekkes
 - [ ] 2026-11-30 [logg-pr-og-mal-for-refleksjonsrapport](936-2026-11-30-22-29-40-logg-pr-og-mal-for-refleksjonsrapport.md) — vurder å kreve grønne tester før fletting (branch protection på main, #376)
 - [ ] 2026-11-30 [logg-pr-og-mal-for-refleksjonsrapport](936-2026-11-30-22-29-40-logg-pr-og-mal-for-refleksjonsrapport.md) — fyll ut refleksjonsrapporten (docs/refleksjonsrapport.md), uten student-ID/e-post (#377)
 - [ ] 2026-11-30 [logg-pr-og-mal-for-refleksjonsrapport](936-2026-11-30-22-29-40-logg-pr-og-mal-for-refleksjonsrapport.md) — gjør kontrollene briefen lover: simulert repetisjon på markedsføring med egenrefleksjon, formeltest på økonomifag, README testet fra ren klone (#378)
 - [ ] 2026-11-30 [logg-pr-og-mal-for-refleksjonsrapport](936-2026-11-30-22-29-40-logg-pr-og-mal-for-refleksjonsrapport.md) — sorter de åpne kanttilfelle-issuene, og lukk dem som ikke trengs med begrunnelse (#379)
+- [ ] 2026-12-02 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — rett funnene #381–#383, #385 og #386 sammen med #369–#373, demomodus først; #384 bare hvis det blir tid
+- [ ] 2026-12-02 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — finn ny kilde eller tillatelse for stikkprøven (#299) og formeltesten (#300), siden OpenStax forbyr bruk i språkmodeller, og rett omtalen og lisensen i dokumentene (#387)
+- [x] 2026-12-02 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — før valget om å droppe Edge i testplanen og beslutninger.md, og lukk #297 (løst 2026-12-02)
+- [ ] 2026-12-02 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — gjør de manuelle kontrollene: bare tastatur (#295), 200 % zoom (#296), Safari (#298) og README fra ren kopi (#290)
+- [ ] 2026-12-02 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — se etter om side 12 i kapittel 3 dekkes når SK-17 måles
