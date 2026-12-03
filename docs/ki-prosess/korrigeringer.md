@@ -4,6 +4,7 @@ Eksempler på at KI-forslag er avvist eller rettet, og på feil KI gjorde. Nyest
 
 | Dato | Hva KI gjorde | Hvem oppdaget det | Hva som ble gjort | Spor |
 |---|---|---|---|---|
+| 2026-12-03 | KI sin første versjon av semesterlinja viste «N uker igjen» på feil side av eksamen når første forelesning lå etter eksamen. Den skjulte også teksten når det var plass. | En egen KI-agent, i gjennomgangen | Rettet sammen med fire andre små funn, med nye tester. | `7495128` |
 | 2026-12-02 | Sa at OpenStax-bøkene kunne sendes til Gemini. Bøkene krever skriftlig tillatelse. Sider fra begge ble brukt i testen 05.11. | KI, ved å sjekke vilkårene da Silje spurte om å kopiere tekst derfra | Videre testing bruker en bok fra LibreTexts. Ny kilde til stikkprøven og formeltesten er ført som #387. | #387 |
 | 2026-12-02 | Seks funn i brukertesten som de automatiske testene ikke stoppet, blant annet manglende æ, ø og å og ulike fagbegreper. | Silje, i brukertesten, og KI, ved å sjekke koden og databasen | Ført som issues. Ikke rettet ennå. | #381–#386 |
 | 2026-11-30 | Slo på automatisk fletting av PR #374 i tro om at GitHub ville vente til testene var grønne, uten å sjekke at `main` krever det. `main` krever det ikke, så PR-en ble flettet mens testene kjørte. | KI, da PR-en sto som flettet mens testene fortsatt kjørte | PR-en hadde bare loggfiler, og testene ble grønne etterpå. Feilen er forklart for Silje, og kravet om grønne tester er ført som #376. | `4c131a0`, #376 |
