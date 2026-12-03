@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { practicedText } from "@/lib/exam";
 import { FALLBACK_MESSAGE } from "@/lib/messages";
+import { subjectColorClass } from "@/lib/subject-colors";
 import { cn } from "@/lib/utils";
 import type { SubjectFileCounts } from "@/modules/files/types";
 import type { OverviewLecture } from "@/modules/practice/types";
@@ -30,8 +31,8 @@ type Props = {
 // text button «Åpne ›» to 03 (named «Åpne Markedsføring»), the counts line
 // («120 kort · 64 quizspørsmål»), a hairline, NESTE Å ØVE PÅ or NESTE STEG
 // (an h3 for screen readers, like SISTE ØKT) with the lecture, the reason and
-// one button, and at the bottom one bar per lecture (hidden from screen
-// readers) with «4 av 8 forelesninger øvd».
+// one button, and at the bottom one bar per lecture in the subject's colour
+// (#370, hidden from screen readers) with «4 av 8 forelesninger øvd».
 //
 // Until the overview and the file counts have loaded, only the dot, the name
 // and «Åpne ›» are shown (never guessed numbers). If one of them failed, the
@@ -58,7 +59,7 @@ export function SubjectCard({ subject, lectures, fileCounts, error }: Props) {
           <span>{FALLBACK_MESSAGE}</span>
         </p>
       ) : lectures && fileCounts ? (
-        <CardBody subjectId={subject.id} lectures={lectures} fileCounts={fileCounts} />
+        <CardBody subjectId={subject.id} colorIndex={subject.color_index} lectures={lectures} fileCounts={fileCounts} />
       ) : null}
     </Card>
   );
@@ -66,10 +67,12 @@ export function SubjectCard({ subject, lectures, fileCounts, error }: Props) {
 
 function CardBody({
   subjectId,
+  colorIndex,
   lectures,
   fileCounts,
 }: {
   subjectId: string;
+  colorIndex: number;
   lectures: OverviewLecture[];
   fileCounts: SubjectFileCounts;
 }) {
@@ -97,7 +100,10 @@ function CardBody({
               <span
                 key={lecture.id}
                 data-practiced={lecture.practiced}
-                className={cn("h-1 min-w-0 flex-1 rounded-xs", lecture.practiced ? "bg-brand" : "bg-progress-track")}
+                className={cn(
+                  "h-1 min-w-0 flex-1 rounded-xs",
+                  lecture.practiced ? subjectColorClass(colorIndex) : "bg-progress-track",
+                )}
               />
             ))}
           </div>

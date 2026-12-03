@@ -7,7 +7,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { iconProps } from "@/components/icon";
 import { Card } from "@/components/ui/card";
 import { formatDayMonth } from "@/lib/dates";
-import { examCountdownText, practicedText } from "@/lib/exam";
+import { examCountdownText, practicedText, timeLeftText } from "@/lib/exam";
 import { FALLBACK_MESSAGE } from "@/lib/messages";
 import { subjectColorVar } from "@/lib/subject-colors";
 import { OVERVIEW_QUERY_KEY, fetchOverview } from "@/modules/practice/api";
@@ -21,11 +21,13 @@ import { monthLabels, thinLabels, timelineLayout, type TimelineRow, type Timelin
 // one row per subject with its name, lecture count and «Eksamen 04.12 · om 3
 // uker» on the left and the line on the right. The line is solid from the first
 // lecture to today and dashed («Tid igjen») to the exam; the stations are the
-// lectures, filled when the overview says «øvd». «I dag» is a pill with a pin.
+// lectures, filled when the overview says «øvd». «I dag» is a pill with a pin,
+// and the only one (#370). «Eksamen» and the date stand under the exam square,
+// and «3 uker igjen» under the dashed part when there is room.
 //
 // Variants: `all` (02, every subject in the list's order), `subject` (03, one
 // subject with week number and date under each station) and `lecture` (04, the
-// lecture's subject with a ring and «Du er her» at its station).
+// lecture's subject with a ring at its station and «Markedsmiksen · 06.11» above).
 //
 // Built from GET /api/overview (the same query key that is invalidated after
 // sessions and changes), so new status shows without a reload. The graphic is
@@ -41,11 +43,19 @@ type Props =
 const TRACK_INSET = "mx-[40px]";
 // The line's height inside a row, in px.
 const LINE_Y = 20;
-// Labels under the stations on 03 (week number, date).
+// Labels under the line: the exam and its date, and on 03 the week number and
+// date of the stations.
 const WEEK_Y = 44;
 const DATE_Y = 60;
 // The smallest gap between two labels under the stations, in px.
 const LABEL_GAP_PX = 40;
+// «3 uker igjen»: the narrowest dashed part it fits under (beside «Eksamen»), how
+// far it is moved away from «Eksamen», and its distance to a station's label.
+const TIME_LEFT_MIN_PX = 130;
+const TIME_LEFT_SHIFT_PX = 14;
+const TIME_LEFT_GAP_PX = 64;
+// Labels under the line have a white edge, so the «I dag» pin never runs through them.
+const LABEL_EDGE = { stroke: "var(--color-surface)", strokeWidth: 4, paintOrder: "stroke" } as const;
 
 export function SemesterTimeline(props: Props) {
   const overview = useQuery({ queryKey: OVERVIEW_QUERY_KEY, queryFn: fetchOverview });
@@ -110,20 +120,23 @@ function TimelineBody({ subjects, props }: { subjects: OverviewSubject[]; props:
   const months = monthLabels(layout.months, trackWidth);
   const todayLabel = `I dag ${formatDayMonth(localIso(today))}`;
   const currentLectureId = props.variant === "lecture" ? props.currentLectureId : null;
+  // #370: the subject's own colour in the legend with one subject, neutral with several.
+  const legendColor = subjects.length === 1 ? subjectColorVar(subjects[0].color_index) : "var(--color-ink)";
 
   return (
     <>
       <div aria-hidden="true">
-        <div className="flex flex-wrap justify-end gap-x-4 gap-y-1 pt-[2px] text-caption text-ink-muted">
-          <LegendItem symbol={<circle cx="7" cy="7" r="5" fill="var(--color-ink)" />}>Øvd</LegendItem>
+        <div
+          data-part="legend"
+          className="flex flex-wrap justify-end gap-x-4 gap-y-1 pt-[2px] text-caption text-ink-muted"
+        >
+          <LegendItem symbol={<circle cx="7" cy="7" r="5" fill={legendColor} />}>Øvd</LegendItem>
           <LegendItem
-            symbol={<circle cx="7" cy="7" r="4.5" fill="var(--color-surface)" stroke="var(--color-ink)" strokeWidth="2" />}
+            symbol={<circle cx="7" cy="7" r="4.5" fill="var(--color-surface)" stroke={legendColor} strokeWidth="2" />}
           >
             Ikke øvd ennå
           </LegendItem>
-          <LegendItem symbol={<rect x="1" y="1" width="12" height="12" rx="2.5" fill="var(--color-ink)" />}>
-            Eksamen
-          </LegendItem>
+          <LegendItem symbol={<ExamSquare x={7} y={7} />}>Eksamen</LegendItem>
           <LegendItem
             width={24}
             symbol={
@@ -132,7 +145,7 @@ function TimelineBody({ subjects, props }: { subjects: OverviewSubject[]; props:
                 x2="21"
                 y1="7"
                 y2="7"
-                stroke="var(--color-ink)"
+                stroke={legendColor}
                 strokeWidth="3"
                 strokeLinecap="round"
                 strokeDasharray="0.5 6"
@@ -242,10 +255,45 @@ function TrackRow({ children }: { children: ReactNode }) {
 function Gridlines({ starts }: { starts: number[] }) {
   return (
     <>
-      {[...starts, 1].map((start, index) => (
+      {starts.map((start, index) => (
         <span key={index} className="absolute top-0 bottom-0 w-px bg-gridline" style={{ left: percent(start) }} />
       ))}
     </>
+  );
+}
+
+// The exam on the line and in the legend: a black square with a white hole.
+function ExamSquare({ x, y }: { x: number | string; y: number }) {
+  return (
+    <>
+      <rect x={x} y={y} width="14" height="14" rx="2.5" transform="translate(-7 -7)" fill="var(--color-ink)" />
+      <rect x={x} y={y} width="5" height="5" rx="1" transform="translate(-2.5 -2.5)" fill="var(--color-surface)" />
+    </>
+  );
+}
+
+// Centres a label on x, moved in from the ends of the track when it would stick
+// out. The percentages are of the label's own width. Until the track has been
+// measured, the label moves by its place on the track, which also keeps it inside.
+function centredOnTrack(x: number, widthPx: number | undefined): string {
+  if (!widthPx) return `translateX(-${percent(x)})`;
+  const toStart = `${(-x * widthPx).toFixed(1)}px`;
+  const toEnd = `${((1 - x) * widthPx).toFixed(1)}px`;
+  return `translateX(min(max(-50%, ${toStart}), calc(${toEnd} - 100%)))`;
+}
+
+function middle([from, to]: [number, number]): number {
+  return (from + to) / 2;
+}
+
+// Whether «3 uker igjen» has room under the dashed part, beside «Eksamen» and the
+// station labels shown. Without a measured width (jsdom) it is always shown.
+function timeLeftFits(dashed: [number, number], labelledXs: number[], widthPx: number | undefined): boolean {
+  if (!widthPx) return true;
+  const center = middle(dashed) * widthPx - TIME_LEFT_SHIFT_PX;
+  return (
+    (dashed[1] - dashed[0]) * widthPx >= TIME_LEFT_MIN_PX &&
+    labelledXs.every((x) => Math.abs(x * widthPx - center) >= TIME_LEFT_GAP_PX)
   );
 }
 
@@ -272,8 +320,11 @@ function SubjectRow({
   const current = currentLectureId
     ? row.stations.find((station) => station.lectureId === currentLectureId)
     : undefined;
-  const height = showLabels ? 72 : 40;
+  const currentLecture = current && subject.lectures.find((lecture) => lecture.id === current.lectureId);
   const shown = showLabels ? thinLabels(row.stations.map((station) => station.x), trackWidth, LABEL_GAP_PX, [row.examX]) : [];
+  const timeLeft = timeLeftText(subject.exam_date, today);
+  const labelledXs = row.stations.filter((_, index) => showLabels && shown[index]).map((station) => station.x);
+  const timeLeftX = timeLeft && row.dashed && timeLeftFits(row.dashed, labelledXs, trackWidth) ? middle(row.dashed) : null;
   const lectureCount =
     subject.lectures.length === 0 ? "Ingen forelesninger ennå" : lectureCountLabel(subject.lectures.length);
 
@@ -293,26 +344,24 @@ function SubjectRow({
           className="absolute top-0 bottom-0 w-[1.5px] -translate-x-1/2 bg-brand"
           style={{ left: percent(todayX) }}
         />
-        {/* 04: «Du er her» in its own band right above this subject's line, so it
-            never covers «I dag» and its pin reaches the ring also when the
-            left text stands above the line. */}
-        {current ? (
-          <div className="relative h-[28px]">
+        {/* 04, #370: the open lecture's name and date in their own band above the
+            line, centred over the ring but never outside the track. A long name
+            is cut, never the date. */}
+        {current && currentLecture ? (
+          <div className="relative h-[20px]">
             <span
-              className="absolute top-0 -translate-x-1/2 rounded-full bg-brand px-2 text-overline whitespace-nowrap text-on-brand"
-              style={{ left: percent(current.x) }}
+              data-part="current-label"
+              className="absolute top-0 flex max-w-full bg-surface px-1 text-caption font-semibold whitespace-nowrap text-ink"
+              style={{ left: percent(current.x), transform: centredOnTrack(current.x, trackWidth) }}
             >
-              Du er her
+              <span className="min-w-0 truncate">{currentLecture.name}</span>
+              <span className="shrink-0 whitespace-pre">{` · ${current.dayMonth}`}</span>
             </span>
-            <span
-              className="absolute top-[18px] bottom-0 w-[1.5px] -translate-x-1/2 bg-brand"
-              style={{ left: percent(current.x) }}
-            />
           </div>
         ) : null}
         <svg
           width="100%"
-          height={height}
+          height="72"
           className="relative block overflow-visible"
           focusable="false"
           data-subject-line={subject.id}
@@ -352,40 +401,39 @@ function SubjectRow({
             />
           ))}
           <g data-part="exam">
-            <rect
-              x={percent(row.examX)}
-              y={LINE_Y}
-              width="14"
-              height="14"
-              rx="2.5"
-              transform="translate(-7 -7)"
-              fill="var(--color-ink)"
-            />
-            <rect
-              x={percent(row.examX)}
-              y={LINE_Y}
-              width="5"
-              height="5"
-              rx="1"
-              transform="translate(-2.5 -2.5)"
-              fill="var(--color-surface)"
-            />
+            <ExamSquare x={percent(row.examX)} y={LINE_Y} />
           </g>
-          {showLabels ? (
-            <g>
-              <text
-                x={percent(row.examX)}
-                y={WEEK_Y}
-                textAnchor="middle"
-                className="fill-ink text-caption font-semibold"
-              >
-                Eksamen
-              </text>
-              <text x={percent(row.examX)} y={DATE_Y} textAnchor="middle" className="fill-ink-muted text-caption">
-                {formatDayMonth(subject.exam_date)}
-              </text>
-            </g>
+          {timeLeftX !== null ? (
+            <text
+              data-part="time-left"
+              x={percent(timeLeftX)}
+              dx={-TIME_LEFT_SHIFT_PX}
+              y={WEEK_Y}
+              textAnchor="middle"
+              className="fill-ink text-caption"
+              {...LABEL_EDGE}
+            >
+              {timeLeft}
+            </text>
           ) : null}
+          <text
+            x={percent(row.examX)}
+            y={WEEK_Y}
+            textAnchor="middle"
+            className="fill-ink text-caption font-semibold"
+            {...LABEL_EDGE}
+          >
+            Eksamen
+          </text>
+          <text
+            x={percent(row.examX)}
+            y={DATE_Y}
+            textAnchor="middle"
+            className="fill-ink-muted text-caption"
+            {...LABEL_EDGE}
+          >
+            {formatDayMonth(subject.exam_date)}
+          </text>
         </svg>
       </div>
     </div>
@@ -407,10 +455,7 @@ function Station({
   return (
     <g data-station={station.lectureId} data-practiced={station.practiced ? "true" : "false"}>
       {current ? (
-        <>
-          <line x1={x} x2={x} y1="0" y2={LINE_Y - 10} stroke="var(--color-brand)" strokeWidth="1.5" />
-          <circle data-part="current" cx={x} cy={LINE_Y} r="10" fill="none" stroke="var(--color-brand)" strokeWidth="2" />
-        </>
+        <circle data-part="current" cx={x} cy={LINE_Y} r="10" fill="none" stroke="var(--color-brand)" strokeWidth="2" />
       ) : null}
       <circle
         cx={x}

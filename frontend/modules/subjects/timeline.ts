@@ -1,7 +1,7 @@
 // The geometry of the semester line (story 5.5, FR-57, UX-DR11, E4, E6), worked
 // out in one pure function so it can be tested without a browser. Every x is a
 // fraction of the track (0 = the first day of the first month, 1 = the end of
-// the last month); the component turns it into a percentage, so the line
+// the span); the component turns it into a percentage, so the line
 // scales with the width without any measuring.
 //
 // Dates are calendar days (UTC days from "yyyy-mm-dd"), as in daysUntilExam;
@@ -59,6 +59,8 @@ export type TimelineLayout = {
 };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+// The space after the latest date (#370), in days.
+const DAYS_AFTER = 7;
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAI", "JUN", "JUL", "AUG", "SEP", "OKT", "NOV", "DES"];
 
 // "2026-09-11" -> the UTC day number.
@@ -84,8 +86,8 @@ function firstDayOf(month: number): number {
 }
 
 // The span (E4): from the first day of the month with the earliest of all
-// lecture dates, exam dates and today, to the last day of the month with the
-// latest of them. Each subject's row is laid out on that span.
+// lecture dates, exam dates and today, to a week after the latest of them
+// (#370), but never into a new month. Each subject's row is laid out on that span.
 export function timelineLayout(subjects: TimelineSubjectInput[], today: Date): TimelineLayout {
   const todayDay = localDay(today);
   const days = [todayDay];
@@ -94,17 +96,18 @@ export function timelineLayout(subjects: TimelineSubjectInput[], today: Date): T
     for (const lecture of subject.lectures) days.push(isoDay(lecture.date));
   }
   const firstMonth = monthOf(Math.min(...days));
-  const lastMonth = monthOf(Math.max(...days));
+  const lastDay = Math.max(...days);
+  const lastMonth = monthOf(lastDay);
   const spanStart = firstDayOf(firstMonth);
-  // The end is the first day after the last month, so the last day still lies inside.
-  const spanEnd = firstDayOf(lastMonth + 1);
+  // The end is the first day after the span, so the last day still lies inside.
+  const spanEnd = Math.min(firstDayOf(lastMonth + 1), lastDay + 1 + DAYS_AFTER);
   const total = spanEnd - spanStart;
   const x = (day: number) => (day - spanStart) / total;
 
   const months: TimelineMonth[] = [];
   for (let month = firstMonth; month <= lastMonth; month += 1) {
     const long = MONTHS[month % 12];
-    months.push({ start: x(firstDayOf(month)), end: x(firstDayOf(month + 1)), long, short: long[0] });
+    months.push({ start: x(firstDayOf(month)), end: Math.min(1, x(firstDayOf(month + 1))), long, short: long[0] });
   }
 
   const todayX = x(todayDay);

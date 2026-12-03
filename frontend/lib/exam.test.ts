@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { daysUntilExam, examCountdownText, practicedText, weeksUntilExam } from "./exam";
+import { daysUntilExam, examCountdownText, practicedText, timeLeftText, weeksUntilExam } from "./exam";
 
 // Tuesday 10.11.2026 at noon, local time (vitest runs in Europe/Oslo), as in mockup 02.
 const TODAY = new Date(2026, 10, 10, 12);
@@ -99,5 +99,16 @@ describe("eksamensteksten på semesterlinja (story 5.5)", () => {
 
   it("SK-22: uten valg er teksten som før, med komma", () => {
     expect(examCountdownText("2026-12-04", TODAY, {})).toBe("Eksamen 04.12, om 3 uker");
+  });
+});
+
+describe("tiden igjen på den stiplede linja (#370)", () => {
+  it("#370: uker fra sju dager, ellers dager, og ingenting på eksamensdagen og etterpå", () => {
+    expect(timeLeftText("2026-12-04", TODAY)).toBe("3 uker igjen");
+    expect(timeLeftText("2026-11-17", TODAY)).toBe("1 uke igjen");
+    expect(timeLeftText("2026-11-16", TODAY)).toBe("6 dager igjen");
+    expect(timeLeftText("2026-11-11", TODAY)).toBe("1 dag igjen");
+    expect(timeLeftText("2026-11-10", TODAY)).toBeNull();
+    expect(timeLeftText("2026-11-09", TODAY)).toBeNull();
   });
 });

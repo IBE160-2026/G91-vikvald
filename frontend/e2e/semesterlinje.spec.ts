@@ -132,7 +132,7 @@ test.describe("Semesterlinja (story 5.5)", () => {
     await expect(graphic(page).getByText("Ingen forelesninger ennå", { exact: true })).toBeVisible();
     await expect(station(page, first)).toHaveAttribute("data-practiced", "false");
     await expect(station(page, second)).toHaveAttribute("data-practiced", "false");
-    // The months from 01.09 (first lecture) to 31.12 (exams).
+    // The months from 01.09 (first lecture) to a week after the last exam (11.12).
     for (const month of ["SEP", "OKT", "NOV", "DES"]) await expect(graphic(page).getByText(month, { exact: true })).toBeVisible();
     // The line stands between the subtitle and the subject cards, and the 5.3 text lines are gone.
     await expect(page.getByText(/^Eksamen \d\d\.\d\d, om/)).toHaveCount(0);
@@ -195,14 +195,26 @@ test.describe("Semesterlinja (story 5.5)", () => {
     await expect(graphic(page).locator('[data-part="dashed"]')).toHaveCount(1);
   });
 
-  test("UX-DR11: 04 viser emnet med «Du er her» ved forelesningen som er åpen", async ({ page }) => {
+  test("UX-DR11: 04 viser emnet med ring, navn og dato ved forelesningen som er åpen", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     const { first, second } = await twoSubjects(page);
     await page.clock.setSystemTime(TODAY);
     await page.goto(`/forelesninger/${second}`);
     await expect(timeline(page).getByRole("listitem")).toHaveText([MARKETING_SR(0)]);
-    await expect(graphic(page).getByText("Du er her", { exact: true })).toBeVisible();
+    const label = graphic(page).locator('[data-part="current-label"]');
+    await expect(label).toHaveText("Uke 38: Pris · 18.09");
     await expect(graphic(page).locator('[data-part="current"]')).toHaveCount(1);
+    // #370: the name stands centred over the ring, and the exam has its text here too.
+    const middleX = (box: { x: number; width: number } | null) => box!.x + box!.width / 2;
+    await expect
+      .poll(async () =>
+        Math.abs(
+          middleX(await label.boundingBox()) - middleX(await graphic(page).locator('[data-part="current"]').boundingBox()),
+        ),
+      )
+      .toBeLessThan(2);
+    const texts = graphic(page).locator("svg text");
+    for (const text of ["Eksamen", "04.12", "3 uker igjen"]) await expect(texts.getByText(text, { exact: true })).toBeVisible();
     await expect(station(page, second).locator('[data-part="current"]')).toHaveCount(1);
     await expect(station(page, first).locator('[data-part="current"]')).toHaveCount(0);
     await expect(graphic(page).getByText("I dag 10.11", { exact: true })).toBeVisible();
@@ -239,7 +251,7 @@ test.describe("Semesterlinja (story 5.5)", () => {
       await expect(page.locator(":focus")).toHaveCount(1);
 
       await page.goto(`/forelesninger/${first}`);
-      await expect(graphic(page).getByText("Du er her", { exact: true })).toBeVisible();
+      await expect(graphic(page).locator('[data-part="current-label"]')).toBeVisible();
       await expectNoHorizontalScroll(page);
       await expectTodayAndExamVisible(page, width, 1);
       await expectNoAxeViolations(page);
@@ -272,7 +284,7 @@ test.describe("Semesterlinja (story 5.5)", () => {
     await expectTodayAndExamVisible(page, width, 1);
 
     await page.goto(`/forelesninger/${first}`);
-    await expect(graphic(page).getByText("Du er her", { exact: true })).toBeVisible();
+    await expect(graphic(page).locator('[data-part="current-label"]')).toBeVisible();
     await expectNoHorizontalScroll(page);
     await expectTodayAndExamVisible(page, width, 1);
   });

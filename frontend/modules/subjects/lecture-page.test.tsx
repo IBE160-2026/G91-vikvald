@@ -1905,7 +1905,7 @@ describe("Semesterlinja på forelesningssiden (story 5.5)", () => {
     return screen.getByRole("region", { name: "Semesterlinje" });
   }
 
-  it("UX-DR11: linja for emnet står mellom knapperaden og «Filer», med «Du er her» ved denne forelesningen", async () => {
+  it("UX-DR11: linja for emnet står mellom knapperaden og «Filer», med ringen ved denne forelesningen", async () => {
     renderPage();
     expect(
       await screen.findByText("Markedsføring: 0 av 2 forelesninger øvd. Eksamen fredag 04.12, om 3 uker."),
@@ -1915,7 +1915,7 @@ describe("Semesterlinja på forelesningssiden (story 5.5)", () => {
     expect(buttons.compareDocumentPosition(timeline()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(timeline().compareDocumentPosition(files) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const hidden = timeline().querySelector('[aria-hidden="true"]') as HTMLElement;
-    expect(within(hidden).getByText("Du er her")).toBeTruthy();
+    expect(hidden.querySelector('[data-part="current-label"]')?.textContent).toMatch(/ · \d\d\.\d\d$/);
     expect(hidden.querySelector('[data-station="l2"] [data-part="current"]')).toBeTruthy();
     expect(hidden.querySelector('[data-station="l1"] [data-part="current"]')).toBeNull();
     // Only the lecture's subject.

@@ -45,6 +45,17 @@ export function examCountdownText(examDate: string, today: Date, options: ExamCo
   return `Eksamen ${date}${separator}om ${weeks} ${weeks === 1 ? "uke" : "uker"}`;
 }
 
+// The time left on the dashed part of the semester line (#370, mockup 03): «3
+// uker igjen», with the same rule for weeks and days as above. null on the exam
+// day and after it.
+export function timeLeftText(examDate: string, today: Date): string | null {
+  const days = daysUntilExam(examDate, today);
+  if (days <= 0) return null;
+  if (days < 7) return `${days} ${days === 1 ? "dag" : "dager"} igjen`;
+  const weeks = weeksUntilExam(examDate, today);
+  return `${weeks} ${weeks === 1 ? "uke" : "uker"} igjen`;
+}
+
 // The count part: «4 av 8 forelesninger øvd» («0 av 1 forelesning øvd» in the
 // singular), or «Ingen forelesninger ennå». M is every lecture in the subject,
 // also those without files; N those the server marks as practised. The

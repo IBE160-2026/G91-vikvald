@@ -313,8 +313,8 @@ Skisser: [02 Dine emner](mockups/02-emner.svg) viser hele uttrykket på forsiden
 - **Ultramarin `{colors.brand}` (#3A3FB0)** brukes bare på
   - hovedknapper («Øv nå», «Øv på flashcards», «Kunne», «Neste spørsmål», «Lag quiz», «Godta og last opp», «Logg inn»)
   - tekstknapper som er handlinger («Åpne», «Start», «Lag flere», «Erstatt»)
-  - posisjon: valgt rad i menyen, «I dag» og «Du er her» på semesterlinjen, gjeldende rute i svarrutenettet
-  - fremdrift (stolper på emnekortene og i øktpanelet)
+  - posisjon: valgt rad i menyen, «I dag» og ringen på semesterlinjen, gjeldende rute i svarrutenettet
+  - fremdrift i øktpanelet (stolpene på emnekortene har emnets farge, #370)
   - valgt radioknapp og avkrysning
   - prikken i logoen.
 - Hvit tekst på ultramarin har 8,3:1. Ultramarin på papir har 7,8:1.
@@ -466,7 +466,7 @@ Visuell beskrivelse. Hvordan komponentene oppfører seg, står i EXPERIENCE.md, 
 
 ### Oversikt
 
-- **Semesterlinje** (`semester-timeline`): et hvitt kort med symbolforklaring i toppraden (fylt prikk «Øvd», hul prikk «Ikke øvd ennå», firkant «Eksamen», stiplet «Tid igjen»). Månedene AUG–DES som overlinjer med loddrette `{colors.gridline}`. Én linje per emne i emnefargen, 4 px tykk: heltrukket fram til i dag, stiplet fram til eksamen. Stasjonene er sirkler (fylt = øvd, hul = ikke øvd). Eksamen er en svart firkant. «I dag 10.11» er en pille i `{colors.brand}` med loddrett nål. Til venstre: emnenavn, antall forelesninger og «Eksamen 04.12 · om 3 uker». På forelesningssiden viser linjen bare ett emne, og «Du er her» er en ring rundt stasjonen med en nål. Skisser: [02](mockups/02-emner.svg), [03](mockups/03-emne.svg), [04](mockups/04-forelesning.svg). På innloggingen står en grå, forenklet linje som bilde.
+- **Semesterlinje** (`semester-timeline`): et hvitt kort med symbolforklaring i toppraden (fylt prikk «Øvd», hul prikk «Ikke øvd ennå», firkant «Eksamen», stiplet «Tid igjen»). Månedene AUG–DES som overlinjer med loddrette `{colors.gridline}`. Én linje per emne i emnefargen, 4 px tykk: heltrukket fram til i dag, stiplet fram til eksamen. Stasjonene er sirkler (fylt = øvd, hul = ikke øvd). Eksamen er en svart firkant med hvitt hull, med «Eksamen» og datoen under, og «3 uker igjen» står under den stiplede delen når det er plass. Linjen slutter en uke etter eksamen, men aldri i en ny måned. Med ett emne har symbolforklaringen emnets farge, med flere er den nøytral. «I dag 10.11» er en pille i `{colors.brand}` med loddrett nål. Til venstre: emnenavn, antall forelesninger og «Eksamen 04.12 · om 3 uker». På forelesningssiden viser linjen bare ett emne, og forelesningen som er åpen, har en ring rundt stasjonen og navn og dato over («Markedsmiksen · 06.11»). «I dag» er den eneste merkelappen (#370, 03.12.2026; skissene viser den eldre «Du er her»). Skisser: [02](mockups/02-emner.svg), [03](mockups/03-emne.svg), [04](mockups/04-forelesning.svg). På innloggingen står en grå, forenklet linje som bilde.
 - **Emnekort** (`subject-card`): hvitt kort, tre i bredden. Emneprikk og navn, tekstknappen «Åpne ›» øverst til høyre, antall kort og quizspørsmål, en hårlinje, overlinjen NESTE Å ØVE PÅ med forelesning og grunn («16 kort, ikke øvd ennå»), én knapp, og nederst fremdrift som små stolper («4 av 8 forelesninger øvd»). Kort uten øvingsinnhold har NESTE STEG og omrissknappen «Lag flashcards».
 - **Forelesningstabell** (`lecture-table`): kolonnene Dato, Forelesning, Filer, Kort, Quiz og Status. Tall høyrejustert. Tomme tall vises som «–». Status med fylt eller hul prikk og tekst («Øvd 03.11», «Ikke øvd ennå», «Ingen filer ennå»). Pil (›) i `{colors.icon-faint}` ytterst. Hover gir `{colors.row-hover}` og mørk pil.
 - **Kort «Øv på hele emnet»** (`practice-all-card`): hvitt kort ved siden av tabellen, med en rad per øvingstype (tittel, omfang og handling). Flashcards har hovedknappen «Øv på flashcards», de andre har tekstknappen «Start ›». Nederst SISTE ØKT.
