@@ -1,7 +1,7 @@
 """The export script for the quality spot check (story 6.6: SK-13, SK-14, SK-15).
 
 The script only uses the app's API. Here it runs against the app in-process
-(the ASGI `client` fixture) with the seeded demo data: 15 flashcards and 15
+(the ASGI `client` fixture) with the seeded demo data: 16 flashcards and 16
 quiz questions in «Markedsføring». No model is called.
 """
 
@@ -77,9 +77,9 @@ async def test_sk13_export_same_seed_gives_same_sample(seeded: AsyncClient) -> N
 
 async def test_sk13_export_takes_everything_when_too_little(seeded: AsyncClient) -> None:
     rows, notes = await _collect(seeded, flashcards=50, quiz=20)
-    assert len([row for row in rows if row.content.startswith("Flashcard:")]) == 15
-    assert len([row for row in rows if row.content.startswith("Quiz:")]) == 15
-    assert notes == ["Fant 15 flashcards, ba om 50", "Fant 15 quizspørsmål, ba om 20"]
+    assert len([row for row in rows if row.content.startswith("Flashcard:")]) == 16
+    assert len([row for row in rows if row.content.startswith("Quiz:")]) == 16
+    assert notes == ["Fant 16 flashcards, ba om 50", "Fant 16 quizspørsmål, ba om 20"]
 
 
 async def test_sk13_export_unknown_subject_lists_the_subjects(seeded: AsyncClient) -> None:
