@@ -198,6 +198,37 @@ function markWithButtons(value: "Kunne" | "Kunne ikke") {
 }
 
 describe("FlashcardSessionPage", () => {
+  it("FR-25, #381: beskjeden om det siste kortet vises bare når ett kort er igjen å repetere", async () => {
+    const lastCard =
+      "Dette er det siste kortet. Det kommer igjen til du svarer «Kunne», eller du kan avslutte økten.";
+    const answer = (name: string) => {
+      fireEvent.click(button("Snu kortet"));
+      fireEvent.click(button(name));
+    };
+    renderPage();
+    expect(await screen.findByText("/ 3")).toBeTruthy();
+
+    // The first round, also on the last card that has not been marked yet.
+    answer("Kunne ikke");
+    answer("Kunne ikke");
+    expect(screen.queryByText(lastCard)).toBeNull();
+    answer("Kunne");
+    expect(screen.getByText("Repeterer: 2 kort igjen")).toBeTruthy();
+    expect(screen.queryByText(lastCard)).toBeNull();
+
+    // One card left: the message, also when «Kunne ikke» brings it straight back.
+    answer("Kunne");
+    expect(screen.getByText("Repeterer: 1 kort igjen")).toBeTruthy();
+    expect(screen.getByText(lastCard)).toBeTruthy();
+    expect(screen.getByText(lastCard).closest("[aria-live]")?.getAttribute("aria-live")).toBe("polite");
+    answer("Kunne ikke");
+    expect(screen.getByText("Pris")).toBeTruthy();
+    expect(screen.getByText(lastCard)).toBeTruthy();
+
+    answer("Kunne");
+    expect(screen.queryByText(lastCard)).toBeNull();
+  });
+
   it("FR-24, FR-25: hel økt med «Kunne ikke» bakerst, fokus etter snuing og markering, og ferdig økt", async () => {
     renderPage();
     expect(await screen.findByRole("heading", { level: 1, name: "Flashcards" })).toBeTruthy();
