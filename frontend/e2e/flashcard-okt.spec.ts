@@ -116,6 +116,11 @@ test.describe("Flashcard-økten (story 3.3)", () => {
     await expect(panel(page).getByText("Kunne 2 · Kunne ikke 1")).toBeVisible();
     await expect(card.locator("p").nth(1)).toHaveText(missedFront!);
     await expect(flip).toBeFocused();
+    // #381: the note says that this is the last card.
+    await expect(
+      page.getByText("Dette er det siste kortet. Det kommer igjen til du svarer «Kunne», eller du kan avslutte økten."),
+    ).toBeVisible();
+    await expectNoAxeViolations(page);
     await page.keyboard.press("Enter");
     await page.keyboard.press("Enter");
 
