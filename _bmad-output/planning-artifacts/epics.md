@@ -1616,7 +1616,7 @@ slik at jeg ser hva som sitter og får repetert det jeg ikke kunne.
 **Når** det vises
 **Så** står overlinjen SPØRSMÅL med forsiden, og baksiden er skjult (FR-24)
 **Og** «Kunne ikke» og «Kunne» er like brede og ikke aktive (UX-DR27)
-**Og** begrepskort og spørsmålskort bruker samme kort, med begrepet under SPØRSMÅL (FR-19)
+**Og** begrepskort og spørsmålskort bruker samme kort, med begrepet under SPØRSMÅL (FR-19) (endret i #372: FORKLAR BEGREPET)
 
 **Gitt** et kort som ikke er snudd
 **Når** studenten klikker på kortet eller trykker knappen for å snu

@@ -32,13 +32,19 @@ type Props = {
   onEditMnemonic?: () => void;
 };
 
+// What the card asks for (#372): a concept card has only a term on the front. A
+// concept card whose front ends as a question (after «Rediger») is a question.
+function frontLabel(card: FlashcardData): string {
+  return card.kind === "concept" && !card.front.trimEnd().endsWith("?") ? "FORKLAR BEGREPET" : "SPØRSMÅL";
+}
+
 // flashcard (DESIGN.md "Øving", mockup 07): white, at most 768 px, rounded.xl,
-// border-card and the float shadow. The overline SPØRSMÅL and the front.
+// border-card and the float shadow. The overline SPØRSMÅL (FORKLAR BEGREPET on a concept card, #372) and the front.
 // Not flipped: the back is not in the DOM, and the outline button «Snu kortet»
 // stands in the card; a click anywhere on the card flips it too. Flipped: a
 // hairline, the overline SVAR and the back, a hairline and the source at the
 // bottom. No animation. Text is shown as plain text, never as HTML. Question
-// cards and concept cards look the same.
+// cards and concept cards look the same apart from the overline.
 //
 // Story 3.7: the footer of a flipped card has the source on the left and the
 // text buttons «Rediger» (pencil) and «Slett» (red, bin) on the right; on a
@@ -90,7 +96,7 @@ export function Flashcard({
         }
       >
         <div className="px-7 pt-6 pb-5">
-          <p className="text-overline text-ink-muted">SPØRSMÅL</p>
+          <p className="text-overline text-ink-muted">{frontLabel(card)}</p>
           <p className="mt-2 text-card-question break-words whitespace-pre-line text-ink">{card.front}</p>
           {flipped ? null : (
             <Button

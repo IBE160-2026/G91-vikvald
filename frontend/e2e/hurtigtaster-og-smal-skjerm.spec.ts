@@ -205,7 +205,7 @@ test.describe("Smal skjerm (story 3.4)", () => {
     await page.setViewportSize({ width: 768, height: 900 });
     const { lectureId } = await lectureWithThreeCards(page);
     await page.goto(`/forelesninger/${lectureId}/flashcards`);
-    await expect(page.getByText("SPØRSMÅL")).toBeVisible();
+    await expect(page.getByText("FORKLAR BEGREPET")).toBeVisible();
     await expect(page.getByRole("region", { name: "Flashcards" })).toHaveCount(0);
     await expect(page.getByRole("heading", { level: 1, name: "Flashcards" })).toBeAttached();
     // A CSS locator: while the panel is open, the top bar is hidden from the
