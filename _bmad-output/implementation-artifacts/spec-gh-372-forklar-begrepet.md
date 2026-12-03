@@ -2,7 +2,7 @@
 title: 'Funn #372, del 1: si hva begrepskortet ber om'
 type: 'bugfix'
 created: '2026-12-03'
-status: 'in-review'
+status: 'done'
 route: 'oneshot'
 review_loop_iteration: 0
 context:
@@ -30,3 +30,5 @@ Bedre demoinnhold (punkt 2 i issuet og kommentaren om sammendraget) tas i en ege
 
 Uavhengig gjennomgang av en egen KI-agent 03.12.2026. Ingen alvorlige funn. Rettet: to manglende tester (modellkort, og spørsmålskort uten «?»), unntaket for «?» i `EXPERIENCE.md` og en utdatert kommentar. Åpent for Silje: feltet i «Rediger» heter «Spørsmål» også på begrepskort.
 - Playwright i demomodus, sammen med notatet fra #392: flashcard-økten, hurtigtastene og brukerreisene er grønne.
+
+Silje prøvde endringen 03.12.2026 og godkjente fletting. Feltet i «Rediger» skal hete «Begrep» på begrepskort, og det tas i neste pull request for #372.
