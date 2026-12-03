@@ -2,7 +2,7 @@
 title: 'Funn #372, del 2: bedre formuleringer i demoinnholdet'
 type: 'bugfix'
 created: '2026-12-03'
-status: 'in-progress'
+status: 'in-review'
 route: 'oneshot'
 review_loop_iteration: 0
 ---
