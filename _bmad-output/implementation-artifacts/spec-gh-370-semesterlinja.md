@@ -2,7 +2,7 @@
 title: 'Funn #370: gjør semesterlinja tydeligere'
 type: 'bugfix'
 created: '2026-12-03'
-status: 'in-review'
+status: 'done'
 route: 'oneshot'
 review_loop_iteration: 0
 context:
@@ -41,3 +41,5 @@ Uavhengig gjennomgang av en egen KI-agent 03.12.2026. Ingen alvorlige funn, seks
 4. Den siste måneden ble kortet av til én bokstav selv om det var plass.
 5. Plasseringen manglet tester med målt bredde. Den er nå testet i `timeline.test.ts`, og et langt navn i Playwright.
 6. `epics.md` sa fortsatt «Du er her».
+
+Silje prøvde endringen 03.12.2026 og godkjente fletting.
