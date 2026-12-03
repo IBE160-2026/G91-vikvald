@@ -48,7 +48,14 @@ OWN_NOTES = ("markedsmiksen",)
 PLACEHOLDER_NOTES = tuple(name for name in NOTE_NAMES if name not in OWN_NOTES)
 # The definitions in each note, in order: the fronts of the mock model's cards.
 EXPECTED_FRONTS = {
-    "Markedsmiksen": ["Markedsføring", "Å skape", "Å kommunisere", "Å levere", "Å utveksle", "Markedsmiksen"],
+    "Markedsmiksen": [
+        "Markedsføring",
+        "Å skape tilbud",
+        "Å kommunisere tilbud",
+        "Å levere tilbud",
+        "Å utveksle tilbud",
+        "Markedsmiksen",
+    ],
     "Segmentering og målgrupper": ["Segmentering", "Et segment", "En målgruppe", "Posisjonering", "Differensiering"],
     "AIDA-modellen": ["AIDA-modellen", "Oppmerksomhet", "Interesse", "Begjær", "Handling"],
 }

@@ -1,10 +1,10 @@
 # Definisjon av markedsføring
 Definisjonen kommer fra American Marketing Association.
 Markedsføring er aktiviteten, institusjonene og prosessene for å skape, kommunisere, levere og utveksle tilbud som har verdi for kunder, klienter, partnere og samfunnet.
-Å skape er å samarbeide med leverandører og kunder for å lage tilbud med verdi.
-Å kommunisere er å beskrive tilbudene og lære fra kundene.
-Å levere er å gi tilbudene til kunder på en måte som optimaliserer verdien.
-Å utveksle er å bytte noe av verdi mot tilbudene.
+Å skape tilbud er å samarbeide med leverandører og kunder om noe som har verdi.
+Å kommunisere tilbud er å beskrive dem og lære fra kundene.
+Å levere tilbud er å gi dem til kunder på en måte som optimaliserer verdien.
+Å utveksle tilbud er å bytte noe av verdi mot dem.
 
 # Markedsmiksen
 Markedsføringskomponentene omtales tradisjonelt som de fire P-ene.
