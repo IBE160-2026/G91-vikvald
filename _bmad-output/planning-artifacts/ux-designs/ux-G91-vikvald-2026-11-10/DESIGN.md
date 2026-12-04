@@ -29,6 +29,9 @@ colors:
   subject-1: '#B83E0C'
   subject-2: '#0B6585'
   subject-3: '#2D6A3B'
+  subject-4: '#A8326E'
+  subject-5: '#8A6A00'
+  subject-6: '#00766E'
   success: '#1C6E36'
   success-tint: '#E8F3EB'
   danger: '#B42318'
@@ -324,6 +327,7 @@ Skisser: [02 Dine emner](mockups/02-emner.svg) viser hele uttrykket på forsiden
 ### Emnefarger
 
 - **`{colors.subject-1}` (#B83E0C, oransje), `{colors.subject-2}` (#0B6585, petrol) og `{colors.subject-3}` (#2D6A3B, grønn)** markerer et emne: emnelinjen på semesterlinjen, stasjonene på linjen og emneprikken foran emnenavnet.
+- **`{colors.subject-4}` (#A8326E, magenta), `{colors.subject-5}` (#8A6A00, oker) og `{colors.subject-6}` (#00766E, blågrønn)** brukes på emne fire til seks. Fra det sjuende emnet gjentas fargene. *(Lagt til 2026-12-04, godkjent av Silje i #80.)*
 - I skissene er de knyttet til Markedsføring, Samfunnsøkonomi og Organisasjon og ledelse. Det er eksempelinnhold.
 - Kontrast: 5,3:1 (oransje på papir), 6,1:1 (petrol på papir), 6,1:1 (grønn på papir).
 - Emnefarger brukes aldri på knapper, flater eller tekst. Oransje er særlig utsatt: den skal ikke brukes til advarsler eller «delvis riktig», fordi den da forveksles med emnet.
