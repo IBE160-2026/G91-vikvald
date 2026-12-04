@@ -96,7 +96,7 @@ def test_fr2_instructions_use_established_norwegian_terms_for_english_notes(kind
 
 
 def test_fr31_quiz_instructions_keep_english_terms_from_revealing_the_answer() -> None:
-    assert "enten alle fire eller ingen ha et engelsk begrep i parentes" in _flat("quiz")
+    assert "skriv ikke engelske begreper i parentes i svaralternativene" in _flat("quiz")
 
 
 # --- Flashcards (FR-2, SK-17) ----------------------------------------------------------
