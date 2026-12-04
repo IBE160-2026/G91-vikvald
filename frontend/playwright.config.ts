@@ -28,6 +28,9 @@ const wanted = [...named].filter((name) => name in EXTRA_BROWSERS);
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
+  // Two at a time. With four, tests timed out now and then on a laptop with
+  // 8 GB memory that was swapping (#396). Change it with --workers.
+  workers: 2,
   reporter: "list",
   use: {
     baseURL: process.env.E2E_BASE_URL || "http://localhost:3000",

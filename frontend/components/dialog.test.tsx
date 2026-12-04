@@ -342,6 +342,19 @@ describe("Dialog", () => {
       return { opener, dialog, cross: buttons[0], footer: buttons[1] };
     }
 
+    it("UX-DR21: med focusTitleFirst starter fokus på tittelen, og Shift+Tab derfra går til siste knapp i dialogen (#373)", () => {
+      render(
+        <Dialog open title="Vilkår og personvern" width={640} focusTitleFirst onClose={() => {}}>
+          <p>Vilkårsteksten.</p>
+        </Dialog>,
+      );
+      const title = screen.getByRole("heading", { name: "Vilkår og personvern" });
+      expect(document.activeElement).toBe(title);
+      fireEvent.keyDown(title, { key: "Tab", shiftKey: true });
+      const buttons = screen.getAllByRole("button", { name: "Lukk" });
+      expect(document.activeElement).toBe(buttons[buttons.length - 1]);
+    });
+
     it("UX-DR39: foten har bare én omrissknapp «Lukk», og den har startfokus", () => {
       const { dialog, footer } = openShowOnly();
       const labels = [...dialog.querySelectorAll("button")].map((b) => b.getAttribute("aria-label") ?? b.textContent);

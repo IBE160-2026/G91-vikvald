@@ -144,7 +144,13 @@ export function AccountPage() {
               </div>
             </AccountSection>
 
-            <Dialog open={termsOpen} title="Vilkår og personvern" width={640} onClose={() => setTermsOpen(false)}>
+            <Dialog
+              open={termsOpen}
+              title="Vilkår og personvern"
+              width={640}
+              focusTitleFirst
+              onClose={() => setTermsOpen(false)}
+            >
               <TermsText />
             </Dialog>
             <DeleteConfirmDialog

@@ -71,7 +71,7 @@ Studenten organiserer stoffet per emne og forelesning, slik at det er samlet nå
 - **FR-8** Studenten kan laste opp én eller flere PDF-filer til en forelesning.
 - **FR-9** Laster studenten opp en Word-fil eller en annen filtype som ikke støttes, avvises filen med en beskjed om hvilke formater som støttes og hvordan et Word-dokument lagres som PDF.
 - **FR-10** Har en PDF ingen lesbar tekst, for eksempel et skannet dokument, får studenten beskjed om det i stedet for tomt eller feil innhold.
-- **FR-11** Før studenten laster opp sin første fil, må hun godta en vilkårstekst om at hun er ansvarlig for materialet hun laster opp, og at det skal være egne notater eller materiale hun har rett til å bruke. Vilkårsteksten har også innholdet i NFR-6.
+- **FR-11** Før studenten laster opp sin første fil, må hun godta en vilkårstekst om at hun er ansvarlig for materialet hun laster opp, og at det skal være egne notater eller materiale hun har rett til å bruke. Vilkårsteksten har også innholdet i NFR-6 og en personverndel *(lagt til 2026-12-04, #373)*.
 - **FR-12** Studenten kan slette en fil. Før filen slettes, får hun en bekreftelse som sier hvor mye generert innhold (flashcards, quizspørsmål og annet) som slettes sammen med filen. Avbryter hun, slettes ingenting.
 - **FR-13** Studenten kan erstatte en fil med en ny. Innhold generert fra den gamle filen slettes etter samme bekreftelse som i FR-12.
 - **FR-14** Sletter studenten en forelesning eller et emne, slettes alle filer og alt generert innhold som hører til, etter en bekreftelse som i FR-12.
@@ -126,7 +126,7 @@ Quizen lages og brukes på samme måte som flashcardene, men studenten velger bl
 
 Gjelder flashcards, quiz og bør ha-funksjonene.
 
-- **FR-38** Appen kontrollerer alt språkmodellen lager før det lagres: sidetallet i kilden finnes i filen, et quizspørsmål har nøyaktig fire alternativer der ett er riktig, og ingen påkrevde felt er tomme. Det som ikke består kontrollen, forkastes og regnes med i beskjeden om at det ble laget færre enn valgt (FR-18).
+- **FR-38** Appen kontrollerer alt språkmodellen lager før det lagres: sidetallet i kilden finnes i filen, et quizspørsmål har nøyaktig fire alternativer der ett er riktig, og ingen påkrevde felt er tomme. Det som ikke består kontrollen, forkastes og regnes med i beskjeden om at det ble laget færre enn valgt (FR-18). Har et svar kontrolltegn i stedet for bokstaver (for eksempel uten æ, ø og å), forkastes de ødelagte delene, og modellen får ett nytt forsøk innenfor de 3 minuttene hvis det ble laget færre enn valgt (#382).
 - **FR-39** Sidetall i kilder er sidenummeret i PDF-filen, telt fra første side i filen, ikke sidetallet som eventuelt er trykt på siden.
 - **FR-40** Sider der teksten fra PDF-en mangler formler, sendes også som bilde til språkmodellen, slik at formlene kommer med. Det er bedre å sende en side for mye som bilde enn en for lite. Regelen kontrolleres på kjente testsider der formlene er tegnet som grafikk (*Principles of Economics 3e*, PDF-side 127–128). *(Kan kuttes.)*
 - **FR-41** Innhold laget fra en side som er sendt som bilde, er merket «Siden kan ha formel, figur eller tabell – sjekk mot kilden» (ny tekst 03.12.2026, #383). Det samme gjelder når språkmodellen melder at noe ser ut til å mangle på siden. *(Kan kuttes sammen med FR-40.)*
@@ -208,7 +208,7 @@ Sensor skal kunne starte og teste appen uten studentens nøkler, kontoer eller t
 ### Personvern og datasikkerhet
 
 - **NFR-5** Når appen bruker en ekte språkmodell, behandles dataene i EU/EØS hos en leverandør som ikke trener modeller på dem, og som har databehandleravtale gjennom vilkårene sine. Mellomlagring hos leverandøren er slått av.
-- **NFR-6** Vilkårsteksten (FR-11) sier at notatene sendes til språkmodellen hos Google i EU, at Google kan logge forespørsler en periode for å oppdage misbruk, og at studenten ikke skal laste opp personopplysninger, for eksempel navn på medstudenter.
+- **NFR-6** Vilkårsteksten (FR-11) sier at notatene sendes til språkmodellen hos Google i EU, at Google kan logge forespørsler en periode for å oppdage misbruk, og at studenten ikke skal laste opp personopplysninger, for eksempel navn på medstudenter. Personverndelen sier hvem som er ansvarlig, hva som lagres, hvorfor og hvor lenge, og hvilke rettigheter studenten har *(lagt til 2026-12-04, #373)*.
 - **NFR-7** Passord lagres aldri i klartekst.
 
 **Vurdering av Googles logging (issue #2).** Google bruker ikke dataene til trening, men kan logge forespørsler for å oppdage misbruk. Det betyr at notater kan bli lagret hos Google en periode selv om mellomlagring er slått av. Dette godtas fordi innholdet er studienotater, ikke sensitive opplysninger, dataene behandles i EU, og studenten får beskjed og blir bedt om ikke å laste opp personopplysninger (NFR-6). I demomodus sendes ingenting ut av maskinen. Et alternativ var å søke Google om unntak fra loggingen, men det er usikkert om et studentprosjekt får det, og det ville tatt tid. Vurderingen gjelder et studentprosjekt som kjøres lokalt, og bør gjøres på nytt hvis appen tas i bruk av andre.

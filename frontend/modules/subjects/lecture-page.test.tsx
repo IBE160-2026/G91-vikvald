@@ -343,6 +343,7 @@ afterEach(() => {
   fetchMock.mockReset();
   notFound.mockClear();
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 describe("forelesningssiden", () => {
@@ -368,6 +369,9 @@ describe("forelesningssiden", () => {
   });
 
   it("FR-15: «Endre dato» viser dagens dato, lagrer og flytter raden i sidemenyen uten omlasting", async () => {
+    // A fixed day: the semester line always includes today, so «AUG» would show from August 2027 (#396).
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 10, 10, 12));
     renderPage();
     const nav = await screen.findByRole("navigation", { name: "Emner" });
     await within(nav).findByRole("link", { name: "Uke 38: Prising Ikke øvd ennå" });
@@ -616,25 +620,21 @@ describe("forelesningssiden", () => {
       termsAcceptedAt = null;
     });
 
-    it("FR-11: én valgt fil åpner «Før du laster opp» med filnavnet, og ingenting lastes opp ennå", async () => {
+    it("FR-11: én valgt fil åpner «Vilkår og personvern» med filnavnet, og ingenting lastes opp ennå", async () => {
       renderPage();
       await pageReady();
 
       choose(pdf("notater.pdf"));
 
-      const dialog = await screen.findByRole("dialog", { name: "Før du laster opp" });
+      const dialog = await screen.findByRole("dialog", { name: "Vilkår og personvern" });
       expect(dialog.className).toContain("w-[640px]");
       expect(
         within(dialog).getByText("Du har valgt notater.pdf. Vi viser dette bare før den første opplastingen."),
       ).toBeTruthy();
       expect(within(dialog).getByRole("heading", { level: 3, name: "DITT ANSVAR" })).toBeTruthy();
       expect(within(dialog).getByRole("heading", { level: 3, name: "HVOR NOTATENE SENDES" })).toBeTruthy();
-      // Focus is in the dialog, on the checkbox.
-      expect(document.activeElement).toBe(
-        within(dialog).getByRole("checkbox", {
-          name: "Jeg har lest dette og laster bare opp materiale jeg har rett til å bruke.",
-        }),
-      );
+      // Focus starts on the title, so the long text is read from the top (#373).
+      expect(document.activeElement).toBe(within(dialog).getByRole("heading", { level: 2, name: "Vilkår og personvern" }));
       expect(uploadCalls()).toHaveLength(0);
       expect(termsCalls()).toHaveLength(0);
     });
@@ -643,7 +643,7 @@ describe("forelesningssiden", () => {
       renderPage();
       await pageReady();
       choose(pdf("en.pdf"), pdf("to.pdf"), pdf("tre.pdf"));
-      const dialog = await screen.findByRole("dialog", { name: "Før du laster opp" });
+      const dialog = await screen.findByRole("dialog", { name: "Vilkår og personvern" });
       expect(
         within(dialog).getByText("Du har valgt 3 filer. Vi viser dette bare før den første opplastingen."),
       ).toBeTruthy();
@@ -653,7 +653,7 @@ describe("forelesningssiden", () => {
       renderPage();
       await pageReady();
       choose(pdf("notater.pdf"));
-      const dialog = await screen.findByRole("dialog", { name: "Før du laster opp" });
+      const dialog = await screen.findByRole("dialog", { name: "Vilkår og personvern" });
       const accept = within(dialog).getByRole("button", { name: "Godta og last opp" }) as HTMLButtonElement;
       expect(accept.disabled).toBe(true);
       expect(accept.querySelector("svg")).not.toBeNull();
@@ -673,7 +673,7 @@ describe("forelesningssiden", () => {
       renderPage();
       await pageReady();
       choose(pdf("notater.pdf"), new File(["PK"], "notater.docx"));
-      const dialog = await screen.findByRole("dialog", { name: "Før du laster opp" });
+      const dialog = await screen.findByRole("dialog", { name: "Vilkår og personvern" });
       fireEvent.click(within(dialog).getByRole("checkbox"));
       fireEvent.click(within(dialog).getByRole("button", { name: "Godta og last opp" }));
 
@@ -706,7 +706,7 @@ describe("forelesningssiden", () => {
       ]) {
         picker.focus();
         choose(pdf("notater.pdf"));
-        const dialog = await screen.findByRole("dialog", { name: "Før du laster opp" });
+        const dialog = await screen.findByRole("dialog", { name: "Vilkår og personvern" });
         fireEvent.click(within(dialog).getByRole("checkbox"));
         close(dialog);
         expect(screen.queryByRole("dialog")).toBeNull();
@@ -717,7 +717,7 @@ describe("forelesningssiden", () => {
 
       // The tick does not survive: the box is empty when the dialog opens again.
       choose(pdf("notater.pdf"));
-      const dialog = await screen.findByRole("dialog", { name: "Før du laster opp" });
+      const dialog = await screen.findByRole("dialog", { name: "Vilkår og personvern" });
       expect(within(dialog).getByRole("checkbox").getAttribute("aria-checked")).toBe("false");
       expect((within(dialog).getByRole("button", { name: "Godta og last opp" }) as HTMLButtonElement).disabled).toBe(
         true,
@@ -729,13 +729,13 @@ describe("forelesningssiden", () => {
       renderPage();
       await pageReady();
       choose(pdf("notater.pdf"));
-      const dialog = await screen.findByRole("dialog", { name: "Før du laster opp" });
+      const dialog = await screen.findByRole("dialog", { name: "Vilkår og personvern" });
       fireEvent.click(within(dialog).getByRole("checkbox"));
       fireEvent.click(within(dialog).getByRole("button", { name: "Godta og last opp" }));
 
       const alert = await within(dialog).findByRole("alert");
       expect(alert.textContent).toBe("Noe gikk galt. Prøv igjen.");
-      expect(screen.getByRole("dialog", { name: "Før du laster opp" })).toBeTruthy();
+      expect(screen.getByRole("dialog", { name: "Vilkår og personvern" })).toBeTruthy();
       expect(uploadCalls()).toHaveLength(0);
 
       // A new try that works uploads the file.
@@ -756,14 +756,14 @@ describe("forelesningssiden", () => {
       renderPage();
       await pageReady();
       choose(pdf("notater.pdf"));
-      const dialog = await screen.findByRole("dialog", { name: "Før du laster opp" });
+      const dialog = await screen.findByRole("dialog", { name: "Vilkår og personvern" });
       fireEvent.click(within(dialog).getByRole("checkbox"));
       fireEvent.click(within(dialog).getByRole("button", { name: "Godta og last opp" }));
       await waitFor(() => expect(termsCalls()).toHaveLength(1));
 
       fireEvent.keyDown(dialog, { key: "Escape" });
       fireEvent.click(within(dialog).getByRole("button", { name: "Avbryt" }));
-      expect(screen.getByRole("dialog", { name: "Før du laster opp" })).toBeTruthy();
+      expect(screen.getByRole("dialog", { name: "Vilkår og personvern" })).toBeTruthy();
       expect(uploadCalls()).toHaveLength(0);
 
       release();
@@ -777,7 +777,7 @@ describe("forelesningssiden", () => {
       await pageReady();
       const zone = document.querySelector('[data-slot="upload-zone"]')!;
       fireEvent.drop(zone, { dataTransfer: { files: [pdf("sluppet.pdf")] } });
-      const dialog = await screen.findByRole("dialog", { name: "Før du laster opp" });
+      const dialog = await screen.findByRole("dialog", { name: "Vilkår og personvern" });
       expect(within(dialog).getByText(/^Du har valgt sluppet\.pdf\./)).toBeTruthy();
       expect(uploadCalls()).toHaveLength(0);
     });
@@ -786,7 +786,7 @@ describe("forelesningssiden", () => {
       renderPage();
       await pageReady();
       choose(pdf("notater.pdf"));
-      let dialog = await screen.findByRole("dialog", { name: "Før du laster opp" });
+      let dialog = await screen.findByRole("dialog", { name: "Vilkår og personvern" });
       expect(await within(dialog).findByText("I demomodus sendes ingenting ut.")).toBeTruthy();
       cleanup();
 
@@ -795,7 +795,7 @@ describe("forelesningssiden", () => {
       await pageReady();
       await waitFor(() => expect(fetchMock.mock.calls.filter(([url]) => String(url) === "/api/config")).toHaveLength(2));
       choose(pdf("notater.pdf"));
-      dialog = await screen.findByRole("dialog", { name: "Før du laster opp" });
+      dialog = await screen.findByRole("dialog", { name: "Vilkår og personvern" });
       expect(within(dialog).getByText("Google kan logge forespørslene en periode for å oppdage misbruk.")).toBeTruthy();
       expect(within(dialog).queryByText("I demomodus sendes ingenting ut.")).toBeNull();
     });

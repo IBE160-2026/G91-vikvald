@@ -167,7 +167,7 @@ Oppførsel. Visuelt utseende står i DESIGN.md, «Komponenter». Navnene er de s
 | Færre enn valgt | 04 | Ikke skissert. Statusmelding med hvor mange som ble laget (FR-18, FR-38). Leses opp (NFR-12). |
 | Ingen modeller funnet | 04 | Ikke skissert. Melding i Flashcards-raden (FR-47). |
 | Fil avvist | 04 | Ikke skissert. Word og andre filtyper (FR-9), PDF uten tekst (FR-10) og over 50 sider (NFR-16) avvises med melding ved opplastingsfeltet. Fila lastes ikke opp. |
-| Første opplasting | 04 → 05 | Vilkårsdialogen vises før fila lastes opp. Avbryt → ingenting lastes opp (FR-11). |
+| Første opplasting | 04 → 05 | Dialogen «Vilkår og personvern» vises før fila lastes opp. Tittelen og teksten er endret etter skisse 05 (#373). Avbryt → ingenting lastes opp (FR-11). |
 | Sletting | 14 | Viser hva som slettes sammen med fila (FR-12). Avbryt har startfokus, og avbrudd sletter ingenting. |
 | Kortet ikke snudd | 07, 11 | Bare spørsmålet vises. «Kunne»/«Kunne ikke» er ikke aktive. Ikke skissert (07 viser snudd kort). |
 | Svar ikke bekreftet | 09 | Klara kan bytte valg. Ingen farge, ingen forklaring. Ikke skissert (09 viser etter bekreftelse). |
@@ -231,7 +231,7 @@ Oppførsel. Kontrast og farger står i DESIGN.md. Grunnlaget er WCAG 2.1 AA.
 
 - **Tastatur (NFR-8).** Alle funksjoner kan brukes med bare tastatur, også å snu et kort, velge svaralternativ, bekrefte svar, laste opp fil med «Velg PDF» i stedet for å dra, og å bekrefte sletting. Tab-rekkefølgen følger leserekkefølgen: toppfelt, sidemeny eller øktpanel, innhold.
 - **Synlig fokus (NFR-8).** `{components.focus-ring}` på alt som kan få fokus. Den fjernes aldri.
-- **Fokus i dialoger.** Fokus flyttes inn i dialogen når den åpnes og holdes der. I bekreftelser for sletting står startfokus på «Avbryt». I andre dialoger står det på første valg. Esc lukker. Fokus går tilbake dit det var.
+- **Fokus i dialoger.** Fokus flyttes inn i dialogen når den åpnes og holdes der. I bekreftelser for sletting står startfokus på «Avbryt». I andre dialoger står det på første valg. Vilkårsdialogen og «Les vilkårene» starter på tittelen, fordi teksten er lang og ellers ville blitt hoppet over (#373). Esc lukker. Fokus går tilbake dit det var.
 - **Fokus under øving.** Når kortet snus eller svaret bekreftes, flyttes fokus til neste naturlige handling («Kunne», «Neste spørsmål»). [ASSUMPTION] Skissene viser fokus der.
 - **Ikke bare farge (NFR-10).** Riktig og feil har symbol og tekst («✓ Riktig svar», «✗ Ditt svar»). Status har fylt eller hul prikk og tekst. Delvis riktig har ◐.
 - **Skjemafelt (NFR-11).** Alle felt har synlig etikett. Feilmeldinger står i tekst, er knyttet til feltet og sier hvordan feilen rettes.

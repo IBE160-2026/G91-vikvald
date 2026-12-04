@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { makePdf } from "./pdf";
+import { pressArrow } from "./tastatur";
 
 const PASSWORD = "hemmelig1";
 const NOTHING_MADE = "Demomodellen fant ikke noe nytt å lage fra disse notatene. Den følger enkle regler og lager ikke det samme to ganger.";
@@ -107,9 +108,7 @@ test.describe("Flashcards (story 3.1 og 3.2)", () => {
     await expect(dialog.getByText("Tar noen sekunder.")).toBeVisible();
     await expect(dialog.getByRole("radio", { name: "Vanlig" })).toBeChecked();
     await expectNoAxeViolations(page);
-    await page.keyboard.press("ArrowLeft");
-    await expect(dialog.getByRole("radio", { name: "Rask" })).toBeChecked();
-    await expect(dialog.getByRole("radio", { name: "Rask" })).toBeFocused();
+    await pressArrow(page, "ArrowLeft", dialog.getByRole("radio", { name: "Rask" }));
     await tabTo(page, dialog.getByRole("button", { name: "Lag flashcards" }), 4);
     const started = page.waitForRequest(
       (request) => request.method() === "POST" && request.url().endsWith(`/api/lectures/${lectureId}/jobs`),

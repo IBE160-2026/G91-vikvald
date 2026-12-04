@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { makePdf } from "./pdf";
+import { openFileChooser } from "./filvelger";
 
 const PASSWORD = "hemmelig1";
 const CHECKBOX_LABEL = "Jeg har lest dette og laster bare opp materiale jeg har rett til å bruke.";
@@ -53,9 +54,8 @@ async function newLecturePageWithoutTerms(page: Page): Promise<string> {
 async function chooseWithKeyboard(page: Page, files: ReturnType<typeof pdfFile>[]) {
   const button = page.getByRole("button", { name: "Velg PDF" });
   await tabTo(page, button);
-  const chooser = page.waitForEvent("filechooser");
-  await page.keyboard.press("Enter");
-  await (await chooser).setFiles(files);
+  const chooser = await openFileChooser(page, () => page.keyboard.press("Enter"));
+  await chooser.setFiles(files);
   return button;
 }
 
@@ -76,7 +76,7 @@ test.describe("Vilkår (story 2.4)", () => {
 
     await chooseWithKeyboard(page, [pdfFile("merkevare-notater.pdf", ["Side en", "Side to"])]);
 
-    const dialog = page.getByRole("dialog", { name: "Før du laster opp" });
+    const dialog = page.getByRole("dialog", { name: "Vilkår og personvern" });
     await expect(dialog).toBeVisible();
     await expect(
       dialog.getByText("Du har valgt merkevare-notater.pdf. Vi viser dette bare før den første opplastingen."),
@@ -84,7 +84,9 @@ test.describe("Vilkår (story 2.4)", () => {
     await expect(dialog.getByText("I demomodus sendes ingenting ut.")).toBeVisible();
     const box = dialog.getByRole("checkbox", { name: CHECKBOX_LABEL });
     const accept = dialog.getByRole("button", { name: "Godta og last opp" });
-    await expect(box).toBeFocused();
+    // The text is long: the dialog opens at the top, with focus on the title (#373).
+    await expect(dialog.getByRole("heading", { name: "Vilkår og personvern" })).toBeFocused();
+    expect(await dialog.evaluate((el) => el.scrollTop)).toBe(0);
     await expect(accept).toBeDisabled();
     expect(uploads).toEqual([]);
     await expectNoAxeViolations(page);
@@ -134,9 +136,12 @@ test.describe("Vilkår (story 2.4)", () => {
       pdfFile("to.pdf", ["To"]),
       pdfFile("tre.pdf", ["Tre"]),
     ]);
-    const dialog = page.getByRole("dialog", { name: "Før du laster opp" });
+    const dialog = page.getByRole("dialog", { name: "Vilkår og personvern" });
     await expect(dialog.getByText("Du har valgt 3 filer. Vi viser dette bare før den første opplastingen.")).toBeVisible();
+    const box = dialog.getByRole("checkbox", { name: CHECKBOX_LABEL });
+    await tabTo(page, box);
     await page.keyboard.press("Space");
+    await expect(box).toBeChecked();
     await page.keyboard.press("Escape");
 
     await expect(dialog).toHaveCount(0);
@@ -155,7 +160,7 @@ test.describe("Vilkår (story 2.4)", () => {
     });
     await newLecturePageWithoutTerms(page);
     await chooseWithKeyboard(page, [pdfFile("notater.pdf", ["En"])]);
-    const dialog = page.getByRole("dialog", { name: "Før du laster opp" });
+    const dialog = page.getByRole("dialog", { name: "Vilkår og personvern" });
     await expect(dialog.getByText("Google kan logge forespørslene en periode for å oppdage misbruk.")).toBeVisible();
     await expect(dialog.getByText("I demomodus sendes ingenting ut.")).toHaveCount(0);
     await expectNoAxeViolations(page);

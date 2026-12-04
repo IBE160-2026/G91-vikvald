@@ -149,9 +149,14 @@ test.describe("Konto (story 2.7)", () => {
     await expect(dialog.getByRole("checkbox")).toHaveCount(0);
     await expect(dialog.getByRole("button", { name: "Avbryt" })).toHaveCount(0);
     const close = dialog.getByRole("button", { name: "Lukk" }).last();
-    await expect(close).toBeFocused();
+    // The text is long: the dialog opens at the top, with focus on the title (#373).
+    await expect(dialog.getByRole("heading", { name: "Vilkår og personvern" })).toBeFocused();
+    expect(await dialog.evaluate((el) => el.scrollTop)).toBe(0);
     await expectNoAxeViolations(page);
 
+    // Shift+Tab from the title stays in the dialog and goes to the last button.
+    await page.keyboard.press("Shift+Tab");
+    await expect(close).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(dialog).toBeHidden();
     await expect(opener).toBeFocused();

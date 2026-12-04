@@ -222,7 +222,7 @@ test.describe("UJ-1 / flyt 1: Klara etter en forelesning", () => {
   test("Steg 4 – FR-8, FR-11, NFR-6, UX-DR17, UX-DR23: hun drar PDF-en inn, vilkårsdialogen (05) åpnes første gang, «Godta og last opp»", async () => {
     await dropFiles(page, [pdfFile("merkevare-notater.pdf", NOTES)]);
 
-    const dialog = page.getByRole("dialog", { name: "Før du laster opp" });
+    const dialog = page.getByRole("dialog", { name: "Vilkår og personvern" });
     await expect(dialog).toBeVisible();
     await expect(
       dialog.getByText("Du har valgt merkevare-notater.pdf. Vi viser dette bare før den første opplastingen."),

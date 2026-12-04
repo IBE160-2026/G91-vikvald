@@ -169,7 +169,7 @@ test.describe("Universell utforming og skjermbredde på alle sider (story 6.6)",
 
     // The terms dialog at the first upload, and then the page with the file.
     await dropFiles(page, [pdfFile("merkevare-notater.pdf", NOTES)]);
-    const terms = page.getByRole("dialog", { name: "Før du laster opp" });
+    const terms = page.getByRole("dialog", { name: "Vilkår og personvern" });
     await expect(terms).toBeVisible();
     await checkBothWidths(page, "app");
     await terms

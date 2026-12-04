@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { PASSWORD, createSection, dayFromToday, pdfFile, quizQuestion, quizRow, uniqueEmail } from "./brukerreiser/felles";
+import { openFileChooser } from "./filvelger";
 
 // Story 6.6: the core flow in one browser (NFR-15). It runs in the default
 // project (Playwright's Chromium) like every other test, and in the projects
@@ -52,10 +53,9 @@ test("NFR-15: kjerneflyten i nettleseren: logg inn, nytt emne og forelesning, la
   await expect(page.locator("main h1")).toHaveText("Uke 37: Merkevare");
 
   // The PDF through «Velg PDF», and the terms at the first upload.
-  const chooser = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "Velg PDF" }).click();
-  await (await chooser).setFiles(pdfFile("merkevare-notater.pdf", NOTES));
-  const terms = page.getByRole("dialog", { name: "Før du laster opp" });
+  const chooser = await openFileChooser(page, () => page.getByRole("button", { name: "Velg PDF" }).click());
+  await chooser.setFiles(pdfFile("merkevare-notater.pdf", NOTES));
+  const terms = page.getByRole("dialog", { name: "Vilkår og personvern" });
   await terms
     .getByRole("checkbox", { name: "Jeg har lest dette og laster bare opp materiale jeg har rett til å bruke." })
     .check();
