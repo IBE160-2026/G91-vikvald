@@ -17,8 +17,8 @@ import {
 // border-card edge and the float shadow, over the scrim. Title and a close cross
 // at the top, the content, a divider, and the buttons «Avbryt» then the main
 // action at the bottom right. A dialog that only shows something (no main
-// action, e.g. the terms on the account page) has one outline button «Lukk»
-// instead, and it gets focus first. Dialogs are never stacked.
+// action) has one outline button «Lukk» instead, and it gets focus first, unless
+// focusTitleFirst or focusContentFirst says otherwise. Dialogs are never stacked.
 //
 // Built on the shadcn/ui Dialog (Radix). Keyboard: focus moves into the dialog
 // when it opens, Tab and Shift+Tab stay inside it, Esc closes it without
@@ -65,6 +65,9 @@ export type DialogProps = {
   // (the switch in the shortcut dialog): focus starts on that control, not on
   // «Lukk».
   focusContentFirst?: boolean;
+  // A dialog with a long text to read (the terms): focus starts on the title.
+  // Otherwise the dialog opens scrolled down to its first control, past the text.
+  focusTitleFirst?: boolean;
 };
 
 function focusableIn(element: HTMLElement | null): HTMLElement[] {
@@ -81,10 +84,12 @@ export function Dialog({
   returnFocus,
   cancelDisabled = false,
   focusContentFirst = false,
+  focusTitleFirst = false,
 }: DialogProps) {
   const contentRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   // The element that had focus when the dialog opened. Focus goes back to it.
   const openerRef = useRef<HTMLElement | null>(null);
 
@@ -99,6 +104,8 @@ export function Dialog({
     if (!contentRef.current?.contains(document.activeElement)) cancelRef.current?.focus();
   }, [open, cancelDisabled]);
 
+  // Shift+Tab from the title (focusTitleFirst) also goes through here: the title
+  // is before the first control, so Radix would let focus leave the dialog.
   // After a click on the scrim, focus is on body. Radix still closes on Esc
   // (it listens on the document), but its focus trap only sees Tab inside the
   // dialog, so Tab and Shift+Tab from outside are sent into the dialog here.
@@ -106,7 +113,9 @@ export function Dialog({
     if (!open) return;
     function handleKeyDown(event: KeyboardEvent) {
       const content = contentRef.current;
-      if (event.key !== "Tab" || !content || content.contains(document.activeElement)) return;
+      if (event.key !== "Tab" || !content) return;
+      const backFromTitle = event.shiftKey && document.activeElement === titleRef.current;
+      if (content.contains(document.activeElement) && !backFromTitle) return;
       const focusable = focusableIn(content);
       if (focusable.length === 0) return;
       event.preventDefault();
@@ -127,6 +136,10 @@ export function Dialog({
         onOpenAutoFocus={(event) => {
           event.preventDefault();
           openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          if (focusTitleFirst) {
+            titleRef.current?.focus();
+            return;
+          }
           // A delete confirmation always starts on «Avbryt», never on the danger
           // button (UX-DR21), and a dialog without a main action on «Lukk».
           // Otherwise the first field or button in the content, and without
@@ -147,7 +160,9 @@ export function Dialog({
         onInteractOutside={(event) => event.preventDefault()}
       >
         <div className="flex items-start justify-between gap-4 px-5 pt-5">
-          <DialogTitle>{title}</DialogTitle>
+          <DialogTitle ref={titleRef} tabIndex={focusTitleFirst ? -1 : undefined}>
+            {title}
+          </DialogTitle>
           <DialogClose
             aria-label="Lukk"
             disabled={cancelDisabled}

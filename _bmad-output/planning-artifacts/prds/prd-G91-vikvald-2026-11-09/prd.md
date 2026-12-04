@@ -71,7 +71,7 @@ Studenten organiserer stoffet per emne og forelesning, slik at det er samlet nå
 - **FR-8** Studenten kan laste opp én eller flere PDF-filer til en forelesning.
 - **FR-9** Laster studenten opp en Word-fil eller en annen filtype som ikke støttes, avvises filen med en beskjed om hvilke formater som støttes og hvordan et Word-dokument lagres som PDF.
 - **FR-10** Har en PDF ingen lesbar tekst, for eksempel et skannet dokument, får studenten beskjed om det i stedet for tomt eller feil innhold.
-- **FR-11** Før studenten laster opp sin første fil, må hun godta en vilkårstekst om at hun er ansvarlig for materialet hun laster opp, og at det skal være egne notater eller materiale hun har rett til å bruke. Vilkårsteksten har også innholdet i NFR-6.
+- **FR-11** Før studenten laster opp sin første fil, må hun godta en vilkårstekst om at hun er ansvarlig for materialet hun laster opp, og at det skal være egne notater eller materiale hun har rett til å bruke. Vilkårsteksten har også innholdet i NFR-6 og en personverndel *(lagt til 2026-12-04, #373)*.
 - **FR-12** Studenten kan slette en fil. Før filen slettes, får hun en bekreftelse som sier hvor mye generert innhold (flashcards, quizspørsmål og annet) som slettes sammen med filen. Avbryter hun, slettes ingenting.
 - **FR-13** Studenten kan erstatte en fil med en ny. Innhold generert fra den gamle filen slettes etter samme bekreftelse som i FR-12.
 - **FR-14** Sletter studenten en forelesning eller et emne, slettes alle filer og alt generert innhold som hører til, etter en bekreftelse som i FR-12.
@@ -208,7 +208,7 @@ Sensor skal kunne starte og teste appen uten studentens nøkler, kontoer eller t
 ### Personvern og datasikkerhet
 
 - **NFR-5** Når appen bruker en ekte språkmodell, behandles dataene i EU/EØS hos en leverandør som ikke trener modeller på dem, og som har databehandleravtale gjennom vilkårene sine. Mellomlagring hos leverandøren er slått av.
-- **NFR-6** Vilkårsteksten (FR-11) sier at notatene sendes til språkmodellen hos Google i EU, at Google kan logge forespørsler en periode for å oppdage misbruk, og at studenten ikke skal laste opp personopplysninger, for eksempel navn på medstudenter.
+- **NFR-6** Vilkårsteksten (FR-11) sier at notatene sendes til språkmodellen hos Google i EU, at Google kan logge forespørsler en periode for å oppdage misbruk, og at studenten ikke skal laste opp personopplysninger, for eksempel navn på medstudenter. Personverndelen sier hvem som er ansvarlig, hva som lagres, hvorfor og hvor lenge, og hvilke rettigheter studenten har *(lagt til 2026-12-04, #373)*.
 - **NFR-7** Passord lagres aldri i klartekst.
 
 **Vurdering av Googles logging (issue #2).** Google bruker ikke dataene til trening, men kan logge forespørsler for å oppdage misbruk. Det betyr at notater kan bli lagret hos Google en periode selv om mellomlagring er slått av. Dette godtas fordi innholdet er studienotater, ikke sensitive opplysninger, dataene behandles i EU, og studenten får beskjed og blir bedt om ikke å laste opp personopplysninger (NFR-6). I demomodus sendes ingenting ut av maskinen. Et alternativ var å søke Google om unntak fra loggingen, men det er usikkert om et studentprosjekt får det, og det ville tatt tid. Vurderingen gjelder et studentprosjekt som kjøres lokalt, og bør gjøres på nytt hvis appen tas i bruk av andre.

@@ -39,7 +39,7 @@ Dette dokumentet deler kravene i PRD-en, UX-dokumentene og arkitekturen inn i ep
 - FR-8: Studenten kan laste opp én eller flere PDF-filer til en forelesning.
 - FR-9: Word-filer og andre filtyper som ikke støttes, avvises med beskjed om hvilke formater som støttes, og hvordan et Word-dokument lagres som PDF.
 - FR-10: Har en PDF ingen lesbar tekst (for eksempel skannet), får studenten beskjed om det i stedet for tomt eller feil innhold.
-- FR-11: Før første opplasting må studenten godta en vilkårstekst: hun er ansvarlig for materialet, og det skal være egne notater eller materiale hun har rett til å bruke. Teksten har også innholdet i NFR-6.
+- FR-11: Før første opplasting må studenten godta en vilkårstekst: hun er ansvarlig for materialet, og det skal være egne notater eller materiale hun har rett til å bruke. Teksten har også innholdet i NFR-6 og en personverndel (#373).
 - FR-12: Studenten kan slette en fil etter en bekreftelse som sier hvor mye generert innhold som slettes sammen med den. Avbrudd sletter ingenting.
 - FR-13: Studenten kan erstatte en fil med en ny. Innhold fra den gamle fila slettes etter samme bekreftelse som i FR-12.
 - FR-14: Sletting av en forelesning eller et emne sletter alle filer og alt generert innhold som hører til, etter bekreftelse som i FR-12.
@@ -132,7 +132,7 @@ Dette dokumentet deler kravene i PRD-en, UX-dokumentene og arkitekturen inn i ep
 **Personvern og datasikkerhet**
 
 - NFR-5: Med ekte språkmodell behandles dataene i EU/EØS hos en leverandør som ikke trener på dem og har databehandleravtale gjennom vilkårene. Mellomlagring er slått av.
-- NFR-6: Vilkårsteksten sier at notatene sendes til språkmodellen hos Google i EU, at Google kan logge forespørsler en periode for å oppdage misbruk, og at studenten ikke skal laste opp personopplysninger.
+- NFR-6: Vilkårsteksten sier at notatene sendes til språkmodellen hos Google i EU, at Google kan logge forespørsler en periode for å oppdage misbruk, og at studenten ikke skal laste opp personopplysninger. Personverndelen sier hvem som er ansvarlig, hva som lagres, hvorfor og hvor lenge, og hvilke rettigheter studenten har (#373).
 - NFR-7: Passord lagres aldri i klartekst.
 
 **Universell utforming (WCAG 2.1 AA)**
@@ -217,7 +217,7 @@ Det finnes ingen ferdig startmal. Prosjektet er nytt, så **Epic 1 Story 1 må s
 
 - UX-DR21: Dialog (`dialog`): fokus flyttes inn og holdes der, Esc lukker uten endring, fokus går tilbake til knappen som åpnet. Ingen stabling. Knapper «Avbryt», så hovedhandling. Bredder 560/640/720 px.
 - UX-DR22: Slettebekreftelse etter mønster 14: viser hva som slettes («Dette sletter også 18 flashcards, … Det kan ikke angres.»), «Avbryt» har startfokus, fareknappen har aldri startfokus. Brukes for fil, erstatning, forelesning, emne, konto, kort og spørsmål.
-- UX-DR23: Vilkårsdialog (05) med avkrysning; «Godta og last opp» er ikke aktiv før boksen er krysset av. I demomodus står i tillegg «I demomodus sendes ingenting ut.»
+- UX-DR23: Vilkårsdialog (05) med avkrysning; «Godta og last opp» er ikke aktiv før boksen er krysset av. Teksten er lang, så dialogen åpner øverst med fokus på tittelen (#373). I demomodus står i tillegg «I demomodus sendes ingenting ut.»
 - UX-DR24: Lag-dialoger: Lag quiz (06) med omfang som tre valgkort og vanskelighetsgrad som tre rader («Vanlig» og «Middels» forhåndsvalgt, piltaster flytter). Lag flashcards med bare omfang. Lag fritekst med type og omfang (5/10/15). Lag modellkort og Lag sammendrag starter jobben uten dialog.
 - UX-DR25: Skjemafelt (`text-field`): synlig etikett, 48 px, feil med rød kant og tekst under, knyttet til feltet, og fokus flyttes til feltet. Passordfelt med «Vis». Dialoger for emne (navn og eksamensdato, «Skriv inn eksamensdatoen, for eksempel 04.12.2026.») og forelesning (navn og dato).
 - UX-DR26: Hurtigtastdialog med tastene for siden og bryteren «Bruk hurtigtaster» (på som standard, lagret i `localStorage`). Når den er av, skjules hint-linjen.
@@ -1148,11 +1148,11 @@ slik at jeg vet hvor notatene sendes og hva jeg er ansvarlig for.
 
 **Gitt** en student som ikke har godtatt vilkårene
 **Når** hun velger eller drar inn én eller flere filer på forelesningssiden (04)
-**Så** åpnes vilkårsdialogen (05, 640 px) før noe lastes opp, med tittelen «Før du laster opp» og teksten «Du har valgt merkevare-notater.pdf. Vi viser dette bare før den første opplastingen.» med navnet på fila, eller antall filer når hun har valgt flere
+**Så** åpnes vilkårsdialogen (05, 640 px) før noe lastes opp, med tittelen «Vilkår og personvern» (endret fra «Før du laster opp» i #373) og teksten «Du har valgt merkevare-notater.pdf. Vi viser dette bare før den første opplastingen.» med navnet på fila, eller antall filer når hun har valgt flere
 
 **Gitt** vilkårsdialogen
 **Når** den vises
-**Så** står teksten fra skisse 05: under DITT ANSVAR «Du er ansvarlig for materialet du laster opp.», «Last bare opp egne notater eller materiale du har rett til å bruke.» og «Ikke last opp personopplysninger, for eksempel navn på medstudenter.»; under HVOR NOTATENE SENDES «Notatene sendes til språkmodellen hos Google, med behandling i EU, for å lage øvingsinnholdet.» og «Google kan logge forespørslene en periode for å oppdage misbruk.» (FR-11, NFR-6)
+**Så** står teksten (fra skisse 05, endret i #373): under DITT ANSVAR «Du er ansvarlig for materialet du laster opp.», «Last bare opp notater du har skrevet med egne ord, eller materiale du har rett til å bruke. Ikke last opp forelesernes lysark eller sider fra lærebøker uten tillatelse. Noen bøker forbyr bruk i KI, også når de er gratis.» og «Ikke last opp personopplysninger, for eksempel navn på medstudenter.»; under HVOR NOTATENE SENDES «Notatene sendes til språkmodellen hos Google, med behandling i EU, for å lage øvingsinnholdet.» og «Google kan logge forespørslene en periode for å oppdage misbruk.»; under PERSONVERN «Studiekamerat er laget av Silje Krokdal Vikvald som et studentprosjekt ved Høgskolen i Molde. Silje er ansvarlig for opplysningene, og kan kontaktes på sivik2599@himolde.no.», «Vi lagrer e-postadressen din, passordet som en kryptert kode, emnene, forelesningene og notatene dine, innholdet som lages av dem, og resultatene fra øktene dine. Vi lagrer også når du opprettet kontoen, godtok vilkårene og øvde.», «Opplysningene brukes bare til å gi deg tjenesten: logge deg inn, lage øvingsinnhold og vise hva du har øvd på. Grunnlaget er at du har bedt om tjenesten (GDPR art. 6 nr. 1 b).», «Opplysningene lagres til du sletter dem eller kontoen. Når du sletter kontoen, slettes alt i appen. Bruker appen Gemini, kan Google beholde det de har logget, en periode.», «Når appen bruker Gemini, behandler Google notatene på våre vegne i EU og bruker dem ikke til å trene modellene sine.», «Du har rett til innsyn, retting, sletting og å få utlevert opplysningene dine. Kontakt oss for innsyn, retting eller utlevering. Du kan også klage til Datatilsynet.» og «Appen bruker bare én informasjonskapsel, som holder deg innlogget. Slår du av hurtigtastene, huskes det i nettleseren din.» (FR-11, NFR-6, #373)
 **Og** teksten er den samme i demomodus og med ekte modell
 
 **Gitt** at appen kjører i demomodus (`demo_mode` fra `GET /api/config`)
