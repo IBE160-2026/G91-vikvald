@@ -237,7 +237,7 @@ Sjekket mot PyPI og npm 2026-11-14. Kjørebildene er de samme som i technology.m
 | Pydantic / pydantic-settings | 2.14.3 / 2.16.3 |
 | PyJWT / bcrypt | 2.15.1 / 5.0.0 |
 | pydantic-ai-slim[google] | 2.68.0 (velger selv `google-genai` < 3) |
-| PyMuPDF | 2.1 |
+| PyMuPDF | 1.28.2 *(endret fra 2.1 2026-12-04, #102: 2.1 tok rundt 280 MB ekstra til pakker appen ikke bruker)* |
 | python-multipart (opplasting) | 0.0.33 |
 | pytest / pytest-asyncio / httpx | 9.2.0 / 1.5.0 / 0.28.1 |
 | Node (bilde `node:22-alpine`) | 22 |
