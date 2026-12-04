@@ -11,8 +11,9 @@ items are left.
 The model call has a time limit (GENERATION_TIMEOUT_SECONDS); when it runs
 out, the job becomes failed with GENERATION_TIMEOUT.
 If any item is garbled (control characters instead of letters, #382), the model
-is asked once more within the same time limit, and the answer with the most
-valid items is used. Garbled items are never stored.
+is asked once more within the same time limit (unless the first answer already
+has enough), and the answer with the most valid items is used. Garbled items
+are never stored.
 
 Pages marked needs_image (FR-40) are sent to the port with a PNG picture,
 made from the stored PDF before the model call and kept in memory only. Every
@@ -77,8 +78,8 @@ class GenerationTimeoutError(Exception):
 
 
 class GarbledAnswerError(Exception):
-    """Too few items are left because the model's text was garbled, also the
-    second time. The job fails with GENERATION_FAILED («Prøv igjen»): the notes
+    """Too few items are left because the model's text was garbled, also after
+    the second call. The job fails with GENERATION_FAILED («Prøv igjen»): the notes
     are not to blame, so it must not say that they were too thin."""
 
 
@@ -281,10 +282,11 @@ async def _checked_answer(
     pages: list[Page],
     options: GenerationOptions,
 ) -> CheckedAnswer:
-    """The model's answer with every item checked. With garbled items the model
-    is asked once more, in the time that is left, and the answer with the most
-    valid items wins (the first when they are equal, or when the second call
-    fails or runs out of time)."""
+    """The model's answer with every item checked. With garbled items and
+    fewer valid ones than asked for, the model is asked once more, in the time
+    that is left. The answer with the most valid items wins, and of two equal
+    the one with fewest garbled items. When the second call fails or runs out
+    of time, the first answer is used."""
     clock = asyncio.get_running_loop().time
     deadline = clock() + GENERATION_TIMEOUT_SECONDS
 
@@ -299,7 +301,7 @@ async def _checked_answer(
         first = await ask()
     except TimeoutError:
         raise GenerationTimeoutError from None
-    if not first.garbled:
+    if not first.garbled or len(first.valid) >= options.requested:
         return first
     # Counts only, never the text.
     logger.warning("Generation job %s: %d garbled item(s), asking the model again", job_id, first.garbled)
@@ -308,7 +310,7 @@ async def _checked_answer(
     except Exception as exc:
         logger.warning("Generation job %s: the second call failed (%s)", job_id, type(exc).__name__)
         return first
-    return max(first, second, key=lambda answer: len(answer.valid))
+    return max(first, second, key=lambda answer: (min(len(answer.valid), options.requested), -answer.garbled))
 
 
 def _check_items(content_type: ContentType, items: list[Any], pages: list[Page]) -> CheckedAnswer:

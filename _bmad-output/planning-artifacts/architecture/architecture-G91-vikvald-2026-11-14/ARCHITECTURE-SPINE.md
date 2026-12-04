@@ -93,7 +93,7 @@ Alle moduler kan bruke `core` (config, db, sikkerhet, lagring, feil). `content` 
   2. Kall porten (AD-3). Modellen svarer med en **løs** liste der feltene kan mangle.
   3. Kontroller hvert element for seg med `validate_item(item, pages)`: påkrevde felt, at siden finnes, nøyaktig fire alternativer med ett riktig, og huskeregelens forbokstaver (FR-45).
   4. Forkast og tell de som ikke består.
-     - Har et element kontrolltegn i teksten, spørres modellen én gang til innenfor samme tidsgrense. Svaret med flest gyldige elementer brukes. Står det for få igjen på grunn av dette, feiler jobben med `GENERATION_FAILED` (#382).
+     - Har et element kontrolltegn i teksten, og det er færre gyldige enn valgt, spørres modellen én gang til innenfor samme tidsgrense. Svaret med flest gyldige elementer brukes. Står det for få igjen på grunn av dette, feiler jobben med `GENERATION_FAILED` (#382).
   5. Lagre de gyldige i **én transaksjon**.
 
   Kontrollene gjelder bare generert innhold. Endringer studenten gjør selv (FR-27, FR-46) sjekkes bare for tomme felt. Består færre enn 5 sammendragspunkter, feiler jobben med `TOO_FEW_SUMMARY_POINTS`, og det gamle sammendraget beholdes (FR-53).

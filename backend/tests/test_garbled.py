@@ -49,15 +49,16 @@ async def lecture(client: AsyncClient) -> str:
     return lecture_id
 
 
-def _use_answers(*answers: list[str] | Exception | float) -> list[int]:
+def _use_answers(*answers: list[str] | Exception | float, delay: float = 0) -> list[int]:
     """A model that gives one card per front in the next answer, raises it, or
-    sleeps that many seconds. Returns the list its calls are counted in."""
+    sleeps that many seconds. `delay` comes before every answer. Returns the list its calls are counted in."""
     calls: list[int] = []
 
     class AnswersGenerator:
         async def generate(self, kind: str, pages: list[Page], options: GenerationOptions) -> list[dict[str, Any]]:
             answer = answers[len(calls)]
             calls.append(1)
+            await asyncio.sleep(delay)
             if isinstance(answer, Exception):
                 raise answer
             if isinstance(answer, float):
@@ -127,10 +128,24 @@ async def test_fr38_382_feiler_det_andre_forsoket_brukes_det_forste(
 async def test_fr38_382_begge_forsokene_deler_tidsgrensen(
     client: AsyncClient, lecture: str, engine: AsyncEngine, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(service, "GENERATION_TIMEOUT_SECONDS", 0.3)
-    calls = _use_answers(["Hva er A?", GARBLED], 30.0)
-    assert await asyncio.wait_for(_run(client, lecture), timeout=10) == ("done", 1, 1, None)
+    # Each call takes 0.6 s: both fit a limit of 1 s alone, but not together.
+    monkeypatch.setattr(service, "GENERATION_TIMEOUT_SECONDS", 1)
+    calls = _use_answers(["Hva er A?", GARBLED], ["Hva er B?", "Hva er C?"], delay=0.6)
+    assert await _run(client, lecture) == ("done", 1, 1, None)
     assert len(calls) == 2
+    assert [card.front for card in await _cards(engine)] == ["Hva er A?"]
+
+
+async def test_fr38_382_nok_hele_elementer_gir_ikke_nytt_forsok(client: AsyncClient, lecture: str) -> None:
+    calls = _use_answers([*(f"Hva er {n}?" for n in range(20)), GARBLED])
+    assert await _run(client, lecture) == ("done", 20, 1, None)
+    assert len(calls) == 1
+
+
+async def test_fr38_382_et_helt_svar_uten_elementer_er_ikke_en_feil(client: AsyncClient, lecture: str) -> None:
+    # The second answer is clean and says there is nothing to make.
+    _use_answers([GARBLED], [])
+    assert await _run(client, lecture) == ("done", 0, 0, None)
 
 
 async def test_fr38_382_sammendrag_med_odelagte_punkter_sier_ikke_at_notatene_er_for_tynne(

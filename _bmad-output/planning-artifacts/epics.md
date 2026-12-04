@@ -75,7 +75,7 @@ Dette dokumentet deler kravene i PRD-en, UX-dokumentene og arkitekturen inn i ep
 
 **Felles for alt generert innhold**
 
-- FR-38: Alt språkmodellen lager kontrolleres før lagring: sidetallet finnes i fila, quizspørsmål har nøyaktig fire alternativer med ett riktig, og ingen påkrevde felt er tomme. Det som ikke består, forkastes og telles med i «færre enn valgt» (FR-18). Har et svar kontrolltegn i stedet for bokstaver (for eksempel uten æ, ø og å), forkastes de ødelagte delene, og modellen får ett nytt forsøk innenfor de 3 minuttene (#382).
+- FR-38: Alt språkmodellen lager kontrolleres før lagring: sidetallet finnes i fila, quizspørsmål har nøyaktig fire alternativer med ett riktig, og ingen påkrevde felt er tomme. Det som ikke består, forkastes og telles med i «færre enn valgt» (FR-18). Har et svar kontrolltegn i stedet for bokstaver (for eksempel uten æ, ø og å), forkastes de ødelagte delene, og modellen får ett nytt forsøk innenfor de 3 minuttene hvis det ble laget færre enn valgt (#382).
 - FR-39: Sidetall i kilder er PDF-sidenummeret, telt fra første side i fila, ikke trykt sidetall.
 - FR-40: Sider der teksten mangler formler, sendes også som bilde til språkmodellen. Hellere en side for mye enn for lite. Kontrolleres på *Principles of Economics 3e*, PDF-side 127–128. *(Kan kuttes.)*
 - FR-41: Innhold fra en side sendt som bilde, eller der modellen melder at noe mangler, merkes «Siden kan ha formel, figur eller tabell – sjekk mot kilden» (ny tekst i #383, fordi slike sider ofte har figur eller tabell og ikke formel). *(Kan kuttes sammen med FR-40.)*
