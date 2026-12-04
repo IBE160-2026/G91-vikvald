@@ -38,9 +38,9 @@ const PRIVACY = [
   "Studiekamerat er laget av Silje Krokdal Vikvald som et studentprosjekt ved Høgskolen i Molde. Silje er ansvarlig for opplysningene, og kan kontaktes på sivik2599@himolde.no.",
   "Vi lagrer e-postadressen din, passordet som en kryptert kode, emnene, forelesningene og notatene dine, innholdet som lages av dem, og resultatene fra øktene dine. Vi lagrer også når du opprettet kontoen, godtok vilkårene og øvde.",
   "Opplysningene brukes bare til å gi deg tjenesten: logge deg inn, lage øvingsinnhold og vise hva du har øvd på. Grunnlaget er at du har bedt om tjenesten (GDPR art. 6 nr. 1 b).",
-  "Opplysningene lagres til du sletter dem eller kontoen. Når du sletter kontoen, slettes alt i appen. Google kan beholde det de har logget, en periode.",
-  "Google behandler notatene på våre vegne i EU og bruker dem ikke til å trene modellene sine.",
-  "Du har rett til innsyn, retting, sletting og å få utlevert opplysningene dine. Kontakt oss for innsyn eller utlevering. Du kan også klage til Datatilsynet.",
+  "Opplysningene lagres til du sletter dem eller kontoen. Når du sletter kontoen, slettes alt i appen. Bruker appen Gemini, kan Google beholde det de har logget, en periode.",
+  "Når appen bruker Gemini, behandler Google notatene på våre vegne i EU og bruker dem ikke til å trene modellene sine.",
+  "Du har rett til innsyn, retting, sletting og å få utlevert opplysningene dine. Kontakt oss for innsyn, retting eller utlevering. Du kan også klage til Datatilsynet.",
   "Appen bruker bare én informasjonskapsel, som holder deg innlogget. Slår du av hurtigtastene, huskes det i nettleseren din.",
 ];
 

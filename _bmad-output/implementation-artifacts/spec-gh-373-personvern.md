@@ -2,7 +2,7 @@
 title: 'Sak #373: personverndel og tydeligere vilkår'
 type: 'feature'
 created: '2026-12-04'
-status: 'in-review'
+status: 'done'
 route: 'oneshot'
 review_loop_iteration: 0
 ---
@@ -21,8 +21,10 @@ review_loop_iteration: 0
 
 - Dialogen åpner øverst, med fokus på tittelen. Med fokus på avkrysningen åpnet den rullet ned, forbi teksten.
 - Tre setninger er lagt til etter en sjekk mot koden: tidspunktene som lagres, at Google kan beholde det de har logget en periode, og at valget om hurtigtaster ligger i nettleseren.
+- Etter gjennomgangen godkjente Silje tre avklaringer: retting skjer ved å kontakte oss, setningene om Google gjelder når appen bruker Gemini, og ansvaret står som en kjent begrensning.
 
 ## Kjente begrensninger
 
 - En bruker som alt har godtatt vilkårene, blir ikke spurt på nytt. Den nye teksten står på kontosiden.
 - Teksten vises ved første opplasting og på kontosiden, ikke når kontoen opprettes.
+- Silje står som ansvarlig for opplysningene. Når sensor kjører appen på egen maskin, ligger dataene der.
