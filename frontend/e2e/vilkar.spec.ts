@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { makePdf } from "./pdf";
+import { openFileChooser } from "./filvelger";
 
 const PASSWORD = "hemmelig1";
 const CHECKBOX_LABEL = "Jeg har lest dette og laster bare opp materiale jeg har rett til å bruke.";
@@ -53,9 +54,8 @@ async function newLecturePageWithoutTerms(page: Page): Promise<string> {
 async function chooseWithKeyboard(page: Page, files: ReturnType<typeof pdfFile>[]) {
   const button = page.getByRole("button", { name: "Velg PDF" });
   await tabTo(page, button);
-  const chooser = page.waitForEvent("filechooser");
-  await page.keyboard.press("Enter");
-  await (await chooser).setFiles(files);
+  const chooser = await openFileChooser(page, () => page.keyboard.press("Enter"));
+  await chooser.setFiles(files);
   return button;
 }
 

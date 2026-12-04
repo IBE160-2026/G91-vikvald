@@ -46,5 +46,13 @@ Ingen alvorlige funn. Rettet etterpå:
 ## Ikke avklart
 
 - Med to tester samtidig får en maskin med bare to kjerner flere enn Playwrights eget valg (én). Det er ikke prøvd.
-- `erstatt.spec.ts:91` ventet én gang forgjeves på filvelgeren. Årsaken er ikke funnet.
 - Full kjøring med nettleserens dato flyttet fram i tid er ikke gjort. Testene er lest gjennom: de andre kontrollene av «Eksamen …» bruker enten den fulle datoen eller regner ut datoen fra dagen de kjøres.
+
+## Oppfølging: filvelgeren
+
+`erstatt.spec.ts:91` og `vilkar.spec.ts:68` ventet av og til forgjeves på filvelgeren. Appen åpnet filfeltet riktig også da. Playwright rakk ikke å begynne å lytte før tasten ble trykket. Hjelperen `e2e/filvelger.ts` venter nå på nettleseren først.
+
+| Måling 04.12.2026 | Feilet |
+|---|---|
+| Uten ventingen | 15 av 240 |
+| Med ventingen | 0 av 240 |
