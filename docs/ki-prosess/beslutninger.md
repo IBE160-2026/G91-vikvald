@@ -4,6 +4,9 @@ Viktige valg med begrunnelse. Nyeste først.
 
 | Dato | Beslutning | Begrunnelse | Spor |
 |---|---|---|---|
+| 2026-12-04 | OpenStax brukes ikke videre. Stikkprøven bruker LibreTexts, og formeltesten en side jeg skriver selv. | OpenStax krever skriftlig tillatelse for bruk i språkmodeller. | #387, `0789ddd` |
+| 2026-12-04 | Er notatene på engelsk, brukes det norske fagbegrepet med det engelske i parentes. | Quizen og flashcardene brukte ulike ord for det samme. | #386, `8ac2e7a` |
+| 2026-12-04 | Gemini skal skrive det riktige quizsvaret kort og sammenligne lengdene før den svarer. | Riktig svar var lengst i 8 av 14 spørsmål, så det kunne gjettes. | #385, `8ac2e7a` |
 | 2026-12-04 | Det rettslige grunnlaget i personvernteksten er avtale, ikke samtykke. | Opplysningene trengs for å gi tjenesten brukeren har bedt om. | #373, `bdc934f` |
 | 2026-12-04 | Notatet mitt om AIDA erstatter plassholderen. | Testbrukeren skal ha notater jeg har skrevet selv. Kilden er LibreTexts, kapittel 11.5. | #13, `a84427e` |
 | 2026-12-04 | To nettlesertester kjører samtidig, og feil skjules ikke med automatiske nye forsøk. | Årsakene skal finnes og rettes. Fire samtidige tester brukte trolig for mye minne. | #396, `a070ab8` |

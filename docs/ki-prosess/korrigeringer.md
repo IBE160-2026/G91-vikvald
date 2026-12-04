@@ -4,6 +4,8 @@ Eksempler på at KI-forslag er avvist eller rettet, og på feil KI gjorde. Nyest
 
 | Dato | Hva KI gjorde | Hvem oppdaget det | Hva som ble gjort | Spor |
 |---|---|---|---|---|
+| 2026-12-04 | Gemini skrev «Perseptjon» og brukte oversettelser som er lite brukt i faget. | Jeg, da jeg leste kortene | Instruksene ber nå om vanlige norske fagord og kontrollert stavemåte. | #386, `0140ae4` |
+| 2026-12-04 | Forslaget til nye tekster nevnte fortsatt OpenStax flere steder enn nødvendig. | Jeg, da jeg leste forslaget | OpenStax står nå bare der det er historikk, og i plassholderen som skal byttes ut. | #387, `0789ddd` |
 | 2026-12-04 | Skrev i utkastet til personverntekst at Google sletter loggene sine, uten å ha dekning for det. | KI selv, før jeg godkjente teksten | Teksten sier nå at Google kan beholde det de har logget, en periode. | #373, `d11487a` |
 | 2026-12-04 | Første versjon av personvernvinduet slapp Shift+Tab ut av vinduet. | En egen KI-agent, i gjennomgangen | Rettet, med en ny test som feiler uten rettelsen. | #373, `fe563f5` |
 | 2026-12-04 | Kortet «AIDA-modellen» sa bare at modellen «inneholder flere markedsføringsmål». | Jeg, da jeg prøvde kortet | Definisjonen i notatet ble tydeligere. | #13, `a84427e` |
