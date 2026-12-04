@@ -29,6 +29,8 @@ Alle spørsmålene skal ha den valgte vanskelighetsgraden. De tre gradene er:
 - Skriv alt på norsk bokmål, også når notatene er på engelsk.
 - Behold norske fagbegreper slik de står i notatene. Ikke oversett eller bytt dem ut med egne ord.
 - Når notatene bruker både et norsk og et engelsk begrep for det samme, skriv det norske og det engelske i parentes, for eksempel «merkevare (brand)».
+- Er notatene på engelsk, bruk det etablerte norske fagbegrepet, og skriv det engelske i parentes første gang begrepet står i et spørsmål, for eksempel «klassisk betinging (classical conditioning)». Bruk samme norske begrep hver gang. Finnes det ikke noe etablert norsk begrep, behold det engelske.
+- I svaralternativene skal enten alle fire eller ingen ha et engelsk begrep i parentes, så parentesen ikke avslører svaret.
 
 ## Spørsmålet
 
@@ -39,6 +41,8 @@ Alle spørsmålene skal ha den valgte vanskelighetsgraden. De tre gradene er:
 ## Alternativene
 
 - Alternativene skal være omtrent like lange. Det riktige svaret skal ikke skille seg ut ved å være lengst, kortest eller mest detaljert.
+- Skriv det riktige svaret kort. Begrunnelser, forbehold og eksempler hører hjemme i forklaringen, ikke i alternativet.
+- Før du svarer, sammenlign lengden på alternativene i hvert spørsmål. Det riktige svaret skal være det lengste i høyst ett av fire spørsmål. Er det det oftere, gjør det riktige svaret kortere eller et feilalternativ lengre, uten å endre hva som er riktig.
 - Feilalternativene skal være troverdige for en som ikke kan stoffet: hent dem gjerne fra beslektede begreper i notatene eller fra vanlige misforståelser. Ingen feilalternativer skal være åpenbart feil eller tullete.
 - Ikke bruk «alle de ovenfor», «ingen av de ovenfor», «både A og B» eller lignende alternativer som viser til andre alternativer.
 - Ingen alternativer skal være tomme eller like hverandre.
