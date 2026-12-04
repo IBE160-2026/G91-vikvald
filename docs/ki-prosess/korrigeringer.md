@@ -4,6 +4,9 @@ Eksempler på at KI-forslag er avvist eller rettet, og på feil KI gjorde. Nyest
 
 | Dato | Hva KI gjorde | Hvem oppdaget det | Hva som ble gjort | Spor |
 |---|---|---|---|---|
+| 2026-12-04 | Skrev i utkastet til personverntekst at Google sletter loggene sine, uten å ha dekning for det. | KI selv, før jeg godkjente teksten | Teksten sier nå at Google kan beholde det de har logget, en periode. | #373, `d11487a` |
+| 2026-12-04 | Første versjon av personvernvinduet slapp Shift+Tab ut av vinduet. | En egen KI-agent, i gjennomgangen | Rettet, med en ny test som feiler uten rettelsen. | #373, `fe563f5` |
+| 2026-12-04 | Kortet «AIDA-modellen» sa bare at modellen «inneholder flere markedsføringsmål». | Jeg, da jeg prøvde kortet | Definisjonen i notatet ble tydeligere. | #13, `a84427e` |
 | 2026-12-03 | Den nye, lengre teksten på merket presset spørsmålet sammen i feillistene på smale skjermer. | En egen KI-agent, i gjennomgangen | Merket står nå under spørsmålet, med en ny test som feilet før rettelsen. | #383, `2993fcc` |
 | 2026-12-03 | Første versjon av demomeldingene kunne lese opp feil tekst for skjermleseren når siden lastet tregt. | En egen KI-agent, i gjennomgangen | Rettet, med en ny test som feiler uten rettelsen. | #369, `8825b92` |
 | 2026-12-03 | Første versjon av demoinnholdet kunne miste et modellkort når en side hadde to punktlister. | En egen KI-agent, i gjennomgangen | Rettet, med strengere tester. | #372, `5296cab` |
