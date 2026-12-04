@@ -104,7 +104,8 @@ export function SummaryRemake({ lectureId, lectureName, onJobEnded }: SummaryRem
 
   const running = starting || job?.status === "running";
   // It waits for the config, so the text does not change after it is read out.
-  const outcome = job && !starting && config.isFetched ? jobOutcome(job, demo) : null;
+  // The page is only shown with a summary, so the old one is always kept.
+  const outcome = job && !starting && config.isFetched ? jobOutcome(job, demo, true) : null;
   const failed = outcome?.type === "failed" && !startError ? outcome.text : null;
   const waitingText = !running && otherRunning ? generationTexts[otherRunning.kind].waiting : null;
   const error = startError ?? failed ?? (jobs.isError ? FALLBACK_MESSAGE : null);

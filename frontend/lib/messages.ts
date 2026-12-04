@@ -44,9 +44,9 @@ export const messages = {
   GENERATION_FAILED: "Vi klarte ikke å lage {content}. Ingenting er lagret. Prøv igjen.",
   GENERATION_TIMEOUT: "Vi klarte ikke å lage {content}. Ingenting er lagret. Prøv igjen.",
   JOB_INTERRUPTED: "Vi klarte ikke å lage {content}. Ingenting er lagret. Prøv igjen.",
-  // A summary job with fewer than 5 valid points (story 9.1, FR-53).
-  TOO_FEW_SUMMARY_POINTS:
-    "Notatene ga ikke grunnlag for et sammendrag med minst 5 punkter. Det gamle sammendraget er beholdt.",
+  // A summary job with fewer than 5 valid points (story 9.1, FR-53). When the
+  // lecture has a summary, modules/generation/texts.ts adds that it is kept.
+  TOO_FEW_SUMMARY_POINTS: "Notatene ga ikke grunnlag for et sammendrag med minst 5 punkter.",
   // Editing a card (story 3.7): an empty question or answer.
   FLASHCARD_FRONT_REQUIRED: "Skriv inn spørsmålet.",
   FLASHCARD_BACK_REQUIRED: "Skriv inn svaret.",
