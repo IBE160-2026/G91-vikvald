@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { makePdf } from "./pdf";
+import { pressArrow } from "./tastatur";
 
 const PASSWORD = "hemmelig1";
 
@@ -21,17 +22,6 @@ async function tabTo(page: Page, element: Locator, maxPresses = 60) {
     if (await element.evaluate((el) => el === document.activeElement)) return;
   }
   throw new Error("Tab never reached the element");
-}
-
-// Presses an arrow key in a radio group and holds it until the option is
-// checked, as a real key press does. Radix moves the focus (and so the choice)
-// a moment after keydown; an instant keyup can come first and leave the option
-// focused but not chosen.
-async function pressArrow(page: Page, key: string, option: Locator) {
-  await page.keyboard.down(key);
-  await expect(option).toBeFocused();
-  await expect(option).toBeChecked();
-  await page.keyboard.up(key);
 }
 
 // A new, logged-in student who has accepted the terms, with one lecture.

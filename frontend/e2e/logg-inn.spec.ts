@@ -139,7 +139,10 @@ test.describe("Logg inn (story 1.5)", () => {
 
   test("FR-3: opprett konto, slett cookien og logg inn igjen: / med HttpOnly-cookie, og /me svarer 200", async ({
     page,
+    baseURL,
   }) => {
+    // The browser only talks to the app's own address, whatever port it runs on.
+    const app = new URL(baseURL!);
     const hosts = new Set<string>();
     const apiCalls: string[] = [];
     page.on("request", (request) => {
@@ -176,7 +179,7 @@ test.describe("Logg inn (story 1.5)", () => {
     expect(await me.json()).toEqual({ id: expect.any(String), email, terms_accepted_at: null });
 
     expect(apiCalls.length).toBeGreaterThanOrEqual(2);
-    expect(new Set(apiCalls)).toEqual(new Set(["http://localhost:3000"]));
-    expect([...hosts]).toEqual(["localhost:3000"]);
+    expect(new Set(apiCalls)).toEqual(new Set([app.origin]));
+    expect([...hosts]).toEqual([app.host]);
   });
 });
