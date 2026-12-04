@@ -1,23 +1,23 @@
-PLASSHOLDER – skrives av Silje
-Dette notatet ble laget av KI som plassholder. Silje bytter det ut med egne notater.
-
 # AIDA-modellen
-Notatet beskriver stegene en kunde går gjennom fra første kontakt til kjøp.
-AIDA-modellen er en modell for hvordan reklame leder kunden mot et kjøp.
+AIDA-modellen er en modell som inneholder flere markedsføringsmål.
+Når man skal markedsføre et produkt eller en tjeneste, må man ta hensyn til hva man ønsker å oppnå med markedsføringen.
+Et nytt og ukjent produkt kan ha et annet markedsføringsmål enn en ny og ukjent tjeneste.
 ---
-Oppmerksomhet er det første steget, der budskapet fanger kundens blikk.
+Oppmerksomhet (Attention) er et markedsføringsmål som handler om å få oppmerksomhet.
+Dette målet betyr særlig mye for nye produkter og tilbud.
 ---
-Interesse er steget der kunden vil vite mer om produktet.
+Interesse (Interest) er et markedsføringsmål som handler om å få mennesker til å bli interessert i det du tilbyr.
 ---
-Begjær er steget der kunden ønsker å eie produktet.
-Handling er det siste steget, der kunden kjøper eller tar kontakt.
+Begjær (Desire) er et markedsføringsmål som handler om å markedsføre slik at mottakeren får lyst på eller begjær etter det du tilbyr.
 ---
-# De fire stegene i rekkefølge
-Rekkefølgen gir navnet til modellen.
-• A: Attention, oppmerksomhet.
-• I: Interest, interesse.
-• D: Desire, begjær.
-• A: Action, handling.
-Modellen brukes ofte når en kampanje skal planlegges.
+Handling (Action) er et markedsføringsmål som handler om å få folk til å handle, altså kjøpe det du tilbyr.
+---
+# De fire målene i AIDA
+AIDA står for fire ord på engelsk.
+• Attention: oppmerksomhet.
+• Interest: interesse.
+• Desire: begjær.
+• Action: handling.
+
 # Kilde
-Bygger på OpenStax, Principles of Marketing, https://openstax.org/details/books/principles-marketing. Teksten har blitt endret og forkortet. Lisens: CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/.
+KILDE MANGLER – Silje oppgir kapittel og lisens.

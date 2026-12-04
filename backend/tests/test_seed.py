@@ -45,7 +45,7 @@ PLACEHOLDER = "PLASSHOLDER – skrives av Silje"
 OPENSTAX_URL = "https://openstax.org/details/books/principles-marketing"
 NOTE_NAMES = ("markedsmiksen", "segmentering", "aida")
 # Silje's own notes (#13). The others are still placeholders made by AI.
-OWN_NOTES = ("markedsmiksen",)
+OWN_NOTES = ("markedsmiksen", "aida")
 PLACEHOLDER_NOTES = tuple(name for name in NOTE_NAMES if name not in OWN_NOTES)
 # The definitions in each note, in order: the fronts of the mock model's cards.
 EXPECTED_FRONTS = {
@@ -58,7 +58,13 @@ EXPECTED_FRONTS = {
         "Markedsmiksen",
     ],
     "Segmentering og målgrupper": ["Segmentering", "Et segment", "En målgruppe", "Posisjonering", "Differensiering"],
-    "AIDA-modellen": ["AIDA-modellen", "Oppmerksomhet", "Interesse", "Begjær", "Handling"],
+    "AIDA-modellen": [
+        "AIDA-modellen",
+        "Oppmerksomhet (Attention)",
+        "Interesse (Interest)",
+        "Begjær (Desire)",
+        "Handling (Action)",
+    ],
 }
 EXTRA_KIND = "test-summary"
 # The model card the mock makes from each note's list (FR-42-FR-44): AIDA and
@@ -66,7 +72,7 @@ EXTRA_KIND = "test-summary"
 EXPECTED_MODEL_CARDS = {
     "Markedsmiksen": ("Forklar de fire P-ene.", None),
     "Segmentering og målgrupper": ("Forklar fire måter å dele markedet på.", "GDPA"),
-    "AIDA-modellen": ("Forklar de fire stegene i rekkefølge.", "AIDA"),
+    "AIDA-modellen": ("Forklar de fire målene i AIDA.", "AIDA"),
 }
 
 
@@ -350,10 +356,10 @@ async def test_fr42_seed_makes_model_cards_with_and_without_mnemonic(
     aida = cards["AIDA-modellen"]
     assert aida.back is None
     assert aida.points == [
-        "A: Attention, oppmerksomhet.",
-        "I: Interest, interesse.",
-        "D: Desire, begjær.",
-        "A: Action, handling.",
+        "Attention: oppmerksomhet.",
+        "Interest: interesse.",
+        "Desire: begjær.",
+        "Action: handling.",
     ]
     assert len(cards["Markedsmiksen"].points) == 4
 
@@ -595,7 +601,7 @@ async def test_fr53_seed_makes_summary_for_aida_only_with_switch_on(
     assert len(points) >= 5
     # One point per page, the newest heading as theme (NFR-2a, #372).
     assert [point.page_no for point in points] == list(range(1, len(points) + 1))
-    assert {point.theme for point in points} == {PLACEHOLDER, "AIDA-modellen", "De fire stegene i rekkefølge"}
+    assert {point.theme for point in points} == {"AIDA-modellen", "De fire målene i AIDA"}
     assert points[1].text == "Oppmerksomhet er det første steget, der budskapet fanger kundens blikk."
 
 
