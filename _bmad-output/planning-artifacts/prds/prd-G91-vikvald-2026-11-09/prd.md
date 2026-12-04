@@ -126,7 +126,7 @@ Quizen lages og brukes på samme måte som flashcardene, men studenten velger bl
 
 Gjelder flashcards, quiz og bør ha-funksjonene.
 
-- **FR-38** Appen kontrollerer alt språkmodellen lager før det lagres: sidetallet i kilden finnes i filen, et quizspørsmål har nøyaktig fire alternativer der ett er riktig, og ingen påkrevde felt er tomme. Det som ikke består kontrollen, forkastes og regnes med i beskjeden om at det ble laget færre enn valgt (FR-18).
+- **FR-38** Appen kontrollerer alt språkmodellen lager før det lagres: sidetallet i kilden finnes i filen, et quizspørsmål har nøyaktig fire alternativer der ett er riktig, og ingen påkrevde felt er tomme. Det som ikke består kontrollen, forkastes og regnes med i beskjeden om at det ble laget færre enn valgt (FR-18). Har et svar kontrolltegn i stedet for bokstaver (for eksempel uten æ, ø og å), forkastes de ødelagte delene, og modellen får ett nytt forsøk innenfor de 3 minuttene (#382).
 - **FR-39** Sidetall i kilder er sidenummeret i PDF-filen, telt fra første side i filen, ikke sidetallet som eventuelt er trykt på siden.
 - **FR-40** Sider der teksten fra PDF-en mangler formler, sendes også som bilde til språkmodellen, slik at formlene kommer med. Det er bedre å sende en side for mye som bilde enn en for lite. Regelen kontrolleres på kjente testsider der formlene er tegnet som grafikk (*Principles of Economics 3e*, PDF-side 127–128). *(Kan kuttes.)*
 - **FR-41** Innhold laget fra en side som er sendt som bilde, er merket «Siden kan ha formel, figur eller tabell – sjekk mot kilden» (ny tekst 03.12.2026, #383). Det samme gjelder når språkmodellen melder at noe ser ut til å mangle på siden. *(Kan kuttes sammen med FR-40.)*
