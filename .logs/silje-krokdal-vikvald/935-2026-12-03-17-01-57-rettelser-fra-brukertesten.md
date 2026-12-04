@@ -40,15 +40,17 @@ Rette #382 og finne årsaken til de ustabile testene (#396) mens Silje skriver n
 
 ### Resultat
 - **#382** (PR #399, flettet): svar med ødelagte tegn fra språkmodellen avvises, og modellen spørres én gang til.
-- **#396** (PR #400, ikke flettet): fast dato og port i testene, for rask piltast, forbindelser som ble lukket for tidlig, og for mange tester samtidig. Hele Playwright-suiten er 217 av 217 på et nytt bygg. Testene på GitHub er grønne. Målingene står i `_bmad-output/implementation-artifacts/spec-gh-396-ustabile-tester.md`.
-- **#13, utkast** (lokal branch `innhold/13-aida`): Siljes notat om AIDA er delt på seks sider og tilpasset demomodellen. Kilden mangler, så én test er rød med vilje.
-- **#373, utkast** (lokal branch `endring/373-personvern`): personverndel og tydeligere vilkår. Dialogen åpner nå øverst, med fokus på tittelen, fordi den lange teksten ellers ble hoppet over. Enhetstestene er grønne. Playwright med begge utkastene og #396 i appen: 215 av 217. De to røde rettes av testendringene i #396, som ikke er på utkastbranchen.
-- Prøvekopien på port 3100 har #396, AIDA-utkastet og personvernutkastet. Siljes egen app på port 3000 er ikke rørt.
+- **#396** (PR #400, flettet): fast dato og port i testene, for rask piltast, forbindelser som ble lukket for tidlig, og for mange tester samtidig. Målingene står i `_bmad-output/implementation-artifacts/spec-gh-396-ustabile-tester.md`.
+- **#396, oppfølging** (PR #403, ikke flettet): Playwright rakk ikke å lytte før filvelgeren ble åpnet. Uten ventingen feilet 15 av 240 forsøk, med den 0 av 240.
+- **#13, delvis** (PR #401, flettet): Siljes notat om AIDA erstatter plassholderen. Kilden er LibreTexts, kapittel 11.5, oppgitt av Silje. README og LISENS er oppdatert.
+- **#373** (PR #402, ikke flettet): personverndel og tydeligere vilkår, godkjent av Silje. Dialogen åpner øverst, med fokus på tittelen. Gjennomgangen fant at Shift+Tab gikk ut av dialogen. Det er rettet. Epics, PRD og UX er oppdatert.
+- Hele Playwright-suiten med #373 og #403 på et nytt bygg: 217 av 217.
+- Ny issue: #404 (databasefeil kan skrive personopplysninger i backendloggen, lav prioritet).
+- Prøvekopien på port 3100 kjører koden fra #402 og #403. Siljes egen app på port 3000 er ikke rørt.
 
 ### Åpne punkter
-- Godkjenn og flett #396 (PR #400).
-- Oppgi kapittel og lisens for AIDA-notatet og godkjenn teksten. Oppdater så README og LISENS (#13).
+- Godkjenn og flett PR #403.
+- Avgjør tre funn om ordlyden i personverndelen, før beslutningen om rettslig grunnlag, og flett PR #402 (#373).
 - Skriv notatet om segmentering, én side (#13).
-- Godkjenn personvernteksten. Oppdater så epics, PRD og UX, og før beslutningen om rettslig grunnlag (#373).
-- Før #382 og #396 i KI-sporet etter at Silje har godkjent radene.
-- `erstatt.spec.ts:91` ventet én gang forgjeves på filvelgeren. Årsaken er ikke funnet.
+- Før #13, #373, #382 og #396 i KI-sporet etter at Silje har godkjent radene.
+- Skjul verdiene i databasefeil i loggen hvis det blir tid (#404).
