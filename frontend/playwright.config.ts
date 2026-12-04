@@ -28,9 +28,8 @@ const wanted = [...named].filter((name) => name in EXTRA_BROWSERS);
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
-  // Two at a time on every machine. Playwright's own choice (half the cores)
-  // made a laptop with 8 GB memory swap, so tests timed out now and then, and
-  // the whole suite was no faster (#396). Change it with --workers.
+  // Two at a time. With four, tests timed out now and then on a laptop with
+  // 8 GB memory that was swapping (#396). Change it with --workers.
   workers: 2,
   reporter: "list",
   use: {

@@ -263,7 +263,7 @@ cd frontend
 npx playwright test
 ```
 
-To tester kjører samtidig. Med flere kan en maskin med lite minne gi tilfeldige feil (#396). Kjører appen på en annen port enn 3000, oppgir du adressen med `E2E_BASE_URL`, for eksempel `E2E_BASE_URL=http://localhost:3100 npx playwright test`.
+To tester kjører samtidig. Med flere kan en maskin med lite minne gi tilfeldige feil (#396).
 
 Testene av testbrukeren (`e2e/testbruker.spec.ts`) hopper over seg selv hvis databasen hadde kontoer fra før, siden testbrukeren da ikke lages. Vil du at de skal feile i stedet, slik at en ødelagt fylling ikke skjules:
 

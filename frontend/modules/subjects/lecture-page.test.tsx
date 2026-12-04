@@ -343,6 +343,7 @@ afterEach(() => {
   fetchMock.mockReset();
   notFound.mockClear();
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 describe("forelesningssiden", () => {
@@ -368,6 +369,9 @@ describe("forelesningssiden", () => {
   });
 
   it("FR-15: «Endre dato» viser dagens dato, lagrer og flytter raden i sidemenyen uten omlasting", async () => {
+    // A fixed day: the semester line always includes today, so «AUG» would show from August 2027 (#396).
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 10, 10, 12));
     renderPage();
     const nav = await screen.findByRole("navigation", { name: "Emner" });
     await within(nav).findByRole("link", { name: "Uke 38: Prising Ikke øvd ennå" });
