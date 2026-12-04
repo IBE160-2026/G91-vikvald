@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { makePdf } from "./pdf";
+import { openFileChooser } from "./filvelger";
 
 const PASSWORD = "hemmelig1";
 const MIB = 1024 * 1024;
@@ -122,9 +123,8 @@ test.describe("Filer (story 2.3)", () => {
     const button = page.getByRole("button", { name: "Velg PDF" });
     await tabTo(page, button);
     await expectFocusRing(button);
-    const chooser = page.waitForEvent("filechooser");
-    await page.keyboard.press("Enter");
-    await (await chooser).setFiles([
+    const chooser = await openFileChooser(page, () => page.keyboard.press("Enter"));
+    await chooser.setFiles([
       pdfFile("merkevare-notater.pdf", ["Side en", "Side to", "Side tre"]),
       pdfFile("merkevare-forelesning2.pdf", ["Side en", "Side to"]),
     ]);
