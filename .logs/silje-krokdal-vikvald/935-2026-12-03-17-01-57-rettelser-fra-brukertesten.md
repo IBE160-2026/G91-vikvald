@@ -29,7 +29,7 @@ Rette funnene fra brukertestene 27.11 og 02.12 og få Siljes egne notater inn i 
 - Utvid demomodellen bare hvis det blir tid før kodestopp (#391).
 - Bygg Siljes egen app på port 3000 på nytt, så den får rettelsene. Avtal tidspunkt med Silje.
 
-## 2026-12-04 kl. 22:02 — Silje Krokdal Vikvald
+## 2026-12-04 kl. 22:51 — Silje Krokdal Vikvald
 
 ### Oppgave
 Rette #382 og finne årsaken til de ustabile testene (#396) mens Silje skriver notatet om AIDA. Deretter gjøre klart så mye som mulig til Silje kan prøve.
@@ -45,7 +45,13 @@ Rette #382 og finne årsaken til de ustabile testene (#396) mens Silje skriver n
 - **#13, delvis** (PR #401, flettet): Siljes notat om AIDA erstatter plassholderen. Kilden er LibreTexts, kapittel 11.5, oppgitt av Silje. README og LISENS er oppdatert.
 - **#373** (PR #402, flettet): personverndel og tydeligere vilkår, godkjent av Silje. Dialogen åpner øverst, med fokus på tittelen. Gjennomgangen fant at Shift+Tab gikk ut av dialogen. Det er rettet. Epics, PRD og UX er oppdatert. Etter Siljes valg sier teksten også at retting skjer ved å ta kontakt, og at setningene om Google gjelder når appen bruker Gemini.
 - Hele Playwright-suiten med #373 og #403 på et nytt bygg: 217 av 217. Etter siste tekstendring i #373: 1115 enhetstester grønne, Playwright ikke kjørt på nytt.
-- KI-sporet er ført for #13, #373, #382, #385, #386, #387 og #396.
+- KI-sporet er ført for #13, #80, #357, #373, #379, #382, #385, #386, #387 og #396.
+- **#379, påbegynt:** de 212 åpne kanttilfellene er sortert i seks grupper i `_bmad-output/implementation-artifacts/sortering-kanttilfeller.md`. Silje gikk gjennom gruppe 1 og 2. 26 issues er lukket, og 186 gjenstår. #80 ble løst av PR #409 (flettet).
+- **#379, gruppe 3:** KI har laget en oversikt over tekstene i de 37 issuene og foreslår to endringer. Silje har ikke vurdert dem ennå, og ingenting er endret eller lukket.
+  - A (#171, #214): «ØKT AVBRUTT» og «QUIZ AVBRUTT» når økten er avbrutt, i stedet for «ØKT FERDIG» og «QUIZ FERDIG».
+  - B (#183, #219): «Markedsføring, hele emnet» med komma også i flashcards, som i quiz og fritekst.
+- **#357** (PR #410, flettet): «Det gamle sammendraget er beholdt» vises bare når det finnes et sammendrag. Enhetstestene: 1116 grønne. Ikke prøvd med Gemini eller Playwright.
+- **#102** (PR #411, flettet): riktig versjon av PyMuPDF i arkitekturen.
 - Ny issue: #404 (databasefeil kan skrive personopplysninger i backendloggen, lav prioritet).
 - **#385 og #386** (PR #406, flettet): tydeligere instrukser til Gemini om svarlengde og norske fagbegreper, godkjent av Silje. Før endringen var riktig svar lengst i 8 av 14 quizspørsmål. Etter endringen, på de samme sidene: 3 av 10. Quizen bruker ikke lenger «kondisjonering». Ett begrep varierer fortsatt: «flokkmentalitet» og «flokkinstinkt». Silje leste innholdet: tre av 19 kort hadde feil eller uvanlige fagord, resten var riktig. Instruksene fikk derfor et punkt til, som er lagt inn i Siljes app. Andre nye quiz ga 4 av 10, så de to nye samlet er 7 av 20 (35 %), akkurat på grensen i SK-15. Gemini satte engelsk i parentes bare på det riktige svaret i ett spørsmål, så den regelen er strammet inn. Den siste regelen er ikke prøvd med Gemini. Begrensningen for engelske notater står i `docs/kvalitet/README.md`.
 - **#387** (PR #407, flettet): OpenStax er tatt ut av README, kvalitetsdokumentet, PRD, epics og testplanen. Formeltesten bruker en side Silje skriver selv. #299 og #300 er oppdatert.
@@ -53,6 +59,8 @@ Rette #382 og finne årsaken til de ustabile testene (#396) mens Silje skriver n
 - Prøvekopien på port 3100 kjører koden fra #402 og #403, uten siste tekstendring i #373. Siljes egen app på port 3000 er bygd på nytt med alle rettelsene og instruksene fra #406. Antall rader i databasen var uendret etter byggingen av rettelsene.
 
 ### Åpne punkter
+- Gå gjennom gruppe 3–6 av kanttilfellene, 186 issues. Begynn med gruppe 3 og forslagene A og B (#379).
+- Fullfør gjennomgangene av epic 2–9 (#133, #196, #232, #266, #311, #328, #351 og #367).
 - Skriv notatet om segmentering, én side (#13).
 - Se i stikkprøven om svarlengdene holder målet, og om svaralternativene er uten engelske parenteser (#299).
 - Nullstill Siljes app på port 3000 når segmenteringsnotatet er lagt inn, så den får de nye notatene. Spør Silje rett før (#13).

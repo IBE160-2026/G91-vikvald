@@ -4,6 +4,7 @@ Eksempler på at KI-forslag er avvist eller rettet, og på feil KI gjorde. Nyest
 
 | Dato | Hva KI gjorde | Hvem oppdaget det | Hva som ble gjort | Spor |
 |---|---|---|---|---|
+| 2026-12-04 | Appen sa at det gamle sammendraget var beholdt, også når det ikke fantes noe. | KI, som førte det som et issue. Jeg avgjorde at det skulle rettes. | Setningen vises bare når det finnes et sammendrag. | #357, `2fb40c4` |
 | 2026-12-04 | Gemini oversatte «atmospherics» til «atmosfæriske egenskaper», også etter at instruksen ba om vanlige norske fagord. | Jeg, da jeg leste kortene | Ført som kjent begrensning for engelske notater i `docs/kvalitet/README.md`. | #386, `e287bb2` |
 | 2026-12-04 | Gemini satte engelsk i parentes bare på det riktige svaret, så det ble røpet. | KI, da den nye quizen ble sjekket | Instruksen sier nå at svaralternativene ikke skal ha engelske begreper i parentes. | #386, `06e1944` |
 | 2026-12-04 | Gemini skrev «Perseptjon» og brukte oversettelser som er lite brukt i faget. | Jeg, da jeg leste kortene | Instruksene ber nå om vanlige norske fagord og kontrollert stavemåte. | #386, `0140ae4` |
