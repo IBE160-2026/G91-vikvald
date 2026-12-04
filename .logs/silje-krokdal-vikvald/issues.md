@@ -194,7 +194,7 @@
 - [ ] 2026-11-30 [logg-pr-og-mal-for-refleksjonsrapport](936-2026-11-30-22-29-40-logg-pr-og-mal-for-refleksjonsrapport.md) — gjør kontrollene briefen lover: simulert repetisjon på markedsføring med egenrefleksjon, formeltest på økonomifag, README testet fra ren klone (#378)
 - [ ] 2026-11-30 [logg-pr-og-mal-for-refleksjonsrapport](936-2026-11-30-22-29-40-logg-pr-og-mal-for-refleksjonsrapport.md) — sorter de åpne kanttilfelle-issuene, og lukk dem som ikke trengs med begrunnelse (#379)
 - [x] 2026-12-02 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — rett funnene #381–#383, #385 og #386 sammen med #369–#373, demomodus først; #384 bare hvis det blir tid (delvis løst 2026-12-03, resten er ført under rettelser-fra-brukertesten)
-- [ ] 2026-12-02 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — finn ny kilde eller tillatelse for stikkprøven (#299) og formeltesten (#300), siden OpenStax forbyr bruk i språkmodeller, og rett omtalen og lisensen i dokumentene (#387)
+- [x] 2026-12-02 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — finn ny kilde eller tillatelse for stikkprøven (#299) og formeltesten (#300), siden OpenStax forbyr bruk i språkmodeller, og rett omtalen og lisensen i dokumentene (#387) (løst 2026-12-04)
 - [x] 2026-12-02 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — før valget om å droppe Edge i testplanen og beslutninger.md, og lukk #297 (løst 2026-12-02)
 - [ ] 2026-12-02 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — gjør de manuelle kontrollene: bare tastatur (#295), 200 % zoom (#296), Safari (#298) og README fra ren kopi (#290)
 - [ ] 2026-12-02 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — se etter om side 12 i kapittel 3 dekkes når SK-17 måles
@@ -213,7 +213,7 @@
 - [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — finn årsaken hvis `erstatt.spec.ts:91` venter forgjeves på filvelgeren igjen (løst 2026-12-04)
 - [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — godkjenn og flett testrettelsen av filvelgeren (#396, PR #403) (løst 2026-12-04)
 - [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — skjul verdiene i databasefeil i loggen hvis det blir tid (#404)
-- [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — les det nye innholdet fra Gemini, vurder språket og flett PR #406 (#385, #386)
-- [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — godkjenn og flett PR #407 (#387)
-- [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — før #385, #386 og #387 i KI-sporet etter at Silje har godkjent radene
+- [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — lag nye flashcards med det siste punktet i instruksene, les dem og flett PR #406 (#385, #386)
+- [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — godkjenn og flett PR #407 (#387) (løst 2026-12-04)
+- [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — før #385, #386 og #387 i KI-sporet etter at Silje har godkjent radene (løst 2026-12-04)
 - [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — nullstill Siljes app på port 3000 når segmenteringsnotatet er lagt inn, og spør rett før (#13)
