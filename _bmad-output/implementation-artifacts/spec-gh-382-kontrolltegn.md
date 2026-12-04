@@ -2,7 +2,7 @@
 title: 'Funn #382: lagre aldri tekst uten æ, ø og å fra Gemini'
 type: 'bugfix'
 created: '2026-12-04'
-status: 'in-review'
+status: 'done'
 route: 'oneshot'
 review_loop_iteration: 0
 ---
@@ -26,7 +26,7 @@ review_loop_iteration: 0
 - Kontrolltegn i selve PDF-teksten blir mellomrom før teksten sendes til modellen. Ellers kunne brukbart innhold bli forkastet.
 - Tegnet «�» forkastes ikke. Det kommer fra PDF-er med symboler som ikke kan leses.
 - Et nytt forsøk er et ekstra kall til Gemini, men bare når svaret er ødelagt.
-- De fire ødelagte spørsmålene som allerede er lagret, rettes ikke. De kan slettes i appen, og bør slettes før «Lag flere» brukes i den forelesningen, fordi eksisterende spørsmål sendes med til modellen.
+- De fire ødelagte spørsmålene er ikke lenger i databasen til Silje (sjekket 04.12.2026). Ikke noe annet innhold der har kontrolltegn.
 
 ## Review
 
@@ -40,3 +40,7 @@ Rettet:
 Kjente begrensninger:
 - Er begge svarene delvis ødelagt, kan det fortsatt stå «Notatene ga ikke grunnlag for flere.» Slik er det også når annet innhold forkastes (FR-18).
 - I uvanlige PDF-er kan et kontrolltegn som betyr linjeskift, bli et mellomrom.
+
+## Godkjenning
+
+Silje godkjente fletting 04.12.2026 uten å prøve rettelsen, fordi feilen bare kommer av og til. Vanlig generering med Gemini prøves sammen med #385 og #386.
