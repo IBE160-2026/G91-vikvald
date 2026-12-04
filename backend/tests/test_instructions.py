@@ -85,6 +85,20 @@ def test_fr2_flashcard_instructions_require_norwegian_terms(kind: str) -> None:
     assert "«merkevare (brand)»" in text
 
 
+@pytest.mark.parametrize("kind", ["flashcards", "quiz", "models", "freetext", "summary"])
+def test_fr2_instructions_use_established_norwegian_terms_for_english_notes(kind: str) -> None:
+    text = _flat(kind)
+    assert "er notatene på engelsk, bruk det etablerte norske fagbegrepet" in text
+    assert "«klassisk betinging (classical conditioning)»" in text
+    assert "bruk samme norske begrep hver gang" in text
+    assert "vanlige i norske lærebøker i faget, ikke direkte oversettelser" in text
+    assert "kontroller stavemåten til fagbegrepene" in text
+
+
+def test_fr31_quiz_instructions_keep_english_terms_from_revealing_the_answer() -> None:
+    assert "skriv ikke engelske begreper i parentes i svaralternativene" in _flat("quiz")
+
+
 # --- Flashcards (FR-2, SK-17) ----------------------------------------------------------
 
 
@@ -142,6 +156,12 @@ def test_fr31_quiz_instructions_require_equal_length() -> None:
     text = _flat("quiz")
     assert "alternativene skal være omtrent like lange" in text
     assert "ikke skille seg ut ved å være lengst" in text
+
+
+def test_fr31_quiz_instructions_ask_to_compare_the_lengths() -> None:
+    text = _flat("quiz")
+    assert "skriv det riktige svaret kort" in text
+    assert "det lengste i høyst ett av fire spørsmål" in text
 
 
 def test_fr31_quiz_instructions_require_plausible_distractors() -> None:
