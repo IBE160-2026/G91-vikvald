@@ -220,5 +220,5 @@
 - [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — se i stikkprøven om svarlengdene holder målet, og om svaralternativene er uten engelske parenteser (#299)
 - [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — gå gjennom gruppe 3–6 av kanttilfellene, 186 issues (#379)
 - [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — fullfør gjennomgangene av epic 2–9 (#133, #196, #232, #266, #311, #328, #351 og #367)
-- [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — flett PR #410 (#357) og PR #411 (#102)
-- [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — før #80, #168, #357 og #379 i KI-sporet etter at Silje har godkjent radene
+- [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — flett PR #410 (#357) og PR #411 (#102) (løst 2026-12-04)
+- [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — før #80, #168, #357 og #379 i KI-sporet etter at Silje har godkjent radene (løst 2026-12-04)
