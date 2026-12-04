@@ -263,6 +263,8 @@ cd frontend
 npx playwright test
 ```
 
+To tester kjører samtidig. Med flere kan en maskin med lite minne gi tilfeldige feil (#396).
+
 Testene av testbrukeren (`e2e/testbruker.spec.ts`) hopper over seg selv hvis databasen hadde kontoer fra før, siden testbrukeren da ikke lages. Vil du at de skal feile i stedet, slik at en ødelagt fylling ikke skjules:
 
 ```bash

@@ -138,6 +138,8 @@ test.describe("Emner (story 2.1)", () => {
     page,
   }) => {
     await registerNewUser(page);
+    // A fixed day, so the exam line does not say «Eksamen i dag» or «Eksamen var …» (#396).
+    await page.clock.setSystemTime(new Date("2026-11-10T12:00:00+01:00"));
     const first = await createSubjectViaApi(page, "Markedsføring", "2026-12-04");
     const second = await createSubjectViaApi(page, "Samfunnsøkonomi", "2026-12-11");
     await page.goto("/");
@@ -158,9 +160,9 @@ test.describe("Emner (story 2.1)", () => {
     const examLines = page.getByRole("region", { name: "Semesterlinje" }).getByRole("listitem");
     await expect(examLines).toHaveCount(2);
     await expect(examLines.nth(0)).toContainText("Markedsføring");
-    await expect(examLines.nth(0)).toContainText(/Eksamen (var )?fredag 04\.12/);
+    await expect(examLines.nth(0)).toContainText("Eksamen fredag 04.12");
     await expect(examLines.nth(1)).toContainText("Samfunnsøkonomi");
-    await expect(examLines.nth(1)).toContainText(/Eksamen (var )?fredag 11\.12/);
+    await expect(examLines.nth(1)).toContainText("Eksamen fredag 11.12");
     await expect(page.locator("nav")).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Nytt emne" })).toBeVisible();
     await expect(page.getByText(INTRO)).toHaveCount(0);

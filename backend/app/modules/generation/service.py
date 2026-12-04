@@ -10,6 +10,10 @@ A type with min_items (the summary) fails with its own code when fewer valid
 items are left.
 The model call has a time limit (GENERATION_TIMEOUT_SECONDS); when it runs
 out, the job becomes failed with GENERATION_TIMEOUT.
+If any item is garbled (control characters instead of letters, #382), the model
+is asked once more within the same time limit (unless the first answer already
+has enough), and the answer with the most valid items is used. Garbled items
+are never stored.
 
 Pages marked needs_image (FR-40) are sent to the port with a PNG picture,
 made from the stored PDF before the model call and kept in memory only. Every
@@ -20,7 +24,7 @@ import asyncio
 import logging
 import uuid
 from collections.abc import Coroutine
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from typing import Any
 
@@ -31,9 +35,10 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from app.core.errors import AppError, ErrorCode
 from app.modules.content.registry import register_delete_guard
 from app.modules.files.service import page_images, pages_for_lecture
+from app.modules.generation.garbled import is_garbled, without_control_characters
 from app.modules.generation.models import JOB_DONE, JOB_FAILED, JOB_RUNNING, Job
 from app.modules.generation.port import GenerationOptions, Generator, Page
-from app.modules.generation.registry import ValidItem, get_content_type
+from app.modules.generation.registry import ContentType, ValidItem, get_content_type
 from app.modules.subjects.models import Lecture, Subject
 
 logger = logging.getLogger(__name__)
@@ -70,6 +75,22 @@ class GenerationTimeoutError(Exception):
     """The model call ran past GENERATION_TIMEOUT_SECONDS. Only this gives
     GENERATION_TIMEOUT; any other TimeoutError (e.g. from the database) is an
     ordinary failure."""
+
+
+class GarbledAnswerError(Exception):
+    """Too few items are left because the model's text was garbled, also after
+    the second call. The job fails with GENERATION_FAILED («Prøv igjen»): the notes
+    are not to blame, so it must not say that they were too thin."""
+
+
+@dataclass(frozen=True)
+class CheckedAnswer:
+    """One answer from the model after the check before storing."""
+
+    valid: list[Any]
+    discarded: int
+    # How many of the discarded items were garbled.
+    garbled: int
 
 
 def _now() -> datetime:
@@ -200,7 +221,7 @@ async def _generate_and_save(session: AsyncSession, job_id: uuid.UUID, generator
         return
     content_type = get_content_type(job.kind)
     pages = [
-        Page(file_id, page_no, text, file_name, needs_image)
+        Page(file_id, page_no, without_control_characters(text), file_name, needs_image)
         for file_id, page_no, text, file_name, needs_image in await pages_for_lecture(session, job.lecture_id)
     ]
     owner_id = await session.scalar(
@@ -218,24 +239,11 @@ async def _generate_and_save(session: AsyncSession, job_id: uuid.UUID, generator
     if owner_id is not None:
         pages = await _with_page_images(owner_id, pages)
 
-    # Only the model call has the time limit.
-    try:
-        items = await asyncio.wait_for(
-            generator.generate(job.kind, pages, options), timeout=GENERATION_TIMEOUT_SECONDS
-        )
-    except TimeoutError:
-        raise GenerationTimeoutError from None
+    answer = await _checked_answer(job_id, generator, content_type, pages, options)
 
     order = {(page.file_id, page.page_no): position for position, page in enumerate(pages)}
     needs_image = {(page.file_id, page.page_no): page.needs_image for page in pages}
-    valid: list[Any] = []
-    discarded = 0
-    for item in items:
-        checked = content_type.validate_item(item, pages)
-        if checked is None:
-            discarded += 1
-        else:
-            valid.append(checked)
+    valid, discarded = answer.valid, answer.discarded
     # Stable sort: items from the same page keep the order the model gave.
     valid.sort(key=lambda checked: order[(checked.file_id, checked.page_no)])
     kept = [
@@ -244,6 +252,8 @@ async def _generate_and_save(session: AsyncSession, job_id: uuid.UUID, generator
     ]
     if content_type.surplus_discarded:
         discarded += len(valid) - len(kept)
+    if answer.garbled and len(kept) < max(1, content_type.min_items):
+        raise GarbledAnswerError
     if len(kept) < content_type.min_items:
         # Nothing is stored, so whatever the lecture had stays (the old summary).
         raise TooFewItemsError(content_type.too_few_error or ErrorCode.GENERATION_FAILED)
@@ -263,6 +273,57 @@ async def _generate_and_save(session: AsyncSession, job_id: uuid.UUID, generator
     except BaseException:
         await session.rollback()
         raise
+
+
+async def _checked_answer(
+    job_id: uuid.UUID,
+    generator: Generator,
+    content_type: ContentType,
+    pages: list[Page],
+    options: GenerationOptions,
+) -> CheckedAnswer:
+    """The model's answer with every item checked. With garbled items and
+    fewer valid ones than asked for, the model is asked once more, in the time
+    that is left. The answer with the most valid items wins, and of two equal
+    the one with fewest garbled items. When the second call fails or runs out
+    of time, the first answer is used."""
+    clock = asyncio.get_running_loop().time
+    deadline = clock() + GENERATION_TIMEOUT_SECONDS
+
+    async def ask() -> CheckedAnswer:
+        # Only the model call has the time limit.
+        items = await asyncio.wait_for(
+            generator.generate(content_type.kind, pages, options), timeout=deadline - clock()
+        )
+        return _check_items(content_type, items, pages)
+
+    try:
+        first = await ask()
+    except TimeoutError:
+        raise GenerationTimeoutError from None
+    if not first.garbled or len(first.valid) >= options.requested:
+        return first
+    # Counts only, never the text.
+    logger.warning("Generation job %s: %d garbled item(s), asking the model again", job_id, first.garbled)
+    try:
+        second = await ask()
+    except Exception as exc:
+        logger.warning("Generation job %s: the second call failed (%s)", job_id, type(exc).__name__)
+        return first
+    return max(first, second, key=lambda answer: (min(len(answer.valid), options.requested), -answer.garbled))
+
+
+def _check_items(content_type: ContentType, items: list[Any], pages: list[Page]) -> CheckedAnswer:
+    valid: list[Any] = []
+    garbled = 0
+    for item in items:
+        if is_garbled(item):
+            garbled += 1
+            continue
+        checked = content_type.validate_item(item, pages)
+        if checked is not None:
+            valid.append(checked)
+    return CheckedAnswer(valid, len(items) - len(valid), garbled)
 
 
 def formula_flag(page_needs_image: bool, item: Any) -> bool:

@@ -10,6 +10,7 @@ import {
   registerWithTermsViaApi,
   uploadViaApi,
 } from "./brukerreiser/felles";
+import { pressArrow } from "./tastatur";
 
 // Story 8.1: the row «Fritekstspørsmål» and the dialog «Lag fritekstspørsmål»,
 // in the browser against the app in demo mode with FEATURE_FREETEXT on (the
@@ -114,8 +115,7 @@ test.describe("Fritekstspørsmål (story 8.1)", () => {
     await axeInBothWidths(page);
 
     // The arrow keys move the choice; Esc closes without a job and focus goes back.
-    await page.keyboard.press("ArrowRight");
-    await expect(long).toBeChecked();
+    await pressArrow(page, "ArrowRight", long);
     await expect(long).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(dialog).toHaveCount(0);
@@ -126,19 +126,12 @@ test.describe("Fritekstspørsmål (story 8.1)", () => {
     await page.keyboard.press("Enter");
     await expect(dialog).toBeVisible();
     await expect(short).toBeChecked();
-    await page.keyboard.press("ArrowRight");
-    await expect(long).toBeChecked();
+    await pressArrow(page, "ArrowRight", long);
     await page.keyboard.press("Tab");
     const usual = dialog.getByRole("radio", { name: "Vanlig" });
     await expect(usual).toBeFocused();
-    // Radix checks a radio when it gets focus while an arrow key is down, and
-    // it moves focus a moment after keydown. A press as fast as Playwright's
-    // could let the key up first, so the key is held until focus has moved,
-    // as a real key press is.
     const quick = dialog.getByRole("radio", { name: "Rask" });
-    await page.keyboard.down("ArrowLeft");
-    await expect(quick).toBeFocused();
-    await page.keyboard.up("ArrowLeft");
+    await pressArrow(page, "ArrowLeft", quick);
     await expect(quick).toBeChecked();
 
     // Hold the job until the running state has been checked.
