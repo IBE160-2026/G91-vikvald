@@ -91,6 +91,8 @@ def test_fr2_instructions_use_established_norwegian_terms_for_english_notes(kind
     assert "er notatene på engelsk, bruk det etablerte norske fagbegrepet" in text
     assert "«klassisk betinging (classical conditioning)»" in text
     assert "bruk samme norske begrep hver gang" in text
+    assert "vanlige i norske lærebøker i faget, ikke direkte oversettelser" in text
+    assert "kontroller stavemåten til fagbegrepene" in text
 
 
 def test_fr31_quiz_instructions_keep_english_terms_from_revealing_the_answer() -> None:

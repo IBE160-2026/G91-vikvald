@@ -30,6 +30,7 @@ Alle spørsmålene skal ha den valgte vanskelighetsgraden. De tre gradene er:
 - Behold norske fagbegreper slik de står i notatene. Ikke oversett eller bytt dem ut med egne ord.
 - Når notatene bruker både et norsk og et engelsk begrep for det samme, skriv det norske og det engelske i parentes, for eksempel «merkevare (brand)».
 - Er notatene på engelsk, bruk det etablerte norske fagbegrepet, og skriv det engelske i parentes første gang begrepet står i et spørsmål, for eksempel «klassisk betinging (classical conditioning)». Bruk samme norske begrep hver gang. Finnes det ikke noe etablert norsk begrep, behold det engelske.
+- Bruk ordene som er vanlige i norske lærebøker i faget, ikke direkte oversettelser, og kontroller stavemåten til fagbegrepene. Er du usikker på hva begrepet heter på norsk, behold det engelske.
 - I svaralternativene skal enten alle fire eller ingen ha et engelsk begrep i parentes, så parentesen ikke avslører svaret.
 
 ## Spørsmålet
