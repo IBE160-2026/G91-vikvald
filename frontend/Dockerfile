@@ -17,8 +17,12 @@ RUN npm run build
 
 FROM node:22-alpine AS runner
 WORKDIR /app
+# KEEP_ALIVE_TIMEOUT (ms, read by server.js): Node closes an idle connection
+# after about 5 seconds, and a request sent at that moment fails with
+# ECONNRESET. The same 65 seconds as Uvicorn in backend/start.sh (#222, #396).
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
+    KEEP_ALIVE_TIMEOUT=65000 \
     HOSTNAME=0.0.0.0 \
     PORT=3000
 COPY --from=build --chown=node:node /app/.next/standalone ./
