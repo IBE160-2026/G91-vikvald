@@ -84,7 +84,9 @@ test.describe("Vilkår (story 2.4)", () => {
     await expect(dialog.getByText("I demomodus sendes ingenting ut.")).toBeVisible();
     const box = dialog.getByRole("checkbox", { name: CHECKBOX_LABEL });
     const accept = dialog.getByRole("button", { name: "Godta og last opp" });
-    await expect(box).toBeFocused();
+    // The text is long: the dialog opens at the top, with focus on the title (#373).
+    await expect(dialog.getByRole("heading", { name: "Vilkår og personvern" })).toBeFocused();
+    expect(await dialog.evaluate((el) => el.scrollTop)).toBe(0);
     await expect(accept).toBeDisabled();
     expect(uploads).toEqual([]);
     await expectNoAxeViolations(page);
@@ -136,7 +138,10 @@ test.describe("Vilkår (story 2.4)", () => {
     ]);
     const dialog = page.getByRole("dialog", { name: "Vilkår og personvern" });
     await expect(dialog.getByText("Du har valgt 3 filer. Vi viser dette bare før den første opplastingen.")).toBeVisible();
+    const box = dialog.getByRole("checkbox", { name: CHECKBOX_LABEL });
+    await tabTo(page, box);
     await page.keyboard.press("Space");
+    await expect(box).toBeChecked();
     await page.keyboard.press("Escape");
 
     await expect(dialog).toHaveCount(0);

@@ -183,7 +183,8 @@ describe("AccountPage", () => {
     expect(within(dialog).queryByRole("button", { name: "Avbryt" })).toBeNull();
     const buttons = within(dialog).getAllByRole("button", { name: "Lukk" });
     expect(buttons).toHaveLength(2);
-    expect(document.activeElement).toBe(buttons[1]);
+    // Focus starts on the title, so the long text is read from the top (#373).
+    expect(document.activeElement).toBe(within(dialog).getByRole("heading", { level: 2, name: "Vilkår og personvern" }));
 
     fireEvent.click(buttons[1]);
     expect(screen.queryByRole("dialog")).toBeNull();

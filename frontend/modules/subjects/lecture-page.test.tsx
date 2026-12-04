@@ -629,12 +629,8 @@ describe("forelesningssiden", () => {
       ).toBeTruthy();
       expect(within(dialog).getByRole("heading", { level: 3, name: "DITT ANSVAR" })).toBeTruthy();
       expect(within(dialog).getByRole("heading", { level: 3, name: "HVOR NOTATENE SENDES" })).toBeTruthy();
-      // Focus is in the dialog, on the checkbox.
-      expect(document.activeElement).toBe(
-        within(dialog).getByRole("checkbox", {
-          name: "Jeg har lest dette og laster bare opp materiale jeg har rett til å bruke.",
-        }),
-      );
+      // Focus starts on the title, so the long text is read from the top (#373).
+      expect(document.activeElement).toBe(within(dialog).getByRole("heading", { level: 2, name: "Vilkår og personvern" }));
       expect(uploadCalls()).toHaveLength(0);
       expect(termsCalls()).toHaveLength(0);
     });

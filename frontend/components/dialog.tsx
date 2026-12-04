@@ -65,6 +65,9 @@ export type DialogProps = {
   // (the switch in the shortcut dialog): focus starts on that control, not on
   // «Lukk».
   focusContentFirst?: boolean;
+  // A dialog with a long text to read (the terms): focus starts on the title.
+  // Otherwise the dialog opens scrolled down to its first control, past the text.
+  focusTitleFirst?: boolean;
 };
 
 function focusableIn(element: HTMLElement | null): HTMLElement[] {
@@ -81,10 +84,12 @@ export function Dialog({
   returnFocus,
   cancelDisabled = false,
   focusContentFirst = false,
+  focusTitleFirst = false,
 }: DialogProps) {
   const contentRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   // The element that had focus when the dialog opened. Focus goes back to it.
   const openerRef = useRef<HTMLElement | null>(null);
 
@@ -127,6 +132,10 @@ export function Dialog({
         onOpenAutoFocus={(event) => {
           event.preventDefault();
           openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          if (focusTitleFirst) {
+            titleRef.current?.focus();
+            return;
+          }
           // A delete confirmation always starts on «Avbryt», never on the danger
           // button (UX-DR21), and a dialog without a main action on «Lukk».
           // Otherwise the first field or button in the content, and without
@@ -147,7 +156,9 @@ export function Dialog({
         onInteractOutside={(event) => event.preventDefault()}
       >
         <div className="flex items-start justify-between gap-4 px-5 pt-5">
-          <DialogTitle>{title}</DialogTitle>
+          <DialogTitle ref={titleRef} tabIndex={focusTitleFirst ? -1 : undefined}>
+            {title}
+          </DialogTitle>
           <DialogClose
             aria-label="Lukk"
             disabled={cancelDisabled}
