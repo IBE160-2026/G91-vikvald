@@ -1,8 +1,10 @@
 # Sortering av kanttilfellene (#379)
 
-**Utkast. Ingenting er lukket.** Laget 04.12.2026 av KI, til gjennomgang av Silje.
+Laget 04.12.2026 av KI, til gjennomgang av Silje.
 
-De 212 åpne issuene med etiketten `kanttilfelle` er ikke en liste over feil. Hvert issue er et valg KI tok under den autonome kjøringen, der planen ikke sa hva som skulle skje. KI skulle ta den enkleste trygge løsningen og legge valget fram for Silje.
+**Status 04.12.2026:** Silje har gått gjennom gruppe 1 og 2. I gruppe 1 ble ett valg avvist og rettes (#357), og de andre ble godtatt. Gruppe 2 er lukket. Gruppe 3–6 er ikke gått gjennom.
+
+De 212 issuene som var åpne med etiketten `kanttilfelle`, er ikke en liste over feil. Hvert issue er et valg KI tok under den autonome kjøringen, der planen ikke sa hva som skulle skje. KI skulle ta den enkleste trygge løsningen og legge valget fram for Silje.
 
 KI har lest tittelen og begynnelsen av valget i hvert issue, og hele teksten i de fleste i gruppe 1. Gruppe 2 er sjekket mot koden eller mot det nyere issuet. Gruppe 3–6 er altså sortert, ikke vurdert på nytt.
 
@@ -29,7 +31,7 @@ KI har lest tittelen og begynnelsen av valget i hvert issue, og hele teksten i d
 | [#138](https://github.com/IBE160-2026/G91-vikvald/issues/138) | Sjekken ved oppstart ligger i FastAPI, ikke i `start.sh` som arkitekturen sier. | Godta som avvik. Rekkefølgen er den samme. |
 | [#150](https://github.com/IBE160-2026/G91-vikvald/issues/150) | Varslene bruker ikke `next-themes`, som står i technology.md. | Godta. Appen har ikke mørk modus. |
 | [#93](https://github.com/IBE160-2026/G91-vikvald/issues/93) | Forelesningssiden mangler brødsmulene «Markedsføring › Uke 37» fra skissen. | Godta. Emnet nås fra sidemenyen. |
-| [#168](https://github.com/IBE160-2026/G91-vikvald/issues/168) | To raske trykk på Mellomrom snur kortet og markerer det «Kunne». | Prøv det i tastaturtesten (#295), og avgjør etterpå. |
+| [#168](https://github.com/IBE160-2026/G91-vikvald/issues/168) | To raske trykk på Mellomrom snur kortet og markerer det «Kunne». | Prøvd i appen av Silje og godtatt. |
 | [#174](https://github.com/IBE160-2026/G91-vikvald/issues/174) | Feiler lagringen av en økt, prøver ikke appen på nytt. | Godta som kjent begrensning. |
 | [#229](https://github.com/IBE160-2026/G91-vikvald/issues/229) | Et slettet spørsmål eller kort kan bli laget igjen med «+ Lag flere». | Godta som kjent begrensning. |
 | [#263](https://github.com/IBE160-2026/G91-vikvald/issues/263) | En forelesning datert etter eksamen får semesterlinja til å se rar ut. | Godta. Brukeren ser feilen og kan rette datoen. |
