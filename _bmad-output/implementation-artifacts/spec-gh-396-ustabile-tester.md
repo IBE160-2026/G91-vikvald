@@ -1,0 +1,40 @@
+---
+title: 'Sak #396: ustabile Playwright-tester'
+type: 'bugfix'
+created: '2026-12-04'
+status: 'in-review'
+route: 'oneshot'
+review_loop_iteration: 0
+---
+
+<frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
+
+## Intent
+
+**Problem:** Noen nettlesertester feiler av og til når hele suiten kjøres (#396).
+
+**Approach (fra issuet):** Finn årsakene og rett dem. Ikke skjul feil med automatiske nye forsøk.
+
+</frozen-after-approval>
+
+## Årsaker og rettelser
+
+1. **Fast dato.** `emner.spec.ts` hadde eksamen 04.12.2026. Den dagen står det «Eksamen i dag», og testen feilet hver gang. Testen bruker nå en fast dag, som testene av semesterlinja.
+2. **Fast port.** `logg-inn.spec.ts` ventet alltid port 3000. Den bruker nå adressen testene kjøres mot.
+3. **Piltaster.** Radioknappene velger bare når piltasten fortsatt er nede når fokus flytter seg. To tester slapp tasten for tidlig. Hjelperen som alt fantes i `quiz.spec.ts`, ligger nå i `e2e/tastatur.ts` og brukes av alle tre.
+4. **Lukkede forbindelser.** Frontenden lukket stille forbindelser etter rundt 6 sekunder, og en forespørsel på samme tid feilet med ECONNRESET. `KEEP_ALIVE_TIMEOUT` er nå 65 sekunder, som i backenden (#222). Dette er en endring i appen, i `frontend/Dockerfile`.
+5. **For lite minne.** Maskinen har 8 GB minne og brukte over 10 GB vekselfil. Målt under testene ble opptil 180 MB lest inn fra disken mellom to målinger. Da stoppet flere tester samtidig. To tester kjører nå samtidig i stedet for fire.
+
+## Testet
+
+| Kjøring 04.12.2026 | Resultat |
+|---|---|
+| Hele suiten, 2 samtidige, før rettelsene av 1, 3 og 4 | 215 av 217, to ganger. Røde: `emner.spec.ts:137` begge ganger, `erstatt.spec.ts:91` og `fritekst.spec.ts:86` én gang hver |
+| Seks mistenkte tester × 12, 4 samtidige | 80 av 84. Alle fire feilene kom samtidig |
+| Det samme, med måling av svartid og vekselfil | 83 av 84. Feilen var ECONNRESET |
+| Hele suiten etter rettelsene, 2 samtidige | 217 av 217 |
+
+## Ikke avklart
+
+- `erstatt.spec.ts:91` ventet én gang forgjeves på filvelgeren. Årsaken er ikke funnet.
+- Full kjøring med nettleserens dato flyttet fram i tid er ikke gjort. Testene er lest gjennom: de andre kontrollene av «Eksamen …» bruker enten den fulle datoen eller regner ut datoen fra dagen de kjøres.
