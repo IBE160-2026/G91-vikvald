@@ -58,15 +58,22 @@ describe("tekstene for sammendraget (story 9.1)", () => {
   });
 
   it("FR-53: for få punkter har sin egen melding, og aldri «færre enn valgt»", () => {
-    expect(texts.failed("TOO_FEW_SUMMARY_POINTS")).toBe(
-      "Notatene ga ikke grunnlag for et sammendrag med minst 5 punkter. Det gamle sammendraget er beholdt.",
-    );
+    expect(texts.failed("TOO_FEW_SUMMARY_POINTS")).toBe("Notatene ga ikke grunnlag for et sammendrag med minst 5 punkter.");
     expect(texts.fewer).toBeUndefined();
     const done = job({ kind: "summary", params: { requested: 15 }, requested: 15, created: 6 });
     expect(jobOutcome(done)).toEqual({ type: "complete" });
     expect(finishedText(done, "Uke 37")).toBe("Sammendraget er ferdig: 6 punkter i Uke 37.");
     const failed = job({ kind: "summary", status: "failed", created: null, error_code: "TOO_FEW_SUMMARY_POINTS" });
-    expect(finishedText(failed, "Uke 37")).toBe(texts.failed("TOO_FEW_SUMMARY_POINTS"));
+    expect(finishedText(failed, "Uke 37")).toBe("Notatene ga ikke grunnlag for et sammendrag med minst 5 punkter.");
+    // #357: that the old one is kept is only said when there is one.
+    expect(jobOutcome(failed)).toEqual({ type: "failed", text: "Notatene ga ikke grunnlag for et sammendrag med minst 5 punkter." });
+    expect(jobOutcome(failed, false, true)).toEqual({
+      type: "failed",
+      text: "Notatene ga ikke grunnlag for et sammendrag med minst 5 punkter. Det gamle sammendraget er beholdt.",
+    });
+    // Other errors are the same with and without a summary.
+    const timeout = job({ kind: "summary", status: "failed", created: null, error_code: "GENERATION_TIMEOUT" });
+    expect(jobOutcome(timeout, false, true)).toEqual(jobOutcome(timeout));
   });
 });
 

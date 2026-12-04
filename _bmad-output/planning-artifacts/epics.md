@@ -3310,7 +3310,7 @@ slik at jeg kan repetere forelesningen raskt.
 **Gitt** at færre enn 5 punkter består kontrollen
 **Når** jobben avsluttes
 **Så** feiler den med `error_code = TOO_FEW_SUMMARY_POINTS`, ingenting lagres, og det gamle sammendraget står urørt (AR-4)
-**Og** meldingen er «Notatene ga ikke grunnlag for et sammendrag med minst 5 punkter. Det gamle sammendraget er beholdt.»
+**Og** meldingen er «Notatene ga ikke grunnlag for et sammendrag med minst 5 punkter.», og når forelesningen har et sammendrag fra før, også «Det gamle sammendraget er beholdt.» (endret i #357)
 **Og** `job-status` viser meldingen for koden fra meldingsfila, med «Prøv igjen» (AR-12)
 **Og** en test med en fil med færre enn 5 sider i mock-modus viser dette
 

@@ -1900,13 +1900,33 @@ describe("Sammendrag (story 9.1 og 9.2)", () => {
     renderPage();
     fireEvent.click(await createButton());
     const alert = await within(summaryRow()).findByRole("alert", {}, { timeout: 3000 });
-    expect(alert.textContent).toBe(
-      "Notatene ga ikke grunnlag for et sammendrag med minst 5 punkter. Det gamle sammendraget er beholdt.",
-    );
+    // #357: there was no summary before, so nothing is said to be kept.
+    expect(alert.textContent).toBe("Notatene ga ikke grunnlag for et sammendrag med minst 5 punkter.");
     expect(alert.textContent).not.toContain("færre enn");
     fireEvent.click(within(summaryRow()).getByRole("button", { name: "Prøv igjen" }));
     await waitFor(() => expect(posts()).toHaveLength(2));
     expect(posts()[1]).toEqual({ kind: "summary", params: { requested: 15 } });
+  });
+
+  it("#357: med et sammendrag fra før sier meldingen at det gamle er beholdt", async () => {
+    demoMode = false;
+    summaryCount = 7;
+    files = [uploadedFile("merkevare.pdf", 6)];
+    otherJobs = [
+      job({
+        kind: "summary",
+        params: { requested: 15 },
+        requested: 15,
+        status: "failed",
+        error_code: "TOO_FEW_SUMMARY_POINTS",
+        finished_at: "2026-11-21T10:00:03Z",
+      }),
+    ];
+    renderPage();
+    const row = await screen.findByRole("group", { name: "Sammendrag" });
+    expect((await within(row).findByRole("alert")).textContent).toBe(
+      "Notatene ga ikke grunnlag for et sammendrag med minst 5 punkter. Det gamle sammendraget er beholdt.",
+    );
   });
 
   it("FR-21: en feilet jobb gir feilteksten for sammendraget og «Prøv igjen»", async () => {
