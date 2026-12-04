@@ -218,3 +218,5 @@
 - [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — før #385, #386 og #387 i KI-sporet etter at Silje har godkjent radene (løst 2026-12-04)
 - [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — nullstill Siljes app på port 3000 når segmenteringsnotatet er lagt inn, og spør rett før (#13)
 - [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — se i stikkprøven om svarlengdene holder målet, og om svaralternativene er uten engelske parenteser (#299)
+- [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — gå gjennom sorteringen av kanttilfellene, avgjør de 14 i gruppe 1, og lukk det Silje godkjenner (#379)
+- [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — fullfør gjennomgangene av epic 2–9 (#133, #196, #232, #266, #311, #328, #351 og #367)
