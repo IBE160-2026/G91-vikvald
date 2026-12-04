@@ -18,6 +18,7 @@ import {
   today,
   uploadViaApi,
 } from "./felles";
+import { openFileChooser } from "../filvelger";
 
 // Flow 3 in EXPERIENCE.md («Brukerreiser (Key Flows)»), a support flow for FR-12 and FR-13.
 // The flow starts on the lecture page (04) and has no login step of its own, so
@@ -130,9 +131,8 @@ test.describe("FR-12, FR-13 / flyt 3: Klara rydder i filene", () => {
   });
 
   test("Steg 4 – FR-13, UX-DR21, UX-DR22: «Erstatt» og den nye fila, bekreftelsen sier hva som slettes", async () => {
-    const chooser = page.waitForEvent("filechooser");
-    await page.getByRole("button", { name: "Erstatt merkevare-notater.pdf" }).click();
-    await (await chooser).setFiles(pdfFile("merkevare-notater-v2.pdf", ["Ny side en", "Ny side to", "Ny side tre"]));
+    const chooser = await openFileChooser(page, () => page.getByRole("button", { name: "Erstatt merkevare-notater.pdf" }).click());
+    await chooser.setFiles(pdfFile("merkevare-notater-v2.pdf", ["Ny side en", "Ny side to", "Ny side tre"]));
 
     const dialog = page.getByRole("dialog", { name: "Erstatte fila?" });
     await expect(dialog).toBeVisible();

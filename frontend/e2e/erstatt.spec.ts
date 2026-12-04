@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { makePdf } from "./pdf";
+import { openFileChooser } from "./filvelger";
 
 // Story 2.6: replace a file with a new version on the lecture page (04)
 // through the shared confirmation «Erstatte fila?» (FR-13, NFR-8, E17, E18).
@@ -94,9 +95,8 @@ test.describe("Erstatning (story 2.6)", () => {
     const lectureId = await setUp(page);
     const erstatt = page.getByRole("button", { name: "Erstatt merkevare.pdf" });
     await tabTo(page, erstatt);
-    const chooser = page.waitForEvent("filechooser");
-    await page.keyboard.press("Enter");
-    await (await chooser).setFiles({
+    const chooser = await openFileChooser(page, () => page.keyboard.press("Enter"));
+    await chooser.setFiles({
       name: "ny.pdf",
       mimeType: "application/pdf",
       buffer: makePdf({ pages: ["Ny en", "Ny to", "Ny tre"] }),
@@ -134,9 +134,8 @@ test.describe("Erstatning (story 2.6)", () => {
     const lectureId = await setUp(page);
     const erstatt = page.getByRole("button", { name: "Erstatt merkevare.pdf" });
     await tabTo(page, erstatt);
-    const chooser = page.waitForEvent("filechooser");
-    await page.keyboard.press("Enter");
-    await (await chooser).setFiles(DOCX);
+    const chooser = await openFileChooser(page, () => page.keyboard.press("Enter"));
+    await chooser.setFiles(DOCX);
 
     const dialog = page.getByRole("dialog", { name: "Erstatte fila?" });
     await expect(dialog.getByText("Erstattes med ny.docx.")).toBeVisible();
@@ -163,9 +162,8 @@ test.describe("Erstatning (story 2.6)", () => {
     });
     const erstatt = page.getByRole("button", { name: "Erstatt merkevare.pdf" });
     await tabTo(page, erstatt);
-    const chooser = page.waitForEvent("filechooser");
-    await page.keyboard.press("Enter");
-    await (await chooser).setFiles([]);
+    const chooser = await openFileChooser(page, () => page.keyboard.press("Enter"));
+    await chooser.setFiles([]);
 
     await page.waitForTimeout(300);
     await expect(page.getByRole("dialog")).toHaveCount(0);

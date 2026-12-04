@@ -77,8 +77,8 @@ Godt å vite:
   ```
 
   En ny oppstart lager aldri en ekstra testbruker. Feiler fyllingen, slettes testbrukeren igjen, appen starter likevel, og neste oppstart prøver på nytt.
-- **Hvem har skrevet notatene.** Silje har skrevet notatet om markedsmiksen. KI har tilpasset setningene til demomodellen og rettet to oversettelsesfeil, og Silje har godkjent teksten. De to andre er plassholdere laget av KI, merket «PLASSHOLDER – skrives av Silje», og byttes ut (issue #13).
-- **Kilde og lisens.** `markedsmiksen` bygger på *Principles of Marketing* (LibreTexts), kapittel 1.1, og deles under CC BY-NC-SA 3.0, som kilden. Teksten er oversatt, forkortet og endret. De to plassholderne bygger på OpenStax *Principles of Marketing*, som lastes ned gratis fra <https://openstax.org/details/books/principles-marketing>. Plassholderne krediterer boka nederst, sier at teksten er endret, og deles under CC BY-NC-SA 4.0, som boka (se `backend/app/seed/notater/LISENS.md`). Ingen PDF fra OpenStax ligger i repoet. Vil du prøve appen med et kapittel fra en OpenStax-bok, laster du ned PDF-en fra openstax.org selv, og krediterer OpenStax hvis du deler noe du har laget av den.
+- **Hvem har skrevet notatene.** Silje har skrevet notatene om markedsmiksen og AIDA-modellen. KI har tilpasset setningene til demomodellen. I notatet om markedsmiksen rettet KI også to oversettelsesfeil, og i notatet om AIDA foreslo KI to tydeligere definisjoner. Silje har godkjent tekstene. Notatet om segmentering er en plassholder laget av KI, merket «PLASSHOLDER – skrives av Silje», og byttes ut (issue #13).
+- **Kilde og lisens.** `markedsmiksen` og `aida` bygger på *Principles of Marketing* (LibreTexts), kapittel 1.1 og 11.5, og deles under CC BY-NC-SA 3.0, som kilden. Tekstene er oversatt, forkortet og endret. Plassholderen `segmentering` bygger på OpenStax *Principles of Marketing*, som lastes ned gratis fra <https://openstax.org/details/books/principles-marketing>. Plassholderen krediterer boka nederst, sier at teksten er endret, og deles under CC BY-NC-SA 4.0, som boka (se `backend/app/seed/notater/LISENS.md`). Ingen PDF fra OpenStax ligger i repoet. Vil du prøve appen med et kapittel fra en OpenStax-bok, laster du ned PDF-en fra openstax.org selv, og krediterer OpenStax hvis du deler noe du har laget av den.
 - **Principles of Economics.** OpenStax *Principles of Economics 3e* ble brukt til å måle regelen for formelsider i story 6.3. Den lastes ned gratis fra <https://openstax.org/details/books/principles-economics-3e> og krediteres OpenStax slik bokas egen lisensside sier. Ingen PDF fra den ligger i repoet.
 - **Endre et notat.** PDF-ene lages fra kildeteksten (`*.md`) med denne kommandoen:
 
@@ -265,7 +265,7 @@ npx playwright test
 
 To tester kjører samtidig. Med flere kan en maskin med lite minne gi tilfeldige feil (#396).
 
-Testene av testbrukeren (`e2e/testbruker.spec.ts`) hopper over seg selv hvis databasen hadde kontoer fra før, siden testbrukeren da ikke lages. Vil du at de skal feile i stedet, slik at en ødelagt fylling ikke skjules:
+Testene av testbrukeren (`e2e/testbruker.spec.ts`) hopper over seg selv hvis databasen hadde kontoer fra før, siden testbrukeren da ikke lages. De venter også at ingen har øvd som testbrukeren. Har du gjort det, blir én av dem rød. Vil du at de skal feile i stedet, slik at en ødelagt fylling ikke skjules:
 
 ```bash
 cd frontend
@@ -335,6 +335,6 @@ Alle innstillingene har standardverdier, så `.env` er valgfri. Vil du endre noe
 
 Koden er lisensiert under **GNU Affero General Public License versjon 3 (AGPL-3.0)**, se [`LICENSE`](LICENSE). Grunnen er at backenden bruker [PyMuPDF](https://pymupdf.readthedocs.io/) til å lese PDF-er, og PyMuPDF er lisensiert under AGPL-3.0. Den som deler et program som bygger på PyMuPDF, eller lar andre bruke det over nett, må dele kildekoden under AGPL-3.0. Repoet er offentlig og deles, så koden har samme lisens. Lar du andre bruke en endret utgave av appen over nett, må du også tilby dem kildekoden til endringene.
 
-Eksempelnotatene i `backend/app/seed/notater/` er ikke under AGPL. `markedsmiksen` bygger på *Principles of Marketing* (LibreTexts), kapittel 1.1, og deles under **CC BY-NC-SA 3.0**. De to plassholderne bygger på OpenStax *Principles of Marketing* og deles under **CC BY-NC-SA 4.0**. Begge følger lisensen til kilden (se [`backend/app/seed/notater/LISENS.md`](backend/app/seed/notater/LISENS.md)). Ingen PDF fra OpenStax ligger i repoet.
+Eksempelnotatene i `backend/app/seed/notater/` er ikke under AGPL. `markedsmiksen` og `aida` bygger på *Principles of Marketing* (LibreTexts), kapittel 1.1 og 11.5, og deles under **CC BY-NC-SA 3.0**. Plassholderen `segmentering` bygger på OpenStax *Principles of Marketing* og deles under **CC BY-NC-SA 4.0**. Begge følger lisensen til kilden (se [`backend/app/seed/notater/LISENS.md`](backend/app/seed/notater/LISENS.md)). Ingen PDF fra OpenStax ligger i repoet.
 
 Appen bygger på åpen kildekode, blant annet FastAPI, SQLAlchemy, PyMuPDF og pydantic-ai i backenden og Next.js og React i frontenden. Pakkene og versjonene står i `backend/uv.lock` og `frontend/package-lock.json`, og lisensen til hver pakke følger med pakken når den installeres.
