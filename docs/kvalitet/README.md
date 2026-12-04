@@ -64,6 +64,10 @@ CSV-en har kolonnene `innhold`, `kilde`, `vurdering` og `kommentar`, skilt med k
 - Et kort du er usikker på etter å ha slått opp i læreboka, teller som `faglig feil`.
 - **kommentar** er valgfri: hva som var feil, eller hvor innholdet egentlig står.
 
+## Kjente begrensninger
+
+- Er notatene på engelsk, kan Gemini velge norske fagord som er lite brukt i faget. Det engelske ordet står som regel i parentes, og kortene kan redigeres.
+
 ## Resultater
 
 ### Modell, tenkenivå og ventetid
