@@ -17,8 +17,8 @@ import {
 // border-card edge and the float shadow, over the scrim. Title and a close cross
 // at the top, the content, a divider, and the buttons «Avbryt» then the main
 // action at the bottom right. A dialog that only shows something (no main
-// action, e.g. the terms on the account page) has one outline button «Lukk»
-// instead, and it gets focus first. Dialogs are never stacked.
+// action) has one outline button «Lukk» instead, and it gets focus first, unless
+// focusTitleFirst or focusContentFirst says otherwise. Dialogs are never stacked.
 //
 // Built on the shadcn/ui Dialog (Radix). Keyboard: focus moves into the dialog
 // when it opens, Tab and Shift+Tab stay inside it, Esc closes it without
@@ -104,6 +104,8 @@ export function Dialog({
     if (!contentRef.current?.contains(document.activeElement)) cancelRef.current?.focus();
   }, [open, cancelDisabled]);
 
+  // Shift+Tab from the title (focusTitleFirst) also goes through here: the title
+  // is before the first control, so Radix would let focus leave the dialog.
   // After a click on the scrim, focus is on body. Radix still closes on Esc
   // (it listens on the document), but its focus trap only sees Tab inside the
   // dialog, so Tab and Shift+Tab from outside are sent into the dialog here.
@@ -111,7 +113,9 @@ export function Dialog({
     if (!open) return;
     function handleKeyDown(event: KeyboardEvent) {
       const content = contentRef.current;
-      if (event.key !== "Tab" || !content || content.contains(document.activeElement)) return;
+      if (event.key !== "Tab" || !content) return;
+      const backFromTitle = event.shiftKey && document.activeElement === titleRef.current;
+      if (content.contains(document.activeElement) && !backFromTitle) return;
       const focusable = focusableIn(content);
       if (focusable.length === 0) return;
       event.preventDefault();

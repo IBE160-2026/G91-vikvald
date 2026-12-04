@@ -154,7 +154,9 @@ test.describe("Konto (story 2.7)", () => {
     expect(await dialog.evaluate((el) => el.scrollTop)).toBe(0);
     await expectNoAxeViolations(page);
 
-    await tabTo(page, close);
+    // Shift+Tab from the title stays in the dialog and goes to the last button.
+    await page.keyboard.press("Shift+Tab");
+    await expect(close).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(dialog).toBeHidden();
     await expect(opener).toBeFocused();
