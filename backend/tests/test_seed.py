@@ -602,7 +602,7 @@ async def test_fr53_seed_makes_summary_for_aida_only_with_switch_on(
     # One point per page, the newest heading as theme (NFR-2a, #372).
     assert [point.page_no for point in points] == list(range(1, len(points) + 1))
     assert {point.theme for point in points} == {"AIDA-modellen", "De fire målene i AIDA"}
-    assert points[1].text == "Oppmerksomhet er det første steget, der budskapet fanger kundens blikk."
+    assert points[1].text == "Oppmerksomhet (Attention) er et markedsføringsmål som handler om å få oppmerksomhet."
 
 
 async def test_fr53_seed_makes_no_summary_with_switch_off(
