@@ -5,6 +5,8 @@ created: 2026-11-05
 
 # Test av PDF-lesing og Gemini på norsk
 
+> **Merknad 04.12.2026:** Sider fra begge bøkene ble sendt til Gemini i denne testen. Først 02.12.2026 ble vi klar over at OpenStax krever skriftlig tillatelse til det. Bøkene brukes ikke videre med Gemini.
+
 Testet 2026-11-05 med `pdf_tall.py` og `generer_kort.py`. Kall gikk til EU-endepunktet `eu` på Vertex AI, med mellomlagring slått av. PDF-ene ligger ikke i repoet.
 
 **Kilder:** *Principles of Marketing* og *Principles of Economics 3e* fra OpenStax, begge CC BY-NC-SA 4.0. Kortene under er bearbeidet fra disse bøkene og deles under samme lisens. Sidetall er PDF-sider.

@@ -202,7 +202,7 @@ Sensor skal kunne starte og teste appen uten studentens nøkler, kontoer eller t
   - Samme fil gir samme resultat hver gang. Rekkefølgen under øving er likevel tilfeldig (FR-23).
   - Kontrollene i FR-38 gjelder også for mock-modellen. FR-31 og SK-13 til SK-17 gjelder bare ekte språkmodell.
   - README sier at innholdet i demomodus er enkelt og mekanisk, og at det viser at funksjonene virker, ikke hvor god kvaliteten er med ekte språkmodell.
-- **NFR-3** Appen leveres med en testbruker og et eksempelemne med forelesninger, filer og ferdig generert innhold. Eksempelmaterialet er skrevet med egne ord eller er åpent lisensiert. Materiale basert på OpenStax krediteres og deles under samme lisens (CC BY-NC-SA 4.0). PDF-er fra OpenStax legges ikke i repoet; README forklarer hvor de lastes ned.
+- **NFR-3** Appen leveres med en testbruker og et eksempelemne med forelesninger, filer og ferdig generert innhold. Eksempelmaterialet er skrevet med egne ord eller er åpent lisensiert. Materiale som bygger på åpne lærebøker, krediteres og deles under samme lisens som kilden. Lærebøker legges ikke i repoet, og brukes bare med Gemini når det er tillatt *(endret 2026-12-04, #387)*.
 - **NFR-4** Språkmodellen velges med én innstilling (mock eller Gemini), uten endringer i koden. Språkmodellen kalles bare fra serveren, og nøkler eller tilgang til språkmodellen sendes aldri til nettleseren. Hemmeligheter ligger i en `.env`-fil utenfor Git, og repoet har en `.env.example` som viser hvilke innstillinger som finnes.
 
 ### Personvern og datasikkerhet
@@ -278,7 +278,7 @@ Måles manuelt med Gemini på eksempelnotatene og åpent lisensiert materiale. H
 - **SK-13** **Faglige feil:** En stikkprøve på 50 flashcards fra markedsføring har under 5 % faglige feil. Feil fagbegrep, for eksempel «Promotering» der notatene sier «Påvirkning», regnes som faglig feil.
 - **SK-14** **Riktige kilder:** Minst 95 % av kortene i stikkprøven viser til en side der innholdet faktisk står.
 - **SK-15** **Quiz:** I en stikkprøve på 20 quizspørsmål har hvert spørsmål nøyaktig ett faglig riktig alternativ, og det riktige alternativet er det lengste i høyst 35 % av spørsmålene (FR-31). Ved tilfeldighet er det lengste i omtrent 25 %.
-- **SK-16** **Formler:** Kort laget fra PDF-side 127–128 i *Principles of Economics 3e* gjengir formlene riktig. Gjelder hvis FR-40 bygges.
+- **SK-16** **Formler:** Kort laget fra en side med formler som Silje har skrevet selv, gjengir formlene riktig. Gjelder hvis FR-40 bygges *(endret 2026-12-04, #387)*.
 - **SK-17** **Motvekt:** Minst 80 % av overskriftene i notatene har minst ett kort, slik at lav feilprosent ikke skyldes at det bare lages enkle kort om noen få detaljer.
 
 ### Bruk og prosess (grunnlag for rapporten)
@@ -380,7 +380,7 @@ Rekkefølgen på ID-ene er ryddet, og ordlista har fått emne, forelesning, flas
 - **Ingen intervjuer med brukere (issue #6).** Planen var å intervjue 3–5 medstudenter om eksamensforberedelser og KI-bruk. Det ble ikke gjort, fordi jeg ikke kjenner studenter med emner som krever mye pugging. Behovet bygger i stedet på egen erfaring og offentlige kilder om læring og konkurrerende verktøy (se [addendum til briefen](../../briefs/brief-G91-vikvald-2026-09-24/addendum.md)). Grunnlaget er derfor svakere: jeg vet ikke om andre studenter har det samme problemet eller ville brukt appen på samme måte.
 - **Én brukers erfaring.** Brukerreisene og valg som typen huskeregel bygger på hvordan jeg selv lærer. Andre studenter kan foretrekke andre metoder.
 - **Simulert bruk.** Appen testes på markedsføring med en simulert repetisjon, fordi jeg ikke har et emne dette semesteret der den passer. Testen viser ikke om appen hjelper en student som faktisk forbereder seg til eksamen.
-- **Testmateriale.** Testene bruker eksempelnotater skrevet med egne ord og åpent lisensiert materiale fra OpenStax, som er på engelsk. Ekte forelesningsfoiler brukes ikke, av hensyn til opphavsretten.
+- **Testmateriale.** Testene bruker eksempelnotater skrevet med egne ord og åpent lisensiert materiale fra LibreTexts, som er på engelsk *(endret 2026-12-04, #387)*. Ekte forelesningsfoiler brukes ikke, av hensyn til opphavsretten.
 
 ### Kjente risikoer
 
