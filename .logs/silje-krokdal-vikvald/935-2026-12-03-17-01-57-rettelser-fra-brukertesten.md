@@ -28,3 +28,27 @@ Rette funnene fra brukertestene 27.11 og 02.12 og få Siljes egne notater inn i 
 - Finn årsaken til de ustabile Playwright-testene, og la `logg-inn.spec.ts` bruke riktig adresse (#396).
 - Utvid demomodellen bare hvis det blir tid før kodestopp (#391).
 - Bygg Siljes egen app på port 3000 på nytt, så den får rettelsene. Avtal tidspunkt med Silje.
+
+## 2026-12-04 kl. 12:17 — Silje Krokdal Vikvald
+
+### Oppgave
+Rette #382 og finne årsaken til de ustabile testene (#396) mens Silje skriver notatet om AIDA. Deretter gjøre klart så mye som mulig til Silje kan prøve.
+
+### Plan
+- Én branch per endring. Det som trenger Siljes godkjenning, ligger bare lokalt til teksten er godkjent.
+- En egen KI-agent går gjennom rettelsene før fletting.
+
+### Resultat
+- **#382** (PR #399, flettet): svar med ødelagte tegn fra språkmodellen avvises, og modellen spørres én gang til.
+- **#396** (PR #400, ikke flettet): fast dato og port i testene, for rask piltast, forbindelser som ble lukket for tidlig, og for mange tester samtidig. Hele Playwright-suiten er 217 av 217 på et nytt bygg. Testene på GitHub er grønne. Målingene står i `_bmad-output/implementation-artifacts/spec-gh-396-ustabile-tester.md`.
+- **#13, utkast** (lokal branch `innhold/13-aida`): Siljes notat om AIDA er delt på seks sider og tilpasset demomodellen. Kilden mangler, så én test er rød med vilje.
+- **#373, utkast** (lokal branch `endring/373-personvern`): personverndel og tydeligere vilkår. Dialogen åpner nå øverst, med fokus på tittelen, fordi den lange teksten ellers ble hoppet over. Enhetstestene er grønne. Playwright med begge utkastene og #396 i appen: 215 av 217. De to røde rettes av testendringene i #396, som ikke er på utkastbranchen.
+- Prøvekopien på port 3100 har #396, AIDA-utkastet og personvernutkastet. Siljes egen app på port 3000 er ikke rørt.
+
+### Åpne punkter
+- Godkjenn og flett #396 (PR #400).
+- Oppgi kapittel og lisens for AIDA-notatet og godkjenn teksten. Oppdater så README og LISENS (#13).
+- Skriv notatet om segmentering, én side (#13).
+- Godkjenn personvernteksten. Oppdater så epics, PRD og UX, og før beslutningen om rettslig grunnlag (#373).
+- Før #382 og #396 i KI-sporet etter at Silje har godkjent radene.
+- `erstatt.spec.ts:91` ventet én gang forgjeves på filvelgeren. Årsaken er ikke funnet.
