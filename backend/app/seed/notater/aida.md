@@ -1,9 +1,9 @@
 # AIDA-modellen
-AIDA-modellen er en modell som inneholder flere markedsføringsmål.
+AIDA-modellen er en modell med fire markedsføringsmål: oppmerksomhet, interesse, begjær og handling.
 Når man skal markedsføre et produkt eller en tjeneste, må man ta hensyn til hva man ønsker å oppnå med markedsføringen.
 Et nytt og ukjent produkt kan ha et annet markedsføringsmål enn en ny og ukjent tjeneste.
 ---
-Oppmerksomhet (Attention) er et markedsføringsmål som handler om å få oppmerksomhet.
+Oppmerksomhet (Attention) er et markedsføringsmål som handler om å få mennesker til å legge merke til det du tilbyr.
 Dette målet betyr særlig mye for nye produkter og tilbud.
 ---
 Interesse (Interest) er et markedsføringsmål som handler om å få mennesker til å bli interessert i det du tilbyr.
@@ -20,4 +20,4 @@ AIDA står for fire ord på engelsk.
 • Action: handling.
 
 # Kilde
-KILDE MANGLER – Silje oppgir kapittel og lisens.
+Bygger på Principles of Marketing (LibreTexts), kapittel 11.5. Teksten har blitt oversatt, forkortet og endret. Lisens: CC BY-NC-SA 3.0, https://creativecommons.org/licenses/by-nc-sa/3.0/.
