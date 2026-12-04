@@ -76,7 +76,7 @@ test.describe("Vilkår (story 2.4)", () => {
 
     await chooseWithKeyboard(page, [pdfFile("merkevare-notater.pdf", ["Side en", "Side to"])]);
 
-    const dialog = page.getByRole("dialog", { name: "Før du laster opp" });
+    const dialog = page.getByRole("dialog", { name: "Vilkår og personvern" });
     await expect(dialog).toBeVisible();
     await expect(
       dialog.getByText("Du har valgt merkevare-notater.pdf. Vi viser dette bare før den første opplastingen."),
@@ -134,7 +134,7 @@ test.describe("Vilkår (story 2.4)", () => {
       pdfFile("to.pdf", ["To"]),
       pdfFile("tre.pdf", ["Tre"]),
     ]);
-    const dialog = page.getByRole("dialog", { name: "Før du laster opp" });
+    const dialog = page.getByRole("dialog", { name: "Vilkår og personvern" });
     await expect(dialog.getByText("Du har valgt 3 filer. Vi viser dette bare før den første opplastingen.")).toBeVisible();
     await page.keyboard.press("Space");
     await page.keyboard.press("Escape");
@@ -155,7 +155,7 @@ test.describe("Vilkår (story 2.4)", () => {
     });
     await newLecturePageWithoutTerms(page);
     await chooseWithKeyboard(page, [pdfFile("notater.pdf", ["En"])]);
-    const dialog = page.getByRole("dialog", { name: "Før du laster opp" });
+    const dialog = page.getByRole("dialog", { name: "Vilkår og personvern" });
     await expect(dialog.getByText("Google kan logge forespørslene en periode for å oppdage misbruk.")).toBeVisible();
     await expect(dialog.getByText("I demomodus sendes ingenting ut.")).toHaveCount(0);
     await expectNoAxeViolations(page);

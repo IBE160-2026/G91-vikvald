@@ -55,7 +55,7 @@ test("NFR-15: kjerneflyten i nettleseren: logg inn, nytt emne og forelesning, la
   const chooser = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: "Velg PDF" }).click();
   await (await chooser).setFiles(pdfFile("merkevare-notater.pdf", NOTES));
-  const terms = page.getByRole("dialog", { name: "Før du laster opp" });
+  const terms = page.getByRole("dialog", { name: "Vilkår og personvern" });
   await terms
     .getByRole("checkbox", { name: "Jeg har lest dette og laster bare opp materiale jeg har rett til å bruke." })
     .check();

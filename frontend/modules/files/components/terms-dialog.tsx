@@ -29,7 +29,7 @@ function intro(fileNames: string[]): string {
 }
 
 // The terms dialog (05, FR-11, UX-DR21, UX-DR23): the shared dialog at 640 px,
-// «Før du laster opp», a line naming the chosen file (or the number of files),
+// «Vilkår og personvern», a line naming the chosen file (or the number of files),
 // the shared terms text, and a checkbox with a visible label. «Godta og last
 // opp» is not active until the box is ticked. It sends POST /api/identity/terms
 // and puts the answer in the «me» cache, so the dialog is not shown again. If
@@ -65,7 +65,7 @@ export function TermsDialog({ open, fileNames, onCancel, onAccepted }: Props) {
   return (
     <Dialog
       open={open}
-      title="Før du laster opp"
+      title="Vilkår og personvern"
       width={640}
       // While the terms call runs, «Avbryt», the cross and Esc do nothing: the
       // call cannot be taken back, and its answer still uploads the files.
