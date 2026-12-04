@@ -4,14 +4,14 @@ Denne mappa viser hvor godt innholdet fra den ekte språkmodellen er: faglige fe
 
 **Kontrollen gjøres av Silje, ikke av KI.** Hvert kort og hvert spørsmål vurderes mot læreboka. Tabellene under er tomme til kontrollen er gjort. Arbeidet følges i [#299](https://github.com/IBE160-2026/G91-vikvald/issues/299) (stikkprøven), [#300](https://github.com/IBE160-2026/G91-vikvald/issues/300) (formlene) og [#4](https://github.com/IBE160-2026/G91-vikvald/issues/4) (modellvalget).
 
-**Kreditering.** Innholdet i stikkprøven er laget av Gemini fra eksempelnotatene i appen (delt under CC BY-NC-SA 4.0, se README) og fra lærebøker fra OpenStax (*Principles of Marketing* og *Principles of Economics 3e*, lisensiert CC BY 4.0 av OpenStax/Rice University, se lisensen på bokas side). Bøkene legges ikke i repoet.
+**Kreditering.** Innholdet i stikkprøven er laget av Gemini fra eksempelnotatene i appen (se README) og fra *Principles of Marketing* (LibreTexts, CC BY-NC-SA 3.0). Boka legges ikke i repoet.
 
 Demomodellen er ikke med her. Den lager enkelt, mekanisk innhold som bare viser at appen virker (se README).
 
 ## Framgangsmåte
 
 1. **Slå på Gemini.** Følg «Bruk Gemini (Vertex AI)» i [README](../../README.md#bruk-gemini-vertex-ai). Noter modellen (`VERTEX_MODEL`) og tenkenivået (`VERTEX_THINKING`) i tabellen under.
-2. **Last opp notatene lokalt.** Lag emnet «Markedsføring» i appen med eksempelnotatene og åpent lisensiert materiale fra OpenStax (*Principles of Marketing*). OpenStax-PDF-ene legges ikke i repoet.
+2. **Last opp notatene lokalt.** Lag emnet «Markedsføring» i appen med eksempelnotatene og sider fra *Principles of Marketing* (LibreTexts). PDF-en av boka legges ikke i repoet.
 3. **Lag innholdet.** Lag flashcards med «Vanlig» (inntil 20) og quiz for hver forelesning. Ta tiden fra du trykker «Lag flashcards» til kortene er ferdige for minst én forelesning (NFR-17).
 4. **Eksporter stikkprøven** med kommandoen under. Skriptet trekker 50 flashcards og 20 quizspørsmål fra emnet, med kilde, og skriver en CSV der vurderingen er tom.
 5. **Vurder hver rad mot læreboka** (se «Slik fylles vurderingen ut»). Bruk ikke KI til dette.
@@ -89,12 +89,11 @@ Fant skriptet færre enn 50 flashcards eller 20 quizspørsmål, skriv hvor mange
 
 ### SK-16: formler
 
-Kort laget fra PDF-side 127–128 i *Principles of Economics 3e* (OpenStax, legges ikke i repoet). Henger sammen med [#300](https://github.com/IBE160-2026/G91-vikvald/issues/300) og story 6.3.
+Kort laget fra en side med formler som Silje har skrevet selv. Henger sammen med [#300](https://github.com/IBE160-2026/G91-vikvald/issues/300) og story 6.3.
 
 | Dato | Side | Antall kort | Formlene riktige? | Formelmerket vises? | Kommentar |
 | --- | --- | --- | --- | --- | --- |
-| | 127 | | | | |
-| | 128 | | | | |
+| | 1 | | | | |
 
 ### SK-17: overskriftene i notatene
 

@@ -126,7 +126,7 @@ Dette dokumentet deler kravene i PRD-en, UX-dokumentene og arkitekturen inn i ep
   - Samme fil gir samme resultat; rekkefølgen under øving er likevel tilfeldig. FR-38 gjelder også mock-modellen. FR-31 og SK-13–SK-17 gjelder bare ekte modell.
   - Meldingene om ingenting nytt, færre enn valgt og for få sammendragspunkter sier hva demomodellen gjorde, ikke at notatene manglet grunnlag (#369).
   - README sier at demoinnholdet er enkelt og mekanisk og viser at funksjonene virker, ikke kvaliteten med ekte modell.
-- NFR-3: Appen leveres med en testbruker og et eksempelemne med forelesninger, filer og ferdig generert innhold. Materialet er skrevet med egne ord eller åpent lisensiert. OpenStax-basert materiale krediteres og deles under CC BY-NC-SA 4.0. OpenStax-PDF-er ligger ikke i repoet; README forklarer hvor de lastes ned.
+- NFR-3: Appen leveres med en testbruker og et eksempelemne med forelesninger, filer og ferdig generert innhold. Materialet er skrevet med egne ord eller åpent lisensiert. Materiale som bygger på åpne lærebøker, krediteres og deles under samme lisens som kilden. Lærebøker legges ikke i repoet, og brukes bare med Gemini når det er tillatt *(endret 2026-12-04, #387)*.
 - NFR-4: Språkmodellen velges med én innstilling (mock eller Gemini), uten kodeendring. Modellen kalles bare fra serveren, og nøkler sendes aldri til nettleseren. Hemmeligheter ligger i `.env` utenfor Git, og repoet har `.env.example`.
 
 **Personvern og datasikkerhet**
@@ -284,7 +284,7 @@ Hentet fra PRD-en (avsnittet Suksesskriterier) og forkortet. Ved tvil gjelder PR
 - SK-13: Faglige feil: under 5 % i en stikkprøve på 50 flashcards fra markedsføring. Feil fagbegrep, for eksempel «Promotering» der notatene sier «Påvirkning», regnes som faglig feil.
 - SK-14: Riktige kilder: minst 95 % av kortene i stikkprøven viser til en side der innholdet faktisk står.
 - SK-15: Quiz: i en stikkprøve på 20 spørsmål har hvert spørsmål nøyaktig ett riktig alternativ, og det riktige er det lengste i høyst 35 % av spørsmålene (FR-31).
-- SK-16: Formler: kort fra PDF-side 127–128 i *Principles of Economics 3e* gjengir formlene riktig. Gjelder hvis FR-40 bygges.
+- SK-16: Formler: kort fra en side med formler som Silje har skrevet selv, gjengir formlene riktig. Gjelder hvis FR-40 bygges *(endret 2026-12-04, #387)*.
 - SK-17: Motvekt: minst 80 % av overskriftene i notatene har minst ett kort.
 
 **Bruk og prosess** (grunnlag for rapporten, ikke for kode):
@@ -2851,7 +2851,7 @@ slik at jeg kan stole på at kravene er oppfylt og ser hvor de ikke er det.
 **Så** virker den, og resultatet føres i testplanen med versjonsnummer (NFR-15)
 **Og** *(Kan kuttes, kuttrekkefølge punkt 3)* det samme gjøres i siste Safari
 
-**Gitt** at Gemini er slått på og eksempelnotatene og åpent lisensiert materiale fra OpenStax er lastet opp lokalt
+**Gitt** at Gemini er slått på og eksempelnotatene og sider fra *Principles of Marketing* (LibreTexts) er lastet opp lokalt (endret i #387)
 **Når** Silje lager en stikkprøve på 50 flashcards fra markedsføring og 20 quizspørsmål
 **Så** eksporterer et lite skript (`backend/scripts/`) kortene og spørsmålene med kilde til et regneark som CSV i `docs/kvalitet/` med kolonnene innhold, kilde, vurdering («riktig», «faglig feil», «feil kilde») og kommentar
 **Og** Silje vurderer hvert element mot læreboka, ikke med KI; kort hun er usikker på etter å ha slått opp, teller som faglig feil
@@ -2862,8 +2862,8 @@ slik at jeg kan stole på at kravene er oppfylt og ser hvor de ikke er det.
 **Og** modellen og tenkenivået som ble brukt, står der; valget av modell (issue #4) avgjøres ut fra dette og settes bare i `.env.example`; ventetiden for 20 flashcards med Gemini noteres (kontroll av NFR-17 fra epic 3)
 
 **Gitt** at story 6.3 er bygd *(Kan kuttes sammen med story 6.3)*
-**Når** Silje lager kort fra *Principles of Economics 3e*, PDF-side 127–128
-**Så** sammenlignes formlene på kortene med sidene, og resultatet føres i regnearket (SK-16)
+**Når** Silje lager kort fra en side med formler som Silje har skrevet selv (endret i #387)
+**Så** sammenlignes formlene på kortene med siden, og resultatet føres i regnearket (SK-16)
 **Og** kortene har formelmerket
 
 **Gitt** at en grense ikke nås
