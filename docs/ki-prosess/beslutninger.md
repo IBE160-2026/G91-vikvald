@@ -4,6 +4,10 @@ Viktige valg med begrunnelse. Nyeste først.
 
 | Dato | Beslutning | Begrunnelse | Spor |
 |---|---|---|---|
+| 2026-12-04 | Det rettslige grunnlaget i personvernteksten er avtale, ikke samtykke. | Opplysningene trengs for å gi tjenesten brukeren har bedt om. | #373, `bdc934f` |
+| 2026-12-04 | Notatet mitt om AIDA erstatter plassholderen. | Testbrukeren skal ha notater jeg har skrevet selv. Kilden er LibreTexts, kapittel 11.5. | #13, `a84427e` |
+| 2026-12-04 | To nettlesertester kjører samtidig, og feil skjules ikke med automatiske nye forsøk. | Årsakene skal finnes og rettes. Fire samtidige tester brukte trolig for mye minne. | #396, `a070ab8` |
+| 2026-12-04 | Svar med ødelagte tegn fra språkmodellen forkastes, og modellen spørres én gang til. Appen prøver ikke å reparere teksten. | Det samme ødelagte tegnet kan stå for flere bokstaver. | #382, `76c2f40` |
 | 2026-12-03 | Merket sier «Siden kan ha formel, figur eller tabell – sjekk mot kilden». | Den gamle teksten var feil på sider uten formel. | #383, `96386a8` |
 | 2026-12-03 | I demomodus sier meldingene hva demomodellen gjorde. | «Notatene ga ikke grunnlag» hørtes ut som om notatene var dårlige. | #369, `2d8a077` |
 | 2026-12-03 | Demomodellen lager fortsatt bare begrepskort, ikke spørsmålskort. | Etiketten «FORKLAR BEGREPET» sier nå hva kortet ber om. | #372, `8939263` |
