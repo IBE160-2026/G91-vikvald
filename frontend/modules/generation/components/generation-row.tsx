@@ -251,7 +251,9 @@ export function GenerationRow({
 
   // While a new job is being started, the old result no longer applies.
   // It waits for the config, so the text does not change after it is read out.
-  const outcome = job && !starting && configAsked ? jobOutcome(job, demo) : null;
+  // The summary text also depends on the count, so it waits for that too.
+  const textKnown = configAsked && (kind !== "summary" || counts.isFetched);
+  const outcome = job && !starting && textKnown ? jobOutcome(job, demo, kind === "summary" && count > 0) : null;
   const message = outcome?.type === "fewer" || outcome?.type === "nothing" ? outcome.text : null;
   const failed = outcome?.type === "failed" ? outcome.text : null;
   const loadError = jobs.isError || counts.isError ? FALLBACK_MESSAGE : null;

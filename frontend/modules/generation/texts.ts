@@ -42,6 +42,9 @@ const DEMO_NOTHING =
 const DEMO_TOO_FEW_SUMMARY_POINTS =
   "Demomodellen lager høyst ett punkt per side, og et sammendrag trenger minst 5 punkter. Har du et sammendrag fra før, er det beholdt.";
 
+// Added to TOO_FEW_SUMMARY_POINTS only when the lecture has a summary (#357).
+const SUMMARY_KEPT = "Det gamle sammendraget er beholdt.";
+
 function fewerText(content: string) {
   return (created: number, requested: number, demo = false) =>
     `Det ble laget ${created} av inntil ${requested} ${content}. ` +
@@ -96,9 +99,11 @@ export const generationTexts: Record<JobKind, GenerationTexts> = {
   },
 };
 
-function failedJobText(job: Job, demo: boolean): string {
-  if (demo && job.error_code === "TOO_FEW_SUMMARY_POINTS") return DEMO_TOO_FEW_SUMMARY_POINTS;
-  return generationTexts[job.kind].failed(job.error_code);
+function failedJobText(job: Job, demo: boolean, hasSummary = false): string {
+  const text = generationTexts[job.kind].failed(job.error_code);
+  if (job.error_code !== "TOO_FEW_SUMMARY_POINTS") return text;
+  if (demo) return DEMO_TOO_FEW_SUMMARY_POINTS;
+  return hasSummary ? `${text} ${SUMMARY_KEPT}` : text;
 }
 
 function nothingText(job: Job, demo: boolean): string {
@@ -114,10 +119,11 @@ export type JobOutcome =
   | { type: "complete" }
   | { type: "running" };
 
-export function jobOutcome(job: Job, demo = false): JobOutcome {
+// hasSummary: whether the lecture has a summary now, for a failed summary job.
+export function jobOutcome(job: Job, demo = false, hasSummary = false): JobOutcome {
   const texts = generationTexts[job.kind];
   if (job.status === "running") return { type: "running" };
-  if (job.status === "failed") return { type: "failed", text: failedJobText(job, demo) };
+  if (job.status === "failed") return { type: "failed", text: failedJobText(job, demo, hasSummary) };
   const created = job.created ?? 0;
   if (created === 0) return { type: "nothing", text: nothingText(job, demo) };
   if (created < job.requested && texts.fewer) {
@@ -128,7 +134,8 @@ export function jobOutcome(job: Job, demo = false): JobOutcome {
 
 // The message when a job ends while the student is on another page: the
 // result («Flashcardene er ferdige: 18 kort i Uke 37: Merkevare.»), the
-// nothing-made text or the error text.
+// nothing-made text or the error text. It does not know whether the lecture
+// has a summary, so it never says that the old one is kept.
 export function finishedText(job: Job, lectureName: string, demo = false): string {
   if (job.status === "failed") return failedJobText(job, demo);
   const created = job.created ?? 0;
