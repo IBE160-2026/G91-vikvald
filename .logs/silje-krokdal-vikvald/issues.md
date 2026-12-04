@@ -209,8 +209,11 @@
 - [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — skriv notatet om segmentering, én side, før kodestopp 07.12 (#13)
 - [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — avgjør tre funn om ordlyden i personverndelen, før beslutningen om rettslig grunnlag, og flett PR #402 (#373) (løst 2026-12-04)
 - [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — før #13, #373, #382 og #396 i KI-sporet etter at Silje har godkjent radene (løst 2026-12-04)
-- [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — rett #387; #384 bare hvis det blir tid
+- [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — rett #384 bare hvis det blir tid
 - [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — finn årsaken hvis `erstatt.spec.ts:91` venter forgjeves på filvelgeren igjen (løst 2026-12-04)
 - [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — godkjenn og flett testrettelsen av filvelgeren (#396, PR #403) (løst 2026-12-04)
 - [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — skjul verdiene i databasefeil i loggen hvis det blir tid (#404)
-- [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — lag ny quiz og nye flashcards med Gemini, tell lengdene, sjekk begrepene og flett PR #406 (#385, #386)
+- [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — les det nye innholdet fra Gemini, vurder språket og flett PR #406 (#385, #386)
+- [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — godkjenn og flett PR #407 (#387)
+- [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — før #385, #386 og #387 i KI-sporet etter at Silje har godkjent radene
+- [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — nullstill Siljes app på port 3000 når segmenteringsnotatet er lagt inn, og spør rett før (#13)
