@@ -4,6 +4,7 @@ Viktige valg med begrunnelse. Nyeste først.
 
 | Dato | Beslutning | Begrunnelse | Spor |
 |---|---|---|---|
+| 2026-12-05 | Jeg leste de 37 tekstene KI hadde valgt selv i gruppe 3. Jeg godtok 33 og endret to: "AVBRUTT" når økten er avbrutt, og komma i "hele emnet". | "FERDIG" over "Avbrutt etter" sa imot seg selv, og de tre øktene skrev omfanget forskjellig. | #379, PR #413 |
 | 2026-12-04 | Jeg går gjennom valgene KI tok på egen hånd, gruppe for gruppe, og lukker dem med en kommentar. | 212 åpne issues så ut som kjente feil, men var valg som ventet på meg. | #379 |
 | 2026-12-04 | Emnefargene magenta, oker og blågrønn er godkjent. | Jeg så på dem i appen. | #80, `c3161a7` |
 | 2026-12-04 | OpenStax brukes ikke videre. Stikkprøven bruker LibreTexts, og formeltesten en side jeg skriver selv. | OpenStax krever skriftlig tillatelse for bruk i språkmodeller. | #387, `0789ddd` |
