@@ -1827,7 +1827,7 @@ slik at jeg kan repetere hele pensum før eksamen.
 **Gitt** at studenten trykker «Øv på flashcards»
 **Når** økten starter
 **Så** gjenbruker den øktrammen fra 3.3–3.5 med kortene fra alle forelesningene i tilfeldig rekkefølge (FR-23)
-**Og** øktpanelet viser emnet som omfang («Markedsføring · hele emnet»), og kilden på kortet viser fil og side
+**Og** øktpanelet viser emnet som omfang («Markedsføring, hele emnet», med komma som i quiz og fritekst, endret i #379), og kilden på kortet viser fil og side
 
 **Gitt** en emneøkt med minst ett markert kort
 **Når** den lagres

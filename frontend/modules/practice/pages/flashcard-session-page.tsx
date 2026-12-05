@@ -124,7 +124,7 @@ function useScope({ lectureId, subjectId }: ScopeProps): Scope {
       owner: subject,
       flashcards: subjectCards,
       name,
-      scopeName: name === undefined ? undefined : `${name} · hele emnet`,
+      scopeName: name === undefined ? undefined : `${name}, hele emnet`,
       colorIndex: subject.data?.color_index,
       saveSubjectId: subjectId,
       saveLectureId: null,

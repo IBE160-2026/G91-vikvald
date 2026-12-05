@@ -50,6 +50,9 @@ describe("ResultSummary", () => {
     const { container } = render(
       <ResultSummary total={3} counts={{ answered: 1, correct: 0, wrong: 1 }} aborted scopeName="Uke 37" />,
     );
+    // #171: the overline says that it was aborted.
+    expect(screen.getByText("ØKT AVBRUTT")).toBeTruthy();
+    expect(screen.queryByText("ØKT FERDIG")).toBeNull();
     expect(screen.getByRole("heading", { level: 2, name: "Avbrutt etter 1 av 3" })).toBeTruthy();
     expect(container.textContent).not.toMatch(/[Rr]epetert/);
     expect(fields(container)).toEqual(["Kunne0 % av kortene0", "Kunne ikke1"]);
@@ -82,11 +85,12 @@ describe("ResultSummary kind=quiz", () => {
     expect(container.textContent).not.toMatch(/Kunne|%|!|Gratulerer/);
   });
 
-  it("FR-36, UX-DR33: avbrutt quiz har «QUIZ FERDIG», «Avbrutt etter A av N» og poengsummen i undertittelen", () => {
+  it("FR-36, UX-DR33, #214: avbrutt quiz har «QUIZ AVBRUTT», «Avbrutt etter A av N» og poengsummen i undertittelen", () => {
     render(
       <ResultSummary kind="quiz" total={20} counts={{ answered: 12, correct: 9, wrong: 3 }} aborted scopeName="Uke 37" />,
     );
-    expect(screen.getByText("QUIZ FERDIG")).toBeTruthy();
+    expect(screen.getByText("QUIZ AVBRUTT")).toBeTruthy();
+    expect(screen.queryByText("QUIZ FERDIG")).toBeNull();
     expect(screen.getByRole("heading", { level: 2, name: "Avbrutt etter 12 av 20" })).toBeTruthy();
     expect(screen.getByText("Uke 37 · 9 av 12 riktige · her er de 3 du svarte feil på, med riktig svar og kilde")).toBeTruthy();
   });

@@ -506,7 +506,7 @@ Tre vanlige stiler og én for fare. Høyde 40 px (48 px under øving), hjørner 
 
 ### Resultat
 
-- **Resultatsammendrag** (`result-summary`): overlinje («ØKT FERDIG», «QUIZ FERDIG»), tittel i `{typography.result-title}` eller `{typography.page-title}`, og en forklarende undertekst. Flashcards: et kort med to felt, «Kunne 19» og «Kunne ikke 5», med prosent i dempet grå. Ingen feiring. Skisser: [08](mockups/08-flashcard-ferdig.svg), [10](mockups/10-quiz-resultat.svg).
+- **Resultatsammendrag** (`result-summary`): overlinje («ØKT FERDIG», «QUIZ FERDIG», eller «ØKT AVBRUTT», «QUIZ AVBRUTT» når økten er avbrutt, endret i #379), tittel i `{typography.result-title}` eller `{typography.page-title}`, og en forklarende undertekst. Flashcards: et kort med to felt, «Kunne 19» og «Kunne ikke 5», med prosent i dempet grå. Ingen feiring. Skisser: [08](mockups/08-flashcard-ferdig.svg), [10](mockups/10-quiz-resultat.svg).
 - **Liste over feil** (`missed-list`): ett kort med en rad per kort eller spørsmål: nummer, spørsmål, kilde, og for quiz «✗ Ditt svar», «✓ Riktig svar» og en kort forklaring.
 - Knapper nederst: tilbakevalget som omrissknapp og «Øv igjen» / «Ta quizen igjen» som hovedknapp.
 

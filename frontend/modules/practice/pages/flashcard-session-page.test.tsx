@@ -645,11 +645,11 @@ describe("FlashcardSessionPage", () => {
   });
 
   describe("hele emnet (story 3.6)", () => {
-    it("FR-23, UX-DR14: kortene fra alle forelesningene, panelet viser «<emne> · hele emnet» med emneprikken, og kilden er fil og side", async () => {
+    it("FR-23, UX-DR14: kortene fra alle forelesningene, panelet viser «<emne>, hele emnet» med emneprikken, og kilden er fil og side", async () => {
       renderPage(undefined, { subjectId: "s1" });
       expect(await screen.findByText("/ 2")).toBeTruthy();
       await waitFor(() => expect(document.title).toBe("Flashcards – Markedsføring – Studiekamerat"));
-      const scope = screen.getByText("Markedsføring · hele emnet");
+      const scope = screen.getByText("Markedsføring, hele emnet");
       await waitFor(() => expect(scope.parentElement!.querySelector("[data-color-index='0']")).toBeTruthy());
       expect(front()).toBe("Merkevare");
       fireEvent.click(button("Snu kortet"));
@@ -671,7 +671,7 @@ describe("FlashcardSessionPage", () => {
         expect.objectContaining({ subject_id: "s1", lecture_id: null, kind: "flashcards", aborted: false, answered: 2 }),
       ]);
       expect(
-        screen.getByText("Markedsføring · hele emnet · kortene du ikke kunne, ble repetert til slutt i økten"),
+        screen.getByText("Markedsføring, hele emnet · kortene du ikke kunne, ble repetert til slutt i økten"),
       ).toBeTruthy();
       const back = screen.getByRole("link", { name: "Tilbake til emnet" });
       expect(back.getAttribute("href")).toBe("/emner/s1");

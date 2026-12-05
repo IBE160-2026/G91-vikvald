@@ -94,8 +94,8 @@ export function quizResultSubtitle({
 // each with a tinted 32 px icon box and the number in result-title on the
 // right. No celebration: the numbers stand as they are.
 //
-// kind="quiz" (mockup 10, story 4.3): the overline QUIZ FERDIG (also when
-// aborted), the title «11 av 15 riktige» or «Avbrutt etter 12 av 20» in
+// kind="quiz" (mockup 10, story 4.3): the overline QUIZ FERDIG (QUIZ AVBRUTT
+// when aborted), the title «11 av 15 riktige» or «Avbrutt etter 12 av 20» in
 // result-title, and the line from quizResultSubtitle. No fields: the list of
 // wrong answers below explains the rest.
 //
@@ -103,11 +103,21 @@ export function quizResultSubtitle({
 // freetextResultTitle in page-title, the lecture's name, and a card with three
 // fields «Riktig», «Delvis riktig» and «Feil» (side by side from sm, under each
 // other when narrow). No celebration and no share: she assessed herself.
+// The overline over the title: «ØKT FERDIG» or «QUIZ FERDIG», and
+// «ØKT AVBRUTT» or «QUIZ AVBRUTT» when she ended early (#171, #214).
+function Overline({ quiz = false, aborted }: { quiz?: boolean; aborted: boolean }) {
+  return (
+    <p className="text-overline text-ink-muted">
+      {quiz ? "QUIZ" : "ØKT"} {aborted ? "AVBRUTT" : "FERDIG"}
+    </p>
+  );
+}
+
 export function ResultSummary({ kind = "flashcards", total, counts, aborted, scopeName, titleRef }: Props) {
   if (kind === "freetext") {
     return (
       <div data-slot="result-summary" className="w-full">
-        <p className="text-overline text-ink-muted">ØKT FERDIG</p>
+        <Overline aborted={aborted} />
         <h2 ref={titleRef} tabIndex={-1} className="mt-2 text-page-title text-ink">
           {freetextResultTitle({ total, answered: counts.answered, aborted })}
         </h2>
@@ -123,7 +133,7 @@ export function ResultSummary({ kind = "flashcards", total, counts, aborted, sco
   if (kind === "quiz") {
     return (
       <div data-slot="result-summary" className="w-full">
-        <p className="text-overline text-ink-muted">QUIZ FERDIG</p>
+        <Overline quiz aborted={aborted} />
         <h2 ref={titleRef} tabIndex={-1} className="mt-2 text-result-title text-ink">
           {quizResultTitle({ total, answered: counts.answered, correct: counts.correct, aborted })}
         </h2>
@@ -138,7 +148,7 @@ export function ResultSummary({ kind = "flashcards", total, counts, aborted, sco
 
   return (
     <div data-slot="result-summary" className="w-full">
-      <p className="text-overline text-ink-muted">ØKT FERDIG</p>
+      <Overline aborted={aborted} />
       <h2 ref={titleRef} tabIndex={-1} className="mt-2 text-page-title text-ink">
         {resultTitle({ total, answered: counts.answered, aborted })}
       </h2>
