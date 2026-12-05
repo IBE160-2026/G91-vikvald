@@ -4,6 +4,8 @@ Laget 04.12.2026 av KI, til gjennomgang av Silje.
 
 **Status 04.12.2026:** Silje har gått gjennom gruppe 1 og 2. I gruppe 1 ble ett valg avvist og rettes (#357), og de andre ble godtatt. Gruppe 2 er lukket. Gruppe 3–6 er ikke gått gjennom.
 
+**Status 05.12.2026:** Silje har gått gjennom gruppe 3–6, og alle 212 er lukket. I gruppe 3 ble to tekster endret (PR #413): «ØKT AVBRUTT» og «QUIZ AVBRUTT», og komma i «hele emnet». Resten er godtatt. Kjente begrensninger: #252 (fritekst er ikke med i «Neste å øve på»), #269, #273 og #280. Gruppe 6 er godtatt etter KI sin oppsummering, fordi valgene er tekniske.
+
 De 212 issuene som var åpne med etiketten `kanttilfelle`, er ikke en liste over feil. Hvert issue er et valg KI tok under den autonome kjøringen, der planen ikke sa hva som skulle skje. KI skulle ta den enkleste trygge løsningen og legge valget fram for Silje.
 
 KI har lest tittelen og begynnelsen av valget i hvert issue, og hele teksten i de fleste i gruppe 1. Gruppe 2 er sjekket mot koden eller mot det nyere issuet. Gruppe 3–6 er altså sortert, ikke vurdert på nytt.
