@@ -4,6 +4,7 @@ Viktige valg med begrunnelse. Nyeste først.
 
 | Dato | Beslutning | Begrunnelse | Spor |
 |---|---|---|---|
+| 2026-12-05 | Jeg godtok alle de 37 valgene KI tok om utseende og plassering i gruppe 4. | Avvikene fra skissene kommer av smalere skjerm eller av at noe lastes, og ingen av dem har vært i veien når jeg har brukt appen. | #379 |
 | 2026-12-05 | Jeg leste de 37 tekstene KI hadde valgt selv i gruppe 3. Jeg godtok 33 og endret to: "AVBRUTT" når økten er avbrutt, og komma i "hele emnet". | "FERDIG" over "Avbrutt etter" sa imot seg selv, og de tre øktene skrev omfanget forskjellig. | #379, PR #413 |
 | 2026-12-04 | Jeg går gjennom valgene KI tok på egen hånd, gruppe for gruppe, og lukker dem med en kommentar. | 212 åpne issues så ut som kjente feil, men var valg som ventet på meg. | #379 |
 | 2026-12-04 | Emnefargene magenta, oker og blågrønn er godkjent. | Jeg så på dem i appen. | #80, `c3161a7` |
