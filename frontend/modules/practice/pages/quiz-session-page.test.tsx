@@ -273,7 +273,7 @@ describe("QuizSessionPage", () => {
     fireEvent.click(button("Neste spørsmål"));
     answer("A");
     fireEvent.click(button("Avslutt økt"));
-    expect(screen.getByText("QUIZ FERDIG")).toBeTruthy();
+    expect(screen.getByText("QUIZ AVBRUTT")).toBeTruthy();
     expect(screen.getByRole("heading", { level: 2, name: "Avbrutt etter 2 av 3" })).toBeTruthy();
     expect(
       screen.getByText("Uke 37: Merkevare · 1 av 2 riktige · her er den ene du svarte feil på, med riktig svar og kilde"),

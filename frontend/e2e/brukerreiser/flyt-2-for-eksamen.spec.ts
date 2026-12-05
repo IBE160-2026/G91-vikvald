@@ -275,7 +275,7 @@ test.describe("UJ-2 / flyt 2: Klara før eksamen", () => {
 
     await expect(page).toHaveURL(`/emner/${subjectId}/flashcards`);
     await expect(page).toHaveTitle("Flashcards – Markedsføring – Studiekamerat");
-    await expect(sessionPanel(page).getByText("Markedsføring · hele emnet")).toBeVisible();
+    await expect(sessionPanel(page).getByText("Markedsføring, hele emnet")).toBeVisible();
     await expect(sessionPanel(page).getByText("/ 15")).toBeVisible();
     await expectNoAxeViolations(page);
 

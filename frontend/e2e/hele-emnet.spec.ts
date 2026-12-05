@@ -154,7 +154,7 @@ test.describe("Øv på flashcards fra hele emnet (story 3.6)", () => {
     const saves = captureSaves(page);
     await page.goto(`/emner/${subjectId}/flashcards`);
     await expect(page).toHaveTitle("Flashcards – Markedsføring – Studiekamerat");
-    await expect(panel(page).getByText("Markedsføring · hele emnet")).toBeVisible();
+    await expect(panel(page).getByText("Markedsføring, hele emnet")).toBeVisible();
     await expect(panel(page).getByText("/ 5")).toBeVisible();
     await expectNoAxeViolations(page);
 
@@ -173,7 +173,7 @@ test.describe("Øv på flashcards fra hele emnet (story 3.6)", () => {
 
     await expect(page.getByRole("heading", { level: 2, name: "Du har gått gjennom alle 5 kortene" })).toBeFocused();
     // All «Kunne»: the line under the title is only the scope.
-    await expect(page.locator('[data-slot="result-summary"]').getByText("Markedsføring · hele emnet", { exact: true })).toBeVisible();
+    await expect(page.locator('[data-slot="result-summary"]').getByText("Markedsføring, hele emnet", { exact: true })).toBeVisible();
     await expect(page.getByRole("list", { name: "Hurtigtaster" })).toContainText("Esc tilbake til emnet");
     expect(saves).toHaveLength(1);
     expect(saves[0].postDataJSON()).toMatchObject({
