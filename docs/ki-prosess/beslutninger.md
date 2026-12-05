@@ -4,6 +4,10 @@ Viktige valg med begrunnelse. Nyeste først.
 
 | Dato | Beslutning | Begrunnelse | Spor |
 |---|---|---|---|
+| 2026-12-05 | Jeg godtok de 63 tekniske valgene i gruppe 6 etter å ha lest KI sin oppsummering. Grensene for tekst og bilder til Gemini og feilen ved utløpt innlogging er kjente begrensninger (#269, #273, #280). | Valgene endrer ikke det studenten ser, og jeg kan ikke vurdere dem teknisk selv. | #379 |
+| 2026-12-05 | Jeg godtok alle de 49 valgene KI tok om oppførsel, fokus og hurtigtaster i gruppe 5. At fritekst mangler i "Neste å øve på", godtok jeg som en kjent begrensning (#252). | Det skjer bare når en forelesning har fritekst og ikke kort eller quiz, og det var ikke verdt en endring så nær kodestoppen. | #379, #252 |
+| 2026-12-05 | Jeg godtok alle de 37 valgene KI tok om utseende og plassering i gruppe 4. | Avvikene fra skissene kommer av smalere skjerm eller av at noe lastes, og ingen av dem har vært i veien når jeg har brukt appen. | #379 |
+| 2026-12-05 | Jeg leste de 37 tekstene KI hadde valgt selv i gruppe 3. Jeg godtok 33 og endret to: "AVBRUTT" når økten er avbrutt, og komma i "hele emnet". | "FERDIG" over "Avbrutt etter" sa imot seg selv, og de tre øktene skrev omfanget forskjellig. | #379, PR #413 |
 | 2026-12-04 | Jeg går gjennom valgene KI tok på egen hånd, gruppe for gruppe, og lukker dem med en kommentar. | 212 åpne issues så ut som kjente feil, men var valg som ventet på meg. | #379 |
 | 2026-12-04 | Emnefargene magenta, oker og blågrønn er godkjent. | Jeg så på dem i appen. | #80, `c3161a7` |
 | 2026-12-04 | OpenStax brukes ikke videre. Stikkprøven bruker LibreTexts, og formeltesten en side jeg skriver selv. | OpenStax krever skriftlig tillatelse for bruk i språkmodeller. | #387, `0789ddd` |

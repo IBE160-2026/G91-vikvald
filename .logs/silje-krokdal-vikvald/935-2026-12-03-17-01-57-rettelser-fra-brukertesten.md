@@ -66,3 +66,23 @@ Rette #382 og finne årsaken til de ustabile testene (#396) mens Silje skriver n
 - Nullstill Siljes app på port 3000 når segmenteringsnotatet er lagt inn, så den får de nye notatene. Spør Silje rett før (#13).
 - Rett #384 bare hvis det blir tid.
 - Skjul verdiene i databasefeil i loggen hvis det blir tid (#404).
+
+## 2026-12-05 kl. 17:26 — Silje Krokdal Vikvald
+
+### Oppgave
+Gå gjennom resten av kanttilfellene (#379), gruppe 3–6, med Silje.
+
+### Plan
+- KI lager en kort oversikt per gruppe. Silje godtar eller ber om endringer.
+- Endringer gjøres på egen branch med PR, og godtatte valg lukkes med en kommentar som sier hva Silje faktisk har gjort.
+
+### Resultat
+- **Gruppe 3, tekster (37):** to endret i PR #413 (flettet): «ØKT AVBRUTT» og «QUIZ AVBRUTT» når økten er avbrutt, og «Markedsføring, hele emnet» med komma også i flashcards. 1119 enhetstester og 46 berørte Playwright-tester mot demokopi var grønne. Silje prøvde det i appen. 33 tekster godtatt.
+- **Gruppe 4, utseende (37):** alle godtatt.
+- **Gruppe 5, oppførsel (49):** alle godtatt. #252 (fritekst er ikke med i «Neste å øve på») er en kjent begrensning.
+- **Gruppe 6, tekniske valg (63):** godtatt etter KI sin oppsummering, med kommentaren «Silje har lest KI sin oppsummering … Det er et teknisk valg.». #269, #273 og #280 er kjente begrensninger.
+- Alle 212 kanttilfeller er lukket. Sorteringslista og KI-sporet er oppdatert.
+- I går skrev KI at to issues lå utenfor gruppene. Det stemte ikke.
+
+### Åpne punkter
+- Stikkprøven (#299): bruk 25 kort og 10 spørsmål som i testplanen, ikke standardverdiene 50 og 20 i skriptet.
