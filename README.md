@@ -26,10 +26,22 @@ Bare port 3000 er åpen ut av Docker.
 
 | Program | Versjon | Trengs til |
 | --- | --- | --- |
+| Git | Hvilken som helst nyere versjon | Å hente koden |
 | Docker med Docker Compose | Docker Desktop 4 eller nyere (Compose v2) | Å starte appen |
 | Node.js | 22 (se `.nvmrc`) | Frontend-testene og utviklingsmodus |
 | Python | 3.12 | Backend-testene og utviklingsmodus |
 | [uv](https://docs.astral.sh/uv/) | 0.12 eller nyere | Installerer Python-pakkene fra `backend/uv.lock` |
+
+## Hent koden
+
+Hent en kopi av repoet og gå inn i mappa:
+
+```bash
+git clone https://github.com/IBE160-2026/G91-vikvald.git
+cd G91-vikvald
+```
+
+Har du allerede en kopi, henter du de siste endringene med `git pull`.
 
 ## Start appen
 
