@@ -138,5 +138,8 @@ Legge inn Siljes notat om segmentering i stedet for plassholderen (#13), ta Open
 
 - PR #424 er flettet. #376 er lukket: Silje har bare skrivetilgang, fordi repoet eies av emneorganisasjonen, og valgte å la det være. Raden står i `beslutninger.md`.
 
+- **Tastatur (#295):** Silje gikk gjennom hele kjerneflyten med bare tastatur i Chrome 158.0.8127.91, med en ny konto slik at vilkårsdialogen kom. Alle seks stegene er bestått.
+- **200 % zoom (#296):** bestått i samme nettleser. Flashcardøkta krever mye rulling opp og ned, og det er ført som kjent begrensning i #377.
+
 ### Åpne punkter
-- Tastatur (#295) og 200 % zoom (#296) gjøres av Silje.
+- README fra en ny kopi (#290), mandag 07.12.

@@ -104,7 +104,7 @@ Resultatkolonnen fylles ut i story 6.6 (den avsluttende kontrollen) og når rapp
 | SK-9 | Universell utforming kontrolleres automatisk på alle sider (NFR-13) | Automatisk: axe i Playwright-testene, blant annet brukerreisene, og `frontend/e2e/universell-utforming.spec.ts` på alle sidene og tilstandene story 6.6 lister | Bestått 2026-11-23 (KI, autonom kjøring): ingen axe-brudd på sidene og tilstandene story 6.6 lister, i 1280 og 768 px, heller ikke med eksempelemnet. Jobbstatus, feilet generering og avviste opplastinger er sjekket med axe i brukerreisetestene (`e2e/brukerreiser/`). Se «Resultater fra den avsluttende kontrollen» |
 | SK-10 | Huskeregelen stemmer med forbokstavene (FR-44, FR-45) | Automatisk: testene for FR-43, FR-44 og FR-45 i `backend/tests/test_models.py` (genererte modellkort med feil huskeregel forkastes). Huskeregelen studenten skriver selv (FR-46), sjekkes bare for tomt felt (AR-4) | |
 | SK-11 | Appen starter etter README fra en ren kopi, uten nøkler eller kontoer (NFR-1, NFR-2) | Manuelt: se «SK-11: ren kopi» under | |
-| SK-12 | Hele kjerneflyten med bare tastatur (NFR-8, NFR-13) | Manuelt i story 6.6, av Silje ([#295](https://github.com/IBE160-2026/G91-vikvald/issues/295)). Se «SK-12: bare tastatur» under | |
+| SK-12 | Hele kjerneflyten med bare tastatur (NFR-8, NFR-13) | Manuelt i story 6.6, av Silje ([#295](https://github.com/IBE160-2026/G91-vikvald/issues/295)). Se «SK-12: bare tastatur» under | Bestått 06.12.2026, se under |
 | SK-13 | Under 5 % faglige feil i 50 flashcards fra Gemini | Manuelt i story 6.6, av Silje mot læreboka. Resultat som CSV i `docs/kvalitet/`, se [`docs/kvalitet/README.md`](kvalitet/README.md) ([#299](https://github.com/IBE160-2026/G91-vikvald/issues/299)) | |
 | SK-14 | Minst 95 % av kortene viser til riktig side | Manuelt i story 6.6, samme stikkprøve som SK-13, se [`docs/kvalitet/README.md`](kvalitet/README.md) ([#299](https://github.com/IBE160-2026/G91-vikvald/issues/299)) | |
 | SK-15 | 20 quizspørsmål: ett riktig alternativ, det riktige er det lengste i høyst 35 % (FR-31) | Manuelt i story 6.6, av Silje, se [`docs/kvalitet/README.md`](kvalitet/README.md) ([#299](https://github.com/IBE160-2026/G91-vikvald/issues/299)) | |
@@ -184,7 +184,7 @@ Kontrolleres for hånd av Silje ([#296](https://github.com/IBE160-2026/G91-vikva
 
 | Dato | Nettleser og versjon | Hvem | Resultat | Funn (issue) |
 | --- | --- | --- | --- | --- |
-| | | | | |
+| 2026-12-06 | Chrome 158.0.8127.91 | Silje | Bestått. Kjerneflyten virker ved 200 % | Flashcardøkta krever mye rulling opp og ned for å lese kortet og svare. Det er mer slitsomt, men tillatt etter WCAG 1.4.10 |
 
 ### NFR-15: nettlesere
 
@@ -206,9 +206,9 @@ Kontrolleres for hånd av Silje ([#295](https://github.com/IBE160-2026/G91-vikva
 
 | Dato | Nettleser og versjon | Hvem | Steg | Resultat | Funn (issue) |
 | --- | --- | --- | --- | --- | --- |
-| | | | Logg inn | | |
-| | | | Nytt emne og forelesning | | |
-| | | | Last opp PDF og godta vilkår | | |
-| | | | Lag og øv på flashcards | | |
-| | | | Lag og ta quiz | | |
-| | | | Logg ut | | |
+| 2026-12-06 | Chrome 158.0.8127.91 | Silje | Logg inn | Bestått | – |
+| 2026-12-06 | Chrome 158.0.8127.91 | Silje | Nytt emne og forelesning | Bestått | – |
+| 2026-12-06 | Chrome 158.0.8127.91 | Silje | Last opp PDF og godta vilkår | Bestått | – |
+| 2026-12-06 | Chrome 158.0.8127.91 | Silje | Lag og øv på flashcards | Bestått | – |
+| 2026-12-06 | Chrome 158.0.8127.91 | Silje | Lag og ta quiz | Bestått | – |
+| 2026-12-06 | Chrome 158.0.8127.91 | Silje | Logg ut | Bestått | – |
