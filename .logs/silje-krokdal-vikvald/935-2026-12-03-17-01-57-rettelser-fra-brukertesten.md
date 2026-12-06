@@ -136,6 +136,7 @@ Legge inn Siljes notat om segmentering i stedet for plassholderen (#13), ta Open
 - Etter Siljes ja: PR #422 (#404) og #423 er flettet. Ti gamle issues og #348 er lukket med begrunnelse. Formeltesten er kuttet (#300, #278, #9) og ført som kuttet i testplanen og `docs/kvalitet/README.md`.
 - #376 (krev grønne tester): Silje ba KI gjøre det, men tillatelsessystemet stoppet endringen av innstillingene på GitHub. KI prøvde ikke på nytt.
 
+- PR #424 er flettet. #376 er lukket: Silje har bare skrivetilgang, fordi repoet eies av emneorganisasjonen, og valgte å la det være. Raden står i `beslutninger.md`.
+
 ### Åpne punkter
 - Tastatur (#295) og 200 % zoom (#296) gjøres av Silje.
-- Slå på kravet om grønne tester på `main` i innstillingene på GitHub (#376).
