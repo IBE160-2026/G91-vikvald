@@ -97,7 +97,7 @@ Kort laget fra en side med formler som Silje har skrevet selv. Henger sammen med
 
 | Dato | Side | Antall kort | Formlene riktige? | Formelmerket vises? | Kommentar |
 | --- | --- | --- | --- | --- | --- |
-| | 1 | | | | |
+| – | – | – | – | – | Kuttet 06.12.2026, se [`beslutninger.md`](../ki-prosess/beslutninger.md) |
 
 ### SK-17: overskriftene i notatene
 

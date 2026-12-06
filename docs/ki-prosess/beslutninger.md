@@ -4,6 +4,8 @@ Viktige valg med begrunnelse. Nyeste først.
 
 | Dato | Beslutning | Begrunnelse | Spor |
 |---|---|---|---|
+| 2026-12-06 | Jeg kuttet formeltesten (SK-16) og fører den som ikke testet i rapporten. | Den var ikke med i tidsplanen, og stikkprøven og rapporten er viktigere før fristen. Regelen for sider med formler er målt med PyMuPDF, men ikke prøvd med Gemini i appen. | #300, #278, #9 |
+| 2026-12-06 | Jeg lukket ti gamle issues fra planleggingen og ett som kjent begrensning, etter KI sin oversikt med begrunnelse for hvert. | De var gjort, ikke lenger aktuelle, eller gjaldt arbeid etter kodestoppen. | #3, #5, #10, #14, #18, #24, #30, #32, #76, #276, #348 |
 | 2026-12-06 | Jeg lukket gjennomgangene av epic 2–9. Punktet om å forstå PR-ene godt nok tar jeg når jeg skriver rapporten. | Jeg har testet hele appen selv og gått gjennom alle de 212 kanttilfellene. | #133, #196, #232, #266, #311, #328, #351, #367, #377 |
 | 2026-12-06 | Tre av funnene mine blir kjente begrensninger: demomodellen kjenner bare igjen «er»-definisjoner, fritekst kan besvares med én bokstav, og semesterlinja viser ikke hele semesteret. | Kodestoppen er 07.12.2026, og ingen av dem hindrer kjerneflyten. | #391, #384, #371 |
 | 2026-12-06 | Jeg skrev notatet om segmentering selv, med kapittel 5.1 og 5.2 i LibreTexts som kilde. KI foreslo å gjøre fordelene om til en liste, legge til to overskrifter og rette fire språkfeil, og jeg godtok forslaget. | Med teksten slik den var, laget demomodellen bare fire kort, og to av dem var feil. Innholdet er det samme. | #13, `50d2029`, `0ee1b28` |
