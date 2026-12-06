@@ -78,7 +78,7 @@ Godt å vite:
 
   En ny oppstart lager aldri en ekstra testbruker. Feiler fyllingen, slettes testbrukeren igjen, appen starter likevel, og neste oppstart prøver på nytt.
 - **Hvem har skrevet notatene.** Silje har skrevet alle tre notatene: om markedsmiksen, segmentering og AIDA-modellen. KI har tilpasset setningene til demomodellen. I notatet om markedsmiksen rettet KI også to oversettelsesfeil, og i notatet om AIDA foreslo KI to tydeligere definisjoner. I notatet om segmentering gjorde KI fordelene om til en liste, la til to overskrifter og rettet fire språkfeil. Silje har godkjent tekstene.
-- **Kilde og lisens.** Notatene bygger på *Principles of Marketing* (LibreTexts): `markedsmiksen` på kapittel 1.1, `segmentering` på kapittel 5.1 og 5.2, og `aida` på kapittel 11.5. De deles under CC BY-NC-SA 3.0, som kilden. Tekstene er oversatt, forkortet og endret, og hvert notat krediterer boka nederst (se `backend/app/seed/notater/LISENS.md`). Ingen lærebøker ligger i repoet. Vil du prøve appen med Gemini, bruk egne notater eller materiale som er tillatt i språkmodeller.
+- **Kilde og lisens.** Notatene bygger på *Principles of Marketing* (LibreTexts), som ikke oppgir forfatter og er satt sammen fra boka med samme navn fra University of Minnesota Libraries: `markedsmiksen` på kapittel 1.1, `segmentering` på kapittel 5.1 og 5.2, og `aida` på kapittel 11.5. De deles under CC BY-NC-SA 3.0, som kilden. Tekstene er oversatt, forkortet og endret, og hvert notat krediterer boka nederst (se `backend/app/seed/notater/LISENS.md`). Ingen lærebøker ligger i repoet. Vil du prøve appen med Gemini, bruk egne notater eller materiale som er tillatt i språkmodeller.
 - **Endre et notat.** PDF-ene lages fra kildeteksten (`*.md`) med denne kommandoen:
 
   ```bash

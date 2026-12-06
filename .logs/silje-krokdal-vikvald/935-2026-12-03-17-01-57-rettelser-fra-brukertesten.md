@@ -122,5 +122,8 @@ Legge inn Siljes notat om segmentering i stedet for plassholderen (#13), ta Open
 - Tester: 217 Playwright-tester grønne mot en ny kopi. På GitHub feilet først en README-test som krevde «CC BY-NC-SA 4.0». KI hadde sagt at alle lokale feil kom fra `.env`, men den ene var KI sin egen. Rettet, og alle testene ble grønne. Fem Vertex-tester feiler bare lokalt, på grunn av Siljes `.env`.
 - Siljes app på port 3000 er nullstilt etter Siljes ja og bygd fra main (`1f5f79e`). Eksempelemnet har Markedsmiksen, Segmentering og AIDA-modellen. Demokopien `sk-fiks` er tatt ned.
 
+- Korrigeringen om de lokale testfeilene er ført i `korrigeringer.md` etter Siljes ja.
+- **Kreditering (`5a770f0`):** LibreTexts oppgir forfatteren som «Anonymous». Boka er satt sammen av LibreTexts fra *Principles of Marketing* fra University of Minnesota Libraries. Silje godkjente teksten, som står i `LISENS.md` og README.
+
 ### Åpne punkter
-- Forfatterne av *Principles of Marketing* er ikke lagt inn i krediteringen (#13). Avklar med Silje om det trengs.
+Ingen.

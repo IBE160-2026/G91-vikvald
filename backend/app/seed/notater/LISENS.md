@@ -8,7 +8,7 @@ Silje har skrevet alle tre notatene: om markedsmiksen, segmentering og AIDA-mode
 
 ## Kilde og kreditering
 
-Notatene bygger på *Principles of Marketing* (LibreTexts): `markedsmiksen` på kapittel 1.1, `segmentering` på kapittel 5.1 og 5.2, og `aida` på kapittel 11.5. Tekstene er oversatt, forkortet og endret. Ingen PDF fra boka ligger i repoet.
+Notatene bygger på *Principles of Marketing* (LibreTexts), <https://biz.libretexts.org/Bookshelves/Marketing/Principles_of_Marketing_(LibreTexts)>: `markedsmiksen` på kapittel 1.1, `segmentering` på kapittel 5.1 og 5.2, og `aida` på kapittel 11.5. Boka oppgir ingen forfatter. LibreTexts har satt den sammen fra *Principles of Marketing* utgitt av University of Minnesota Libraries, <https://open.lib.umn.edu/principlesmarketing/>. Tekstene er oversatt, forkortet og endret. Ingen PDF fra boka ligger i repoet.
 
 ## Lisens
 
