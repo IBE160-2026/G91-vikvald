@@ -127,7 +127,8 @@ Legge inn Siljes notat om segmentering i stedet for plassholderen (#13), ta Open
 
 - #13 er lukket.
 - **Safari (#298, PR #419):** Silje gikk gjennom kjerneflyten i Safari 26.6.2 (21624.5.1.11.3). Ingenting var annerledes enn i Chrome. Raden står i testplanen, og #298 er lukket.
-- KI har laget et forslag om å lukke de åtte epic-gjennomgangene (#133–#367) med én kommentar. Silje har ikke svart ennå.
+- **Epic-gjennomgangene:** Silje godkjente å lukke alle åtte (#133–#367) med én kommentar. Punktet om å forstå PR-ene tas i rapporten (#377).
+- **Kjente begrensninger:** #391, #384 og #371 er lukket som kjente begrensninger. De er notert i #377 sammen med de fra før, så de kommer med i rapporten. To rader i `beslutninger.md`, godkjent av Silje.
 
 ### Åpne punkter
-- Silje avgjør om epic-gjennomgangene lukkes, og om #391, #384 og #371 føres som kjente begrensninger.
+- Tastatur (#295) og 200 % zoom (#296) gjøres av Silje.
