@@ -130,5 +130,9 @@ Legge inn Siljes notat om segmentering i stedet for plassholderen (#13), ta Open
 - **Epic-gjennomgangene:** Silje godkjente å lukke alle åtte (#133–#367) med én kommentar. Punktet om å forstå PR-ene tas i rapporten (#377).
 - **Kjente begrensninger:** #391, #384 og #371 er lukket som kjente begrensninger. De er notert i #377 sammen med de fra før, så de kommer med i rapporten. To rader i `beslutninger.md`, godkjent av Silje.
 
+- **#404 (PR #422, ikke flettet):** mens Silje var borte, laget KI rettelsen `hide_parameters=True` med to tester. Testene feiler uten rettelsen. 1064 backend-tester er grønne lokalt, og testene på GitHub er grønne. PR-en venter på Siljes ja.
+- KI gikk gjennom de 24 åpne issuene og laget en oversikt med forslag. Ingenting er lukket uten Siljes ja.
+
 ### Åpne punkter
 - Tastatur (#295) og 200 % zoom (#296) gjøres av Silje.
+- Silje avgjør om PR #422 (#404) flettes før kodestoppen 07.12.
