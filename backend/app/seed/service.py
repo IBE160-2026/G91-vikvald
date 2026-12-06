@@ -61,7 +61,7 @@ class SampleLecture:
 # In date order. The first one gets the two practice sessions.
 LECTURES = (
     SampleLecture("Markedsmiksen", 21, "markedsmiksen.pdf"),
-    SampleLecture("Segmentering og målgrupper", 14, "segmentering.pdf"),
+    SampleLecture("Segmentering", 14, "segmentering.pdf"),
     SampleLecture("AIDA-modellen", 7, "aida.pdf", skip_kinds=frozenset()),
 )
 # The practice sessions on the first lecture: kind and how long they took.

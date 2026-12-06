@@ -4,6 +4,8 @@ Viktige valg med begrunnelse. Nyeste først.
 
 | Dato | Beslutning | Begrunnelse | Spor |
 |---|---|---|---|
+| 2026-12-06 | Jeg skrev notatet om segmentering selv, med kapittel 5.1 og 5.2 i LibreTexts som kilde. KI foreslo å gjøre fordelene om til en liste, legge til to overskrifter og rette fire språkfeil, og jeg godtok forslaget. | Med teksten slik den var, laget demomodellen bare fire kort, og to av dem var feil. Innholdet er det samme. | #13, `50d2029`, `0ee1b28` |
+| 2026-12-06 | Forelesningen heter «Segmentering», ikke «Segmentering og målgrupper». | Notatet handler ikke om målgrupper. | #13, `50d2029` |
 | 2026-12-05 | Jeg godtok de 63 tekniske valgene i gruppe 6 etter å ha lest KI sin oppsummering. Grensene for tekst og bilder til Gemini og feilen ved utløpt innlogging er kjente begrensninger (#269, #273, #280). | Valgene endrer ikke det studenten ser, og jeg kan ikke vurdere dem teknisk selv. | #379 |
 | 2026-12-05 | Jeg godtok alle de 49 valgene KI tok om oppførsel, fokus og hurtigtaster i gruppe 5. At fritekst mangler i "Neste å øve på", godtok jeg som en kjent begrensning (#252). | Det skjer bare når en forelesning har fritekst og ikke kort eller quiz, og det var ikke verdt en endring så nær kodestoppen. | #379, #252 |
 | 2026-12-05 | Jeg godtok alle de 37 valgene KI tok om utseende og plassering i gruppe 4. | Avvikene fra skissene kommer av smalere skjerm eller av at noe lastes, og ingen av dem har vært i veien når jeg har brukt appen. | #379 |

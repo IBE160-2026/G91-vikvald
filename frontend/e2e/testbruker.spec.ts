@@ -12,12 +12,12 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const EMAIL = "test@studiekamerat.no";
 const PASSWORD = "studiekamerat";
-const LECTURES = ["Markedsmiksen", "Segmentering og målgrupper", "AIDA-modellen"];
+const LECTURES = ["Markedsmiksen", "Segmentering", "AIDA-modellen"];
 // Five definition sentences per note give five cards and five quiz questions per lecture.
 const CARDS = 16;
 const QUESTIONS = 16;
 // One model card per lecture (story 7.1, FEATURE_MNEMONICS on by default):
-// AIDA, the four segmentation bases and the four P's. The subject card counts
+// AIDA, the benefits of segmentation and the four P's. The subject card counts
 // them as «kort», and so do «Øv på hele emnet» and the session from story 7.2 (FR-56).
 const MODEL_CARDS = 3;
 
