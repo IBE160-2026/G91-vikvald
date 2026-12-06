@@ -125,5 +125,9 @@ Legge inn Siljes notat om segmentering i stedet for plassholderen (#13), ta Open
 - Korrigeringen om de lokale testfeilene er ført i `korrigeringer.md` etter Siljes ja.
 - **Kreditering (`5a770f0`):** LibreTexts oppgir forfatteren som «Anonymous». Boka er satt sammen av LibreTexts fra *Principles of Marketing* fra University of Minnesota Libraries. Silje godkjente teksten, som står i `LISENS.md` og README.
 
+- #13 er lukket.
+- **Safari (#298, PR #419):** Silje gikk gjennom kjerneflyten i Safari 26.6.2 (21624.5.1.11.3). Ingenting var annerledes enn i Chrome. Raden står i testplanen, og #298 er lukket.
+- KI har laget et forslag om å lukke de åtte epic-gjennomgangene (#133–#367) med én kommentar. Silje har ikke svart ennå.
+
 ### Åpne punkter
-Ingen.
+- Silje avgjør om epic-gjennomgangene lukkes, og om #391, #384 og #371 føres som kjente begrensninger.
