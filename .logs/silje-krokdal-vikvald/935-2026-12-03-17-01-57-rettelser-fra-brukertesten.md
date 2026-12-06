@@ -144,5 +144,9 @@ Legge inn Siljes notat om segmentering i stedet for plassholderen (#13), ta Open
 - **README (PR #427, flettet):** nytt avsnitt «Hent koden» med `git clone`, og Git i tabellen over programmer. Silje godkjente det.
 - Sjekklisten for README-testen ligger som kommentar på #290. Silje kloner til `~/readme-test`, slik at testkopien ikke bruker databasen til appen hennes.
 
+- **Stikkprøven (#299):** sjekkliste for tirsdag ligger som kommentar på #299. Gemini er slått på i Siljes app (`gemini-3.5-flash`, `low`). Testplanen og `docs/kvalitet/README.md` sier nå 25 flashcards og 10 quizspørsmål, som i beslutningen 02.12. Loggen fra 05.12 sa feilaktig at 25 og 10 sto i testplanen.
+- **Rapporten (#377, PR #429):** `docs/rapport-grunnlag.md` med tall og eksempler fra KI-sporet, ordnet etter kapitlene i malen. Silje vil ha den i repoet.
+
 ### Åpne punkter
 - README fra en ny kopi (#290), mandag 07.12.
+- Stikkprøven (#299), repetisjonsøkta (#378) og modellvalget (#4), tirsdag 08.12.

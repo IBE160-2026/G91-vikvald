@@ -10,10 +10,12 @@ Demomodellen er ikke med her. Den lager enkelt, mekanisk innhold som bare viser 
 
 ## Framgangsmåte
 
+**Størrelsen på stikkprøven.** SK-13 og SK-15 sier 50 flashcards og 20 quizspørsmål. Stikkprøven er redusert til 25 flashcards og 10 quizspørsmål på grunn av tiden fram til fristen (beslutningen 2026-12-02 i [`beslutninger.md`](../ki-prosess/beslutninger.md)). Den kan utvides til 50 og 20 hvis det blir tid, men det avgjøres før tallene regnes ut. Utvides den, telles alle vurderte kort og spørsmål med.
+
 1. **Slå på Gemini.** Følg «Bruk Gemini (Vertex AI)» i [README](../../README.md#bruk-gemini-vertex-ai). Noter modellen (`VERTEX_MODEL`) og tenkenivået (`VERTEX_THINKING`) i tabellen under.
 2. **Last opp notatene lokalt.** Lag emnet «Markedsføring» i appen med eksempelnotatene og sider fra *Principles of Marketing* (LibreTexts). PDF-en av boka legges ikke i repoet.
 3. **Lag innholdet.** Lag flashcards med «Vanlig» (inntil 20) og quiz for hver forelesning. Ta tiden fra du trykker «Lag flashcards» til kortene er ferdige for minst én forelesning (NFR-17).
-4. **Eksporter stikkprøven** med kommandoen under. Skriptet trekker 50 flashcards og 20 quizspørsmål fra emnet, med kilde, og skriver en CSV der vurderingen er tom.
+4. **Eksporter stikkprøven** med kommandoen under. Skriptet trekker 25 flashcards og 10 quizspørsmål fra emnet, med kilde, og skriver en CSV der vurderingen er tom.
 5. **Vurder hver rad mot læreboka** (se «Slik fylles vurderingen ut»). Bruk ikke KI til dette.
 6. **Regn ut tallene** med `summary` og før dem i tabellene under.
 7. **SK-17:** tell overskriftene i notatene, og hvor mange av dem som har minst ett kort. Før tallene i tabellen.
@@ -27,7 +29,7 @@ Appen må kjøre (`docker compose up`). Kommandoene kjøres i `backend/`. Skript
 ```bash
 cd backend
 SK_PASSWORD='<passordet ditt>' uv run python -m scripts.export_quality_sample export \
-  --email <e-posten din> --subject "Markedsføring" --flashcards 50 --quiz 20 \
+  --email <e-posten din> --subject "Markedsføring" --flashcards 25 --quiz 10 \
   --out ../docs/kvalitet/stikkprove-markedsforing.csv
 ```
 
@@ -82,14 +84,14 @@ Modellen velges ut fra stikkprøven ([#4](https://github.com/IBE160-2026/G91-vik
 
 CSV-fil: *(lenke når den er lagt inn)*
 
-Fant skriptet færre enn 50 flashcards eller 20 quizspørsmål, skriv hvor mange stikkprøven faktisk har (for eksempel «38 av 50 flashcards»), og regn andelene ut fra det.
+Fant skriptet færre enn 25 flashcards eller 10 quizspørsmål, skriv hvor mange stikkprøven faktisk har (for eksempel «20 av 25 flashcards»), og regn andelene ut fra det.
 
 | Krav | Mål | Resultat | Nådd? | Hva ble gjort hvis ikke |
 | --- | --- | --- | --- | --- |
-| SK-13 faglige feil i 50 flashcards | under 5 % | | | |
+| SK-13 faglige feil i 25 flashcards | under 5 % | | | |
 | SK-14 flashcards med riktig kilde | minst 95 % | | | |
-| SK-15 quizspørsmål med nøyaktig ett riktig alternativ | alle 20 | | | |
-| SK-15 riktig svar er det lengste | høyst 35 % | | | |
+| SK-15 quizspørsmål med nøyaktig ett riktig alternativ | alle 10 | | | |
+| SK-15 riktig svar er det lengste | høyst 35 % (høyst 3 av 10) | | | |
 
 ### SK-16: formler
 
