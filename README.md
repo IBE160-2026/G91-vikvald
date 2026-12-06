@@ -62,7 +62,7 @@ Første gang appen starter med tom database, lager backenden en ferdig testbruke
 - E-post: `test@studiekamerat.no`
 - Passord: `studiekamerat`
 
-Testbrukeren har godtatt vilkårene og har emnet «Markedsføring» med eksamen tre uker etter den dagen databasen ble fylt. Emnet har tre forelesninger fra de siste ukene (Markedsmiksen, Segmentering og målgrupper, AIDA-modellen), med ett kort PDF-notat hver, ferdige flashcards og quiz, et sammendrag av «AIDA-modellen» når `FEATURE_SUMMARY` er på, og to lagrede økter på den første forelesningen. Oversikten viser derfor både øvde og ikke øvde forelesninger, og du kan øve med en gang.
+Testbrukeren har godtatt vilkårene og har emnet «Markedsføring» med eksamen tre uker etter den dagen databasen ble fylt. Emnet har tre forelesninger fra de siste ukene (Markedsmiksen, Segmentering, AIDA-modellen), med ett kort PDF-notat hver, ferdige flashcards og quiz, et sammendrag av «AIDA-modellen» når `FEATURE_SUMMARY` er på, og to lagrede økter på den første forelesningen. Oversikten viser derfor både øvde og ikke øvde forelesninger, og du kan øve med en gang.
 
 Innholdet er laget av demomodellen. Demoinnholdet er enkelt og mekanisk: det viser at funksjonene virker, ikke hvor godt en ekte språkmodell er.
 
@@ -77,8 +77,8 @@ Godt å vite:
   ```
 
   En ny oppstart lager aldri en ekstra testbruker. Feiler fyllingen, slettes testbrukeren igjen, appen starter likevel, og neste oppstart prøver på nytt.
-- **Hvem har skrevet notatene.** Silje har skrevet notatene om markedsmiksen og AIDA-modellen. KI har tilpasset setningene til demomodellen. I notatet om markedsmiksen rettet KI også to oversettelsesfeil, og i notatet om AIDA foreslo KI to tydeligere definisjoner. Silje har godkjent tekstene. Notatet om segmentering er en plassholder laget av KI, merket «PLASSHOLDER – skrives av Silje», og byttes ut (issue #13).
-- **Kilde og lisens.** `markedsmiksen` og `aida` bygger på *Principles of Marketing* (LibreTexts), kapittel 1.1 og 11.5, og deles under CC BY-NC-SA 3.0, som kilden. Tekstene er oversatt, forkortet og endret. Plassholderen `segmentering` bygger på OpenStax *Principles of Marketing*, som lastes ned gratis fra <https://openstax.org/details/books/principles-marketing>. Plassholderen krediterer boka nederst, sier at teksten er endret, og deles under CC BY-NC-SA 4.0, som boka (se `backend/app/seed/notater/LISENS.md`). Ingen lærebøker ligger i repoet. Vil du prøve appen med Gemini, bruk egne notater eller materiale som er tillatt i språkmodeller.
+- **Hvem har skrevet notatene.** Silje har skrevet alle tre notatene: om markedsmiksen, segmentering og AIDA-modellen. KI har tilpasset setningene til demomodellen. I notatet om markedsmiksen rettet KI også to oversettelsesfeil, og i notatet om AIDA foreslo KI to tydeligere definisjoner. I notatet om segmentering gjorde KI fordelene om til en liste, la til to overskrifter og rettet fire språkfeil. Silje har godkjent tekstene.
+- **Kilde og lisens.** Notatene bygger på *Principles of Marketing* (LibreTexts): `markedsmiksen` på kapittel 1.1, `segmentering` på kapittel 5.1 og 5.2, og `aida` på kapittel 11.5. De deles under CC BY-NC-SA 3.0, som kilden. Tekstene er oversatt, forkortet og endret, og hvert notat krediterer boka nederst (se `backend/app/seed/notater/LISENS.md`). Ingen lærebøker ligger i repoet. Vil du prøve appen med Gemini, bruk egne notater eller materiale som er tillatt i språkmodeller.
 - **Endre et notat.** PDF-ene lages fra kildeteksten (`*.md`) med denne kommandoen:
 
   ```bash
@@ -87,12 +87,12 @@ Godt å vite:
   ```
 
   En test sjekker at teksten i PDF-ene er den samme som i kildeteksten. Et notat som erstatter et av dem, må følge disse reglene, ellers lager demomodellen feil kort eller testene blir røde:
-  - Første linje er «PLASSHOLDER – skrives av Silje» så lenge notatet er en plassholder. Når Siljes egen tekst erstatter det, fjernes linja, og testen `test_nfr3_note_is_marked_placeholder` oppdateres.
   - Minst fire definisjonssetninger med «er» (for eksempel «Prisen er summen kunden betaler.»), og «er» ingen andre steder i teksten.
-  - Minst én punktliste med tre eller flere linjer som begynner med «• ».
+  - Hver setning slutter med punktum.
+  - Minst én punktliste med tre eller flere linjer som begynner med «• ». Hvert punkt må få plass på én linje i PDF-en, ellers ser ikke demomodellen lista.
   - Hver side i notatet får plass på én PDF-side. En linje med bare `---` begynner en ny side. `aida.md` er delt over minst fem sider, slik at seed kan lage et sammendrag av den (story 9.1); de andre notatene har én side.
   - Krediteringen (`# Kilde`) står nederst.
-  - `EXPECTED_FRONTS` i `backend/tests/test_seed.py` og `CARDS`/`QUESTIONS` i `frontend/e2e/testbruker.spec.ts` oppdateres til de nye kortene.
+  - `EXPECTED_FRONTS` og `EXPECTED_MODEL_CARDS` i `backend/tests/test_seed.py` og `CARDS`/`QUESTIONS` i `frontend/e2e/testbruker.spec.ts` oppdateres til de nye kortene.
 - **Datoene settes én gang**, når databasen fylles. Etter `docker compose down -v` og en ny oppstart får emnet nye datoer.
 - **Feil i fyllingen** står som linja `Seed failed: <feiltype>` i backendloggen. Den ser du slik:
 
@@ -298,7 +298,7 @@ Hver test har krav-ID-en den dekker i navnet, for eksempel `test_nfr1_health_sva
 
 Backend-testene (pytest) og frontend-testene (Vitest) kjører automatisk i GitHub Actions ved hver pull request mot `main`, se [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Sjekken vises som «CI / tests» i pull requesten. Feiler en test, blir pull requesten merket som feilet.
 
-Playwright kjøres ikke automatisk, fordi den trenger hele appen i Docker. Den kjøres lokalt med kommandoen i tabellen over.
+Playwright kjøres ikke automatisk, fordi den trenger hele appen i Docker. Den kjøres lokalt som vist under «Ende-til-ende» over.
 
 ## Innstillinger
 
@@ -334,6 +334,6 @@ Alle innstillingene har standardverdier, så `.env` er valgfri. Vil du endre noe
 
 Koden er lisensiert under **GNU Affero General Public License versjon 3 (AGPL-3.0)**, se [`LICENSE`](LICENSE). Grunnen er at backenden bruker [PyMuPDF](https://pymupdf.readthedocs.io/) til å lese PDF-er, og PyMuPDF er lisensiert under AGPL-3.0. Den som deler et program som bygger på PyMuPDF, eller lar andre bruke det over nett, må dele kildekoden under AGPL-3.0. Repoet er offentlig og deles, så koden har samme lisens. Lar du andre bruke en endret utgave av appen over nett, må du også tilby dem kildekoden til endringene.
 
-Eksempelnotatene i `backend/app/seed/notater/` er ikke under AGPL. `markedsmiksen` og `aida` bygger på *Principles of Marketing* (LibreTexts), kapittel 1.1 og 11.5, og deles under **CC BY-NC-SA 3.0**. Plassholderen `segmentering` bygger på OpenStax *Principles of Marketing* og deles under **CC BY-NC-SA 4.0**. Begge følger lisensen til kilden (se [`backend/app/seed/notater/LISENS.md`](backend/app/seed/notater/LISENS.md)). Ingen lærebøker ligger i repoet.
+Eksempelnotatene i `backend/app/seed/notater/` er ikke under AGPL. Notatene bygger på *Principles of Marketing* (LibreTexts), kapittel 1.1, 5.1, 5.2 og 11.5, og deles under **CC BY-NC-SA 3.0**, som kilden (se [`backend/app/seed/notater/LISENS.md`](backend/app/seed/notater/LISENS.md)). Ingen lærebøker ligger i repoet.
 
 Appen bygger på åpen kildekode, blant annet FastAPI, SQLAlchemy, PyMuPDF og pydantic-ai i backenden og Next.js og React i frontenden. Pakkene og versjonene står i `backend/uv.lock` og `frontend/package-lock.json`, og lisensen til hver pakke følger med pakken når den installeres.
