@@ -7,7 +7,7 @@ Segmentering er å dele opp kundene i mindre grupper for å lettere kunne treffe
 • Identifisere lite lønnsomme produkter.
 • Identifisere mennesker som tidlig tar i bruk det du selger.
 • Omfordele omsetning og salgsinnsats til de mest lønnsomme kundene.
-• Beholde risikokunder.
+• Beholde kunder som står i fare for å gå over til konkurrentene.
 
 # Kriterier for segmentering
 En kan segmentere kundene etter ulike kriterier.
