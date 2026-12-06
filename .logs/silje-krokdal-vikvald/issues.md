@@ -223,3 +223,4 @@
 - [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — flett PR #410 (#357) og PR #411 (#102) (løst 2026-12-04)
 - [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — før #80, #168, #357 og #379 i KI-sporet etter at Silje har godkjent radene (løst 2026-12-04)
 - [ ] 2026-12-05 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — stikkprøven: bruk 25 kort og 10 spørsmål, ikke standardverdiene 50 og 20 (#299)
+- [ ] 2026-12-06 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — rett README linje 301 («tabellen over» → «som vist under "Ende-til-ende" over») i samme PR som segmenteringsnotatet (#13)
