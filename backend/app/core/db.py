@@ -23,16 +23,19 @@ def _enable_sqlite_foreign_keys(dbapi_connection: Any, _connection_record: Any) 
 
 def make_engine(url: str) -> AsyncEngine:
     """Create an async engine. SQLite (used in tests) gets one shared in-memory
-    connection and foreign keys switched on for every connection."""
+    connection and foreign keys switched on for every connection. The values in
+    a failed query are left out of the error, so e-mail addresses, password
+    hashes and note text never reach the log (#404)."""
     if url.startswith("sqlite"):
         engine = create_async_engine(
             url,
             poolclass=StaticPool,
             connect_args={"check_same_thread": False},
+            hide_parameters=True,
         )
         event.listen(engine.sync_engine, "connect", _enable_sqlite_foreign_keys)
         return engine
-    return create_async_engine(url, pool_pre_ping=True)
+    return create_async_engine(url, pool_pre_ping=True, hide_parameters=True)
 
 
 engine = make_engine(get_settings().DATABASE_URL)
