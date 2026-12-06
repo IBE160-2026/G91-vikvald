@@ -4,6 +4,8 @@ Viktige valg med begrunnelse. Nyeste først.
 
 | Dato | Beslutning | Begrunnelse | Spor |
 |---|---|---|---|
+| 2026-12-06 | Jeg lukket gjennomgangene av epic 2–9. Punktet om å forstå PR-ene godt nok tar jeg når jeg skriver rapporten. | Jeg har testet hele appen selv og gått gjennom alle de 212 kanttilfellene. | #133, #196, #232, #266, #311, #328, #351, #367, #377 |
+| 2026-12-06 | Tre av funnene mine blir kjente begrensninger: demomodellen kjenner bare igjen «er»-definisjoner, fritekst kan besvares med én bokstav, og semesterlinja viser ikke hele semesteret. | Kodestoppen er 07.12.2026, og ingen av dem hindrer kjerneflyten. | #391, #384, #371 |
 | 2026-12-06 | Jeg skrev notatet om segmentering selv, med kapittel 5.1 og 5.2 i LibreTexts som kilde. KI foreslo å gjøre fordelene om til en liste, legge til to overskrifter og rette fire språkfeil, og jeg godtok forslaget. | Med teksten slik den var, laget demomodellen bare fire kort, og to av dem var feil. Innholdet er det samme. | #13, `50d2029`, `0ee1b28` |
 | 2026-12-06 | Forelesningen heter «Segmentering», ikke «Segmentering og målgrupper». | Notatet handler ikke om målgrupper. | #13, `50d2029` |
 | 2026-12-05 | Jeg godtok de 63 tekniske valgene i gruppe 6 etter å ha lest KI sin oppsummering. Grensene for tekst og bilder til Gemini og feilen ved utløpt innlogging er kjente begrensninger (#269, #273, #280). | Valgene endrer ikke det studenten ser, og jeg kan ikke vurdere dem teknisk selv. | #379 |
