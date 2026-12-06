@@ -86,3 +86,22 @@ Gå gjennom resten av kanttilfellene (#379), gruppe 3–6, med Silje.
 
 ### Åpne punkter
 - Stikkprøven (#299): bruk 25 kort og 10 spørsmål som i testplanen, ikke standardverdiene 50 og 20 i skriptet.
+
+## 2026-12-06 kl. 09:44 — Silje Krokdal Vikvald
+
+### Oppgave
+Prøverunde mens Silje var borte (05.12.2026): følge README fra en ny kopi (#290) og sjekke 200 % zoom og tastatur (#295, #296). Ingenting skulle rettes uten at Silje så det først.
+
+### Plan
+- Klone main (`22a4b53`) til en egen mappe uten `.env`, starte den som eget Docker-prosjekt på port 3100 og kjøre testene slik README beskriver.
+- Kjøre et Playwright-skript i 640 × 400 CSS-piksler (200 % av et 1280 × 800-vindu) og tabbe gjennom alle sidene i 1280 × 800. Skriptet lagret ingen økter.
+
+### Resultat
+- **README fra ny kopi:** appen startet uten `.env`, i demomodus, og testbrukeren ble laget. Helsesjekk og «Fant ikke siden» virket. 1067 backend-, 1119 frontend- og 217 Playwright-tester var grønne. Eneste avvik fra README var port 3100, fordi Siljes app bruker 3000.
+- **200 % zoom:** ingen vannrett rulling på 14 sider og tre dialoger. Dialogene er 352 px høye av 400.
+- **Tastatur:** fokusringen synes på alle tabstoppene, og rekkefølgen er logisk.
+- **README-feil:** linje 301 viser til «kommandoen i tabellen over», men det finnes ingen tabell. Silje godtok ny setning: «Den kjøres lokalt som vist under "Ende-til-ende" over.» Den rettes i samme PR som segmenteringsnotatet (#13).
+- Prøverunden teller ikke som Siljes egne kontroller. Testplanen er ikke endret. Prøvekopien er tatt ned, og Siljes app på 3000 er ikke rørt.
+
+### Åpne punkter
+- Rett README linje 301 i samme PR som segmenteringsnotatet (#13).
