@@ -194,7 +194,7 @@ def test_nfr1_readme_has_required_sections() -> None:
         "## Lisens",
         "AGPL-3.0",
         "PyMuPDF",
-        "CC BY-NC-SA 4.0",
+        "CC BY-NC-SA 3.0",
         "docs/testplan.md",
         "docs/testing/brukerreiser.md",
         "test@studiekamerat.no",
