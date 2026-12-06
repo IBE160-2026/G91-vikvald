@@ -141,5 +141,8 @@ Legge inn Siljes notat om segmentering i stedet for plassholderen (#13), ta Open
 - **Tastatur (#295):** Silje gikk gjennom hele kjerneflyten med bare tastatur i Chrome 158.0.8127.91, med en ny konto slik at vilkårsdialogen kom. Alle seks stegene er bestått.
 - **200 % zoom (#296):** bestått i samme nettleser. Flashcardøkta krever mye rulling opp og ned, og det er ført som kjent begrensning i #377.
 
+- **README (PR #427, flettet):** nytt avsnitt «Hent koden» med `git clone`, og Git i tabellen over programmer. Silje godkjente det.
+- Sjekklisten for README-testen ligger som kommentar på #290. Silje kloner til `~/readme-test`, slik at testkopien ikke bruker databasen til appen hennes.
+
 ### Åpne punkter
 - README fra en ny kopi (#290), mandag 07.12.
