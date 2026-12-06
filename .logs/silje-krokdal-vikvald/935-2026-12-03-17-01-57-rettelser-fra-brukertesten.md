@@ -105,3 +105,22 @@ Prøverunde mens Silje var borte (05.12.2026): følge README fra en ny kopi (#29
 
 ### Åpne punkter
 - Rett README linje 301 i samme PR som segmenteringsnotatet (#13).
+
+## 2026-12-06 kl. 12:37 — Silje Krokdal Vikvald
+
+### Oppgave
+Legge inn Siljes notat om segmentering i stedet for plassholderen (#13), ta OpenStax ut av README, lisensfila og testene, rette README linje 301 og nullstille Siljes app.
+
+### Plan
+- KI prøvde notatet med demomodellen før noe ble lagret. Silje godkjente endringene i formen.
+- Én PR med notatet, README, lisens, tester og KI-spor. Flettes etter grønne tester på GitHub.
+
+### Resultat
+- **PR #416 (flettet):** notatet bygger på LibreTexts kapittel 5.1 og 5.2. Slik teksten var, laget demomodellen bare fire kort, og to var feil: de lange punktene ble delt over to linjer i PDF-en, og to manglet punktum. KI gjorde fordelene om til en liste, la til to overskrifter og rettet fire språkfeil. Silje valgte «Beholde kunder som står i fare for å gå over til konkurrentene» i stedet for «risikokunder». Demomodellen lager nå fem kort og modellkortet «Forklar fordeler med segmentering» (UUIIOB). Forelesningen heter «Segmentering».
+- OpenStax og plassholdermerket er tatt ut av koden, testene, README og `LISENS.md`. Alle notatene deles under CC BY-NC-SA 3.0. README har fått regelen om at hvert listepunkt må få plass på én linje. Linje 301 viser til «Ende-til-ende».
+- To rader i `beslutninger.md`, godkjent av Silje.
+- Tester: 217 Playwright-tester grønne mot en ny kopi. På GitHub feilet først en README-test som krevde «CC BY-NC-SA 4.0». KI hadde sagt at alle lokale feil kom fra `.env`, men den ene var KI sin egen. Rettet, og alle testene ble grønne. Fem Vertex-tester feiler bare lokalt, på grunn av Siljes `.env`.
+- Siljes app på port 3000 er nullstilt etter Siljes ja og bygd fra main (`1f5f79e`). Eksempelemnet har Markedsmiksen, Segmentering og AIDA-modellen. Demokopien `sk-fiks` er tatt ned.
+
+### Åpne punkter
+- Forfatterne av *Principles of Marketing* er ikke lagt inn i krediteringen (#13). Avklar med Silje om det trengs.
