@@ -1,21 +1,21 @@
-PLASSHOLDER – skrives av Silje
-Dette notatet ble laget av KI som plassholder. Silje bytter det ut med egne notater.
+# Segmentering
+Segmentering er å dele opp kundene i mindre grupper for å lettere kunne treffe dem med markedsføringen av det du ønsker å selge.
 
-# Segmentering og målgrupper
-Notatet viser hvordan en bedrift velger hvilke kunder den vil satse på.
-Segmentering er å dele et marked inn i grupper av kunder med like behov.
-Et segment er en gruppe kunder som reagerer likt på markedsføringen.
-En målgruppe er segmentet bedriften velger å rette tilbudet mot.
-Posisjonering er arbeidet med å gi produktet en tydelig plass i kundens bevissthet.
-Differensiering er det som skiller tilbudet fra konkurrentenes tilbud.
+# Fordeler med segmentering
+• Unngå konkurranse med andre bedrifter om de samme kundene.
+• Utvikle nye tilbud og utvide lønnsomme produkttyper og -linjer.
+• Identifisere lite lønnsomme produkter.
+• Identifisere mennesker som tidlig tar i bruk det du selger.
+• Omfordele omsetning og salgsinnsats til de mest lønnsomme kundene.
+• Beholde risikokunder.
 
-# Fire måter å dele markedet på
-Bedrifter bruker gjerne flere kriterier samtidig.
-• Geografi: land, region eller by.
-• Demografi: alder, kjønn, inntekt og utdanning.
-• Psykografi: livsstil, verdier og personlighet.
-• Atferd: hvor ofte og hvorfor kunden kjøper.
-Valget av kriterier avhenger av produktet og markedet.
+# Kriterier for segmentering
+En kan segmentere kundene etter ulike kriterier.
+Atferdssegmentering er segmentering basert på kundenes ønske om produktfordeler, bruksomfang, brukssituasjon, og kjøpers status og lojalitet til produktet.
+Demografisk segmentering er segmentering basert på eksempelvis alder, kjønn, familiesituasjon, yrke og sosial klasse.
+Geografisk segmentering er segmentering basert på hvor en bor, størrelse på byen/tettstedet og klima.
+Psykografisk segmentering er segmentering basert på kundenes interesser, meninger, verdier og livsstil.
+Bedrifter anvender ofte flere segmenteringskriterier for å få et større bilde og forståelse av kundene.
 
 # Kilde
-Bygger på OpenStax, Principles of Marketing, https://openstax.org/details/books/principles-marketing. Teksten har blitt endret og forkortet. Lisens: CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/.
+Bygger på Principles of Marketing (LibreTexts), kapittel 5.1 og 5.2. Teksten har blitt oversatt, forkortet og endret. Lisens: CC BY-NC-SA 3.0, https://creativecommons.org/licenses/by-nc-sa/3.0/.

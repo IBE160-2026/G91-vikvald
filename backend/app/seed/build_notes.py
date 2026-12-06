@@ -17,9 +17,6 @@ NOTES_DIR = Path(__file__).resolve().parent / "notater"
 HEADING = "# "
 # A line of only this starts a new page in the PDF (a summary needs pages, story 9.1).
 PAGE_BREAK = "---"
-# The first line of every note while the notes are placeholders (issue #13),
-# printed in bold.
-PLACEHOLDER_MARK = "PLASSHOLDER – skrives av Silje"
 # A4 with 72 pt (2.5 cm) margins.
 PAGE = pymupdf.paper_rect("a4")
 MARGIN = 72
@@ -96,7 +93,7 @@ def _write_page(document: pymupdf.Document, lines: list[str], regular: pymupdf.F
         left_over = writer.fill_textbox(
             box,
             line.removeprefix(HEADING),
-            font=bold if heading or line == PLACEHOLDER_MARK else regular,
+            font=bold if heading else regular,
             fontsize=HEADING_SIZE if heading else BODY_SIZE,
         )
         if left_over:
