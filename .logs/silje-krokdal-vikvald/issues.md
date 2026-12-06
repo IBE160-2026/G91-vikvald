@@ -159,7 +159,7 @@
 - [ ] 2026-11-23 [story-6-5-readme-lisens-testplan](951-2026-11-23-16-31-51-story-6-5-readme-lisens-testplan.md) — vurder kanttilfellene fra story 6.5 (#292, #293), særlig de rettede krav-ID-ene i testnavnene (#292)
 - [ ] 2026-11-23 [story-6-6-avsluttende-kontroll](950-2026-11-23-20-41-07-story-6-6-avsluttende-kontroll.md) — gå gjennom kjerneflyten med bare tastatur og før resultatet i testplanen (SK-12, #295)
 - [ ] 2026-11-23 [story-6-6-avsluttende-kontroll](950-2026-11-23-20-41-07-story-6-6-avsluttende-kontroll.md) — kontroller kjerneflyten med 200 % zoom og før resultatet (NFR-14, #296)
-- [ ] 2026-11-23 [story-6-6-avsluttende-kontroll](950-2026-11-23-20-41-07-story-6-6-avsluttende-kontroll.md) — kjør kjerneflyten i Edge (#297) og eventuelt Safari, som kan kuttes (#298)
+- [x] 2026-11-23 [story-6-6-avsluttende-kontroll](950-2026-11-23-20-41-07-story-6-6-avsluttende-kontroll.md) — kjør kjerneflyten i Edge (#297) og eventuelt Safari, som kan kuttes (#298) (løst 2026-12-06)
 - [ ] 2026-11-23 [story-6-6-avsluttende-kontroll](950-2026-11-23-20-41-07-story-6-6-avsluttende-kontroll.md) — lag stikkprøven med Gemini, vurder den mot læreboka og før tallene og ventetiden i docs/kvalitet/ (SK-13–SK-15, SK-17, NFR-17, #299)
 - [ ] 2026-11-23 [story-6-6-avsluttende-kontroll](950-2026-11-23-20-41-07-story-6-6-avsluttende-kontroll.md) — velg modell ut fra stikkprøven og sett den i .env.example (#4)
 - [x] 2026-11-23 [story-6-6-avsluttende-kontroll](950-2026-11-23-20-41-07-story-6-6-avsluttende-kontroll.md) — bør ha-testen må kreve at inngangen finnes når epic 7–9 bygges (#301) (fritekst løst 2026-11-25 i story 8.1; sammendrag gjenstår til epic 9)
@@ -224,3 +224,4 @@
 - [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — før #80, #168, #357 og #379 i KI-sporet etter at Silje har godkjent radene (løst 2026-12-04)
 - [ ] 2026-12-05 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — stikkprøven: bruk 25 kort og 10 spørsmål, ikke standardverdiene 50 og 20 (#299)
 - [x] 2026-12-06 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — rett README linje 301 («tabellen over» → «som vist under "Ende-til-ende" over») i samme PR som segmenteringsnotatet (#13) (løst 2026-12-06)
+- [ ] 2026-12-06 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — avgjør om epic-gjennomgangene (#133, #196, #232, #266, #311, #328, #351, #367) lukkes, og om #391, #384 og #371 blir kjente begrensninger
