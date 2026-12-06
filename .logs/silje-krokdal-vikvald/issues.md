@@ -189,7 +189,7 @@
 - [x] 2026-11-27 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — rett funnene fra brukertesten (#369–#373) samlet, og før dem i korrigeringer.md og beslutninger.md (delvis løst 2026-12-03, resten er ført under rettelser-fra-brukertesten)
 - [x] 2026-11-27 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — test resten av appen: hel økt, quiz, modellkort, fritekst, egne notater med Gemini, rette/slette, konto, mobil (løst 2026-12-02)
 - [x] 2026-11-27 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — appen kjører med Gemini lokalt; bytt til `LLM_PROVIDER=mock` før rettelsene i #369 og #372 sjekkes (løst 2026-12-03: sjekket i en egen kopi i demomodus)
-- [x] 2026-11-30 [logg-pr-og-mal-for-refleksjonsrapport](936-2026-11-30-22-29-40-logg-pr-og-mal-for-refleksjonsrapport.md) — vurder å kreve grønne tester før fletting (branch protection på main, #376) (løst 2026-12-06)
+- [ ] 2026-11-30 [logg-pr-og-mal-for-refleksjonsrapport](936-2026-11-30-22-29-40-logg-pr-og-mal-for-refleksjonsrapport.md) — vurder å kreve grønne tester før fletting (branch protection på main, #376)
 - [ ] 2026-11-30 [logg-pr-og-mal-for-refleksjonsrapport](936-2026-11-30-22-29-40-logg-pr-og-mal-for-refleksjonsrapport.md) — fyll ut refleksjonsrapporten (docs/refleksjonsrapport.md), uten student-ID/e-post (#377)
 - [ ] 2026-11-30 [logg-pr-og-mal-for-refleksjonsrapport](936-2026-11-30-22-29-40-logg-pr-og-mal-for-refleksjonsrapport.md) — gjør kontrollene briefen lover: simulert repetisjon på markedsføring med egenrefleksjon, formeltest på økonomifag, README testet fra ren klone (#378)
 - [ ] 2026-11-30 [logg-pr-og-mal-for-refleksjonsrapport](936-2026-11-30-22-29-40-logg-pr-og-mal-for-refleksjonsrapport.md) — sorter de åpne kanttilfelle-issuene, og lukk dem som ikke trengs med begrunnelse (#379)
@@ -225,4 +225,3 @@
 - [ ] 2026-12-05 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — stikkprøven: bruk 25 kort og 10 spørsmål, ikke standardverdiene 50 og 20 (#299)
 - [x] 2026-12-06 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — rett README linje 301 («tabellen over» → «som vist under "Ende-til-ende" over») i samme PR som segmenteringsnotatet (#13) (løst 2026-12-06)
 - [x] 2026-12-06 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — avgjør om epic-gjennomgangene (#133, #196, #232, #266, #311, #328, #351, #367) lukkes, og om #391, #384 og #371 blir kjente begrensninger (løst 2026-12-06)
-- [ ] 2026-12-06 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — slå på kravet om grønne tester på main i innstillingene på GitHub (#376)
