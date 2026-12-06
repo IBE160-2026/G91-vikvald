@@ -133,6 +133,9 @@ Legge inn Siljes notat om segmentering i stedet for plassholderen (#13), ta Open
 - **#404 (PR #422, ikke flettet):** mens Silje var borte, laget KI rettelsen `hide_parameters=True` med to tester. Testene feiler uten rettelsen. 1064 backend-tester er grønne lokalt, og testene på GitHub er grønne. PR-en venter på Siljes ja.
 - KI gikk gjennom de 24 åpne issuene og laget en oversikt med forslag. Ingenting er lukket uten Siljes ja.
 
+- Etter Siljes ja: PR #422 (#404) og #423 er flettet. Ti gamle issues og #348 er lukket med begrunnelse. Formeltesten er kuttet (#300, #278, #9) og ført som kuttet i testplanen og `docs/kvalitet/README.md`.
+- #376 (krev grønne tester): Silje ba KI gjøre det, men tillatelsessystemet stoppet endringen av innstillingene på GitHub. KI prøvde ikke på nytt.
+
 ### Åpne punkter
 - Tastatur (#295) og 200 % zoom (#296) gjøres av Silje.
-- Silje avgjør om PR #422 (#404) flettes før kodestoppen 07.12.
+- Slå på kravet om grønne tester på `main` i innstillingene på GitHub (#376).

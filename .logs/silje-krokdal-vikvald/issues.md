@@ -212,7 +212,7 @@
 - [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — rett #384 bare hvis det blir tid (kjent begrensning 2026-12-06)
 - [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — finn årsaken hvis `erstatt.spec.ts:91` venter forgjeves på filvelgeren igjen (løst 2026-12-04)
 - [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — godkjenn og flett testrettelsen av filvelgeren (#396, PR #403) (løst 2026-12-04)
-- [ ] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — skjul verdiene i databasefeil i loggen hvis det blir tid (#404)
+- [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — skjul verdiene i databasefeil i loggen hvis det blir tid (#404) (løst 2026-12-06)
 - [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — lag nye flashcards med det siste punktet i instruksene, les dem og flett PR #406 (#385, #386) (løst 2026-12-04)
 - [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — godkjenn og flett PR #407 (#387) (løst 2026-12-04)
 - [x] 2026-12-04 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — før #385, #386 og #387 i KI-sporet etter at Silje har godkjent radene (løst 2026-12-04)
