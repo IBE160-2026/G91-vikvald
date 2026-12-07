@@ -117,7 +117,7 @@
 - [ ] 2026-11-22 [brukerreiser-etter-epic-3](969-2026-11-22-05-56-22-brukerreiser-etter-epic-3.md) — brukerreisetestene utvides med quiz når epic 4 er ferdig, og med modellkort når epic 7 er ferdig (#131)
 - [ ] 2026-11-22 [story-4-1-lag-quizsporsmal](968-2026-11-22-06-51-58-story-4-1-lag-quizsporsmal.md) — vurder kanttilfellene fra story 4.1 (#197–#204)
 - [ ] 2026-11-22 [story-4-1-lag-quizsporsmal](968-2026-11-22-06-51-58-story-4-1-lag-quizsporsmal.md) — koble quizinstruksen til ekte modell og stopp spørsmål som finnes fra før (epic 6)
-- [ ] 2026-11-22 [story-4-1-lag-quizsporsmal](968-2026-11-22-06-51-58-story-4-1-lag-quizsporsmal.md) — slett den midlertidige mappa `frontend/e2e-skjermbilder/` (slettingen ble avvist av tillatelsene)
+- [x] 2026-11-22 [story-4-1-lag-quizsporsmal](968-2026-11-22-06-51-58-story-4-1-lag-quizsporsmal.md) — slett den midlertidige mappa `frontend/e2e-skjermbilder/` (slettingen ble avvist av tillatelsene) (løst 2026-12-07)
 - [ ] 2026-11-22 [story-4-1-lag-quizsporsmal](968-2026-11-22-06-51-58-story-4-1-lag-quizsporsmal.md) — følg med på om `filer.spec.ts` (FR-8) er ustabil
 - [ ] 2026-11-22 [story-4-2-ta-quiz-paa-en-forelesning](967-2026-11-22-10-42-29-story-4-2-ta-quiz-paa-en-forelesning.md) — vurder kanttilfellene fra story 4.2 (#206–#212)
 - [x] 2026-11-22 [story-4-2-ta-quiz-paa-en-forelesning](967-2026-11-22-10-42-29-story-4-2-ta-quiz-paa-en-forelesning.md) — story 4.3 bygger videre på den enkle resultatvisningen og gir Enter «Ta quizen igjen» (#206, #212) (løst 2026-11-22 i story 4.3)
@@ -225,4 +225,4 @@
 - [ ] 2026-12-05 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — stikkprøven: bruk 25 kort og 10 spørsmål, ikke standardverdiene 50 og 20 (#299)
 - [x] 2026-12-06 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — rett README linje 301 («tabellen over» → «som vist under "Ende-til-ende" over») i samme PR som segmenteringsnotatet (#13) (løst 2026-12-06)
 - [x] 2026-12-06 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — avgjør om epic-gjennomgangene (#133, #196, #232, #266, #311, #328, #351, #367) lukkes, og om #391, #384 og #371 blir kjente begrensninger (løst 2026-12-06)
-- [ ] 2026-12-07 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — avgjør om den usporede mappa `frontend/e2e-skjermbilder/` (Playwright-skript for story 4.1 fra 22.11) skal slettes eller inn i repoet
+- [x] 2026-12-07 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — avgjør om den usporede mappa `frontend/e2e-skjermbilder/` (Playwright-skript for story 4.1 fra 22.11) skal slettes eller inn i repoet (løst 2026-12-07: slettet; dublett av punktet fra 22.11)

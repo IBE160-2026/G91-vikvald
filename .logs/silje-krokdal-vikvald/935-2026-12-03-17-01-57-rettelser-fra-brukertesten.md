@@ -164,7 +164,7 @@ Start på dagen: status, og så README fra en ren kopi (#290) etter tidsplanen f
 - **README fra ren kopi (#290):** Silje stoppet sin egen app, klonet `fc81239` til `~/readme-test` og startet med `docker compose up -d`. Helsesjekk, «Fant ikke siden» og innlogging med eksempelemnet virket. Backend 1069 av 1069, frontend 1119 av 1119 og Playwright 217 av 217 grønne. Testkopien ble ryddet med `docker compose down -v`, og Siljes app på port 3000 ble startet igjen. Silje syntes ingenting i README var uklart.
 - **Testplanen (`cffab3e`, branch `docs/sk-11-silje`):** ny rad i SK-11-tabellen («Silje, med KI som veileder i chatten»), avsnittet «Siljes kjøring 07.12» med avvikene, «Bestått 07.12.2026» i hovedtabellen og ny innledning. Silje godkjente alle fire punktene. KI la først til en mellomoverskrift som ikke var godkjent, og fjernet den før commit.
 - Det er ikke ført noe i `docs/ki-prosess/` for denne økten.
+- **`frontend/e2e-skjermbilder/` er slettet** etter Siljes ja. Det var skjermbildeskriptet fra story 4.1, som aldri ble committet. Skjermbildene ligger i `docs/skjermbilder/story-4-1/`. KI la først inn punktet i `issues.md` som nytt, selv om det sto der fra 22.11. Begge linjene er lukket.
 
 ### Åpne punkter
-- Avgjør om den usporede mappa `frontend/e2e-skjermbilder/` skal slettes eller inn i repoet.
 - Stikkprøven (#299), repetisjonsøkta (#378) og modellvalget (#4), tirsdag 08.12.
