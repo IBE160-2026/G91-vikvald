@@ -7,6 +7,8 @@ updated: 2026-11-09
 
 # Produktbrief: Studiekamerat
 
+*Senere endringer står i [PRD-en](../../prds/prd-G91-vikvald-2026-11-09/prd.md), under «Endringer fra briefen» og de neste avsnittene.*
+
 ## Sammendrag
 
 Studiekamerat er en norskspråklig webapp som hjelper studenter med å gjøre forelesningsfoiler og notater om til materiell de kan øve på: sammendrag med valgbart detaljnivå, nøkkelbegreper, flashcards, flervalgsquiz med valgbar vanskelighetsgrad og huskeregler. Alt innhold viser til kilden i materialet.

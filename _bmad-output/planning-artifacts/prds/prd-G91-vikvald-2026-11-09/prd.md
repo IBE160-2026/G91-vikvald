@@ -2,7 +2,7 @@
 title: "PRD: Studiekamerat"
 status: final
 created: 2026-11-09
-updated: 2026-11-13
+updated: 2026-12-07
 ---
 
 # PRD: Studiekamerat
@@ -21,7 +21,7 @@ Studiekamerat er en norskspråklig webapp som gjør studentens egne forelesnings
 3. **Norsk fra grunnen av**, med norske fagbegreper.
 4. **Kilde på alt**, slik at studenten kan oppdage feil i det språkmodellen har laget.
 
-**Rammer.** Soloprosjekt i IBE160 høsten 2026. Appen kjøres lokalt og skal være ferdig 5. desember. Innleveringsfristen er 15. desember 2026. Faglæreren har vurdert prosjektet som enkelt, så kvaliteten skal ligge i gjennomføringen: design, testing, dokumentert prosess og en README som virker.
+**Rammer.** Soloprosjekt i IBE160 høsten 2026. Appen kjøres lokalt og har kodestopp 7. desember *(endret 2026-12-07)*. Innleveringsfristen er 15. desember 2026. Faglæreren har vurdert prosjektet som enkelt, så kvaliteten skal ligge i gjennomføringen: design, testing, dokumentert prosess og en README som virker.
 
 Grunnlaget er [produktbriefen](../../briefs/brief-G91-vikvald-2026-09-24/brief.md), [faglærers tilbakemelding](../../briefs/brief-G91-vikvald-2026-09-24/tilbakemelding-product-brief.md) og [researchen](../../research/research-temaer.md). Tekniske detaljer som hører hjemme i arkitekturen, står i [addendum.md](addendum.md).
 
@@ -128,7 +128,7 @@ Gjelder flashcards, quiz og bør ha-funksjonene.
 
 - **FR-38** Appen kontrollerer alt språkmodellen lager før det lagres: sidetallet i kilden finnes i filen, et quizspørsmål har nøyaktig fire alternativer der ett er riktig, og ingen påkrevde felt er tomme. Det som ikke består kontrollen, forkastes og regnes med i beskjeden om at det ble laget færre enn valgt (FR-18). Har et svar kontrolltegn i stedet for bokstaver (for eksempel uten æ, ø og å), forkastes de ødelagte delene, og modellen får ett nytt forsøk innenfor de 3 minuttene hvis det ble laget færre enn valgt (#382).
 - **FR-39** Sidetall i kilder er sidenummeret i PDF-filen, telt fra første side i filen, ikke sidetallet som eventuelt er trykt på siden.
-- **FR-40** Sider der teksten fra PDF-en mangler formler, sendes også som bilde til språkmodellen, slik at formlene kommer med. Det er bedre å sende en side for mye som bilde enn en for lite. Regelen kontrolleres på kjente testsider der formlene er tegnet som grafikk (*Principles of Economics 3e*, PDF-side 127–128). *(Kan kuttes.)*
+- **FR-40** Sider der teksten fra PDF-en mangler formler, sendes også som bilde til språkmodellen, slik at formlene kommer med. Det er bedre å sende en side for mye som bilde enn en for lite. Regelen er målt med PyMuPDF, men ikke prøvd med Gemini i appen, fordi formeltesten er kuttet (#300) *(endret 2026-12-07)*. *(Kan kuttes.)*
 - **FR-41** Innhold laget fra en side som er sendt som bilde, er merket «Siden kan ha formel, figur eller tabell – sjekk mot kilden» (ny tekst 03.12.2026, #383). Det samme gjelder når språkmodellen melder at noe ser ut til å mangle på siden. *(Kan kuttes sammen med FR-40.)*
 
 **Konfidensnivå.** Faglæreren ba om en beslutning om konfidensnivå, det vil si hvordan appen håndterer at språkmodellen kan ta feil. Appen viser ikke språkmodellens egen vurdering av hvor sikker den er, fordi språkmodeller ikke vurderer sin egen sikkerhet pålitelig. I stedet bygger appen på kontroller som faktisk kan sjekkes: innholdet lages bare fra notatene (FR-18, FR-29), alt kontrolleres før lagring (FR-38), alt viser kilde (FR-20, FR-32), innhold fra sider med formler er merket (FR-41), og studenten kan slette det som er feil (FR-27, FR-37). Hvor godt dette virker, måles med stikkprøvene i SK-13 til SK-17.
@@ -227,7 +227,7 @@ Appen skal kunne brukes av alle, også med tastatur eller skjermleser. Kravene b
 ### Skjermstørrelser og nettlesere
 
 - **NFR-14** Appen er laget for PC. Den skal fungere uten vannrett rulling i vinduer som er ned til 768 piksler brede, og når teksten er forstørret til 200 %. Mobil er ikke med i MVP.
-- **NFR-15** Appen fungerer i siste versjon av Chrome, Safari og Edge.
+- **NFR-15** Appen fungerer i siste versjon av Chrome, Safari og Edge. Edge er ikke testet, se «Endringer under byggingen» *(endret 2026-12-07)*.
 
 ### Grenser og ventetid
 
@@ -240,7 +240,7 @@ Faglæreren ba om beslutninger om valg av språkmodell og om behandlingen skal s
 
 - **Sky, i EU.** Gemini på Vertex AI med behandling i EU er hovedvalget ([research 2026-10-28](../../research/technical-valg-av-sprakmodell-og-demomodus-2026-10-28/research.md), [funn i research-temaer](../../research/research-temaer.md)). Azure OpenAI ble forsøkt, men studentabonnementet fikk ikke kvote i EU. Anthropics API, Gemini via AI Studio og Sikt KI oppfyller ikke kravene til EU/EØS eller har ikke API.
 - **Ikke lokal modell.** En lokal modell via Ollama er valgt bort fordi den er svakere på norsk og har begrenset plass til lange PDF-er. Demomodusen (NFR-2) dekker behovet for å kjøre appen uten skytjeneste.
-- **Konkret modell** velges i arkitekturen etter en kvalitetstest på norsk (issue #3 og #4).
+- **Konkret modell** velges etter stikkprøven i SK-13 til SK-15 (#4). Stikkprøven er laget med `gemini-3.5-flash` og tenkenivå `low` *(endret 2026-12-07)*.
 - **Kostnad.** Bekreftet 2026-11-13: kontoen er i prøveperioden, og bruken 1.–13. november (2,49 kr) trekkes fra prøvekreditten, som varer til februar 2027. Kortet belastes ikke uten at kontoen oppgraderes. Sensor trenger ikke dette, fordi demomodus er standard.
 - **Plan B.** Er det ikke bekreftet innen 14. november at kall til Gemini trekkes fra prøvekreditten (issue #8), leveres appen med demomodus alene. Kvalitetsmålingene SK-13 til SK-17 flyttes da til Begrensninger. Testen fra 2026-11-05 dokumenteres som det eneste som finnes om kvaliteten med ekte modell, med sin begrensning: én kjøring på 2–3 sider. Ikke utløst: avklart 2026-11-13.
 
@@ -275,10 +275,10 @@ Kjøres med mock-modellen, slik at sensor kan kjøre dem uten nøkkel.
 
 Måles manuelt med Gemini på eksempelnotatene og åpent lisensiert materiale. Hvert kort og spørsmål vurderes mot kilden og føres i et regneark som «riktig», «faglig feil» eller «feil kilde». Vurderingen gjøres av meg mot læreboka, ikke av KI. Kort jeg er usikker på etter å ha slått opp, teller som faglig feil. Resultatet legges i repoet.
 
-- **SK-13** **Faglige feil:** En stikkprøve på 50 flashcards fra markedsføring har under 5 % faglige feil. Feil fagbegrep, for eksempel «Promotering» der notatene sier «Påvirkning», regnes som faglig feil.
+- **SK-13** **Faglige feil:** En stikkprøve på 25 flashcards fra markedsføring har under 5 % faglige feil. Feil fagbegrep, for eksempel «Promotering» der notatene sier «Påvirkning», regnes som faglig feil. Redusert fra 50, se «Endringer under byggingen» *(endret 2026-12-07)*.
 - **SK-14** **Riktige kilder:** Minst 95 % av kortene i stikkprøven viser til en side der innholdet faktisk står.
-- **SK-15** **Quiz:** I en stikkprøve på 20 quizspørsmål har hvert spørsmål nøyaktig ett faglig riktig alternativ, og det riktige alternativet er det lengste i høyst 35 % av spørsmålene (FR-31). Ved tilfeldighet er det lengste i omtrent 25 %.
-- **SK-16** **Formler:** Kort laget fra en side med formler som Silje har skrevet selv, gjengir formlene riktig. Gjelder hvis FR-40 bygges *(endret 2026-12-04, #387)*.
+- **SK-15** **Quiz:** I en stikkprøve på 10 quizspørsmål har hvert spørsmål nøyaktig ett faglig riktig alternativ, og det riktige alternativet er det lengste i høyst 35 % av spørsmålene (FR-31). Ved tilfeldighet er det lengste i omtrent 25 %. Redusert fra 20 *(endret 2026-12-07)*.
+- **SK-16** **Formler:** Kort laget fra en side med formler som Silje har skrevet selv, gjengir formlene riktig. Gjelder hvis FR-40 bygges *(endret 2026-12-04, #387)*. Kuttet 2026-12-06 (#300). Ikke testet, se Begrensninger.
 - **SK-17** **Motvekt:** Minst 80 % av overskriftene i notatene har minst ett kort, slik at lav feilprosent ikke skyldes at det bare lages enkle kort om noen få detaljer.
 
 ### Bruk og prosess (grunnlag for rapporten)
@@ -295,7 +295,7 @@ Kjerneflyten er det som må virke og være stabilt først, både i demomodus og 
 - **14. november:** Det er avklart om Gemini kan brukes (Plan B under Valg av språkmodell). Nådd 2026-11-13.
 - **27. november:** Kjerneflyten virker i demomodus. Virker den ikke, kuttes bør ha-funksjonene.
 - **1. desember:** Gemini er koblet på kjerneflyten.
-- **5. desember:** Appen er ferdig. Innleveringsfristen er 15. desember 2026.
+- **7. desember:** Kodestopp. Etter dette rettes bare feil som hindrer at appen kan startes og brukes *(endret 2026-12-07, flyttet fra 5. desember i tidsplanen fra 02.12)*. Innleveringsfristen er 15. desember 2026.
 
 ### Prioritering
 
@@ -373,6 +373,18 @@ Tilbakemeldingen 12. november 2026 ([tilbakemelding-prd.md](tilbakemelding-prd.m
 
 Rekkefølgen på ID-ene er ryddet, og ordlista har fått emne, forelesning, flashcard, quiz og resultat.
 
+## Endringer under byggingen
+
+Disse avvikene fra PRD-en ble bestemt under byggingen og står i [`docs/ki-prosess/beslutninger.md`](../../../../docs/ki-prosess/beslutninger.md):
+
+| PRD-en sa | Det som ble gjort | Begrunnelse |
+|---|---|---|
+| Stikkprøve på 50 flashcards og 20 quizspørsmål (SK-13 til SK-15) | 25 flashcards og 10 quizspørsmål | Tiden fram til innlevering. Målet er det samme, men med 25 kort betyr under 5 % at høyst ett kort kan ha faglig feil, og hvert av de 10 quizspørsmålene teller 10 % i SK-15. Resultatet er mindre sikkert, og det står i `docs/kvalitet/`. Beslutning 2026-12-02. |
+| Formelregelen testes på kjente testsider (FR-40, SK-16) | Formeltesten er kuttet. Regelen er bygd, men ikke prøvd med Gemini | Stikkprøven og rapporten er viktigere før fristen. Beslutning 2026-12-06, #300. |
+| Chrome, Safari og Edge (NFR-15) | Chrome og Safari er testet, Edge ikke | Det er motsatt av kuttrekkefølgen (punkt 3) og faglærers forslag. Edge bygger på samme motor som Chrome, som er testet, mens Safari har en annen motor og derfor sier mer. Beslutning 2026-12-02, #297. |
+| Appen ferdig 5. desember | Kodestopp 7. desember | Rettelsene fra brukertestene 27.11 og 02.12 trengte mer tid. Tidsplanen fra 02.12. |
+| «Neste å øve på» tar med alle økter (FR-56, FR-58) | Fritekst teller ikke | Skjer bare når en forelesning har fritekst og verken kort eller quiz. Kjent begrensning, #252. |
+
 ## Begrensninger og risikoer
 
 ### Begrensninger
@@ -381,6 +393,7 @@ Rekkefølgen på ID-ene er ryddet, og ordlista har fått emne, forelesning, flas
 - **Én brukers erfaring.** Brukerreisene og valg som typen huskeregel bygger på hvordan jeg selv lærer. Andre studenter kan foretrekke andre metoder.
 - **Simulert bruk.** Appen testes på markedsføring med en simulert repetisjon, fordi jeg ikke har et emne dette semesteret der den passer. Testen viser ikke om appen hjelper en student som faktisk forbereder seg til eksamen.
 - **Testmateriale.** Testene bruker eksempelnotater skrevet med egne ord og åpent lisensiert materiale fra LibreTexts, som er på engelsk *(endret 2026-12-04, #387)*. Ekte forelesningsfoiler brukes ikke, av hensyn til opphavsretten.
+- **Kjente begrensninger fra byggingen.** Disse ble ikke rettet før kodestoppen, fordi ingen av dem hindrer kjerneflyten: demomodellen kjenner bare igjen definisjoner med «er» (#391); fritekst kan besvares med én bokstav (#384); semesterlinja viser ikke hele semesteret (#371); manglende gcloud-innlogging stopper ikke oppstarten (#269); sideteksten til Gemini har en grense på 400 000 tegn (#273); og det er et tak på 20 sidebilder og 15 MB per jobb (#280).
 
 ### Kjente risikoer
 
@@ -392,11 +405,11 @@ Rekkefølgen på ID-ene er ryddet, og ordlista har fått emne, forelesning, flas
 
 ## Åpne punkter
 
-Disse avklares før eller under arkitektur og implementering, og følges opp som GitHub Issues:
+**Status 2026-12-07.** Punktene fra planleggingen er avklart: kvalitetstesten (#3) er lukket, formeltesten (#9) er kuttet, og eksempelnotatene er skrevet med egne ord fra LibreTexts (#13). Åpent før levering:
 
-- Test norsk kvalitet og vurder testkortene faglig (#3), og velg Gemini-modell (#4).
-- Lag og test regelen for å finne sider med formler som mangler i teksten (#9).
-- Skriv 2–3 eksempelnotater på norsk med egne ord, basert på *Principles of Marketing* fra OpenStax (NFR-3).
+- Vurdere stikkprøven og føre tallene (SK-13 til SK-15, SK-17, #299).
+- Velge modell ut fra stikkprøven (#4).
+- Repetisjonsøkt med egenrefleksjon (SK-18, #378).
 
 ## Ordliste
 
