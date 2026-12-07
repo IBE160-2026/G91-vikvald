@@ -173,6 +173,8 @@ Start på dagen: status, og så README fra en ren kopi (#290) etter tidsplanen f
   - Eksporten ga `docs/kvalitet/stikkprove-markedsforing.csv` med 25 flashcards og 10 quizspørsmål, uten e-poster. Fila er ikke committet ennå.
 - **Opprydding i `issues.md`:** av 118 åpne punkter er 109 krysset av etter Siljes ja til tre grupper: 74 der GitHub-issuen er lukket, 17 som er gjort senere eller ikke lenger er aktuelle, og 18 kjente begrensninger. KI oppga først 105 åpne punkter og 13 og 15 i gruppe 3 og 4, men det riktige er 118, 17 og 18; punktene var de samme som i tabellen Silje så. Ni punkter er åpne: stikkprøven, modellvalget, rapporten, repetisjonsøkta og README-tekstene om bryterne, som Silje vil lese selv.
 
+- **PRD og brief (`fb90b12`, branch `docs/prd-etter-bygging`):** Silje spurte om brief og PRD stemmer med det som er laget. Funksjonene stemmer, men åtte ting i PRD-en var utdatert. PRD-en har fått avsnittet «Endringer under byggingen» med fem avvik, rettede tall og datoer merket *(endret 2026-12-07)*, kjente begrensninger og nye åpne punkter. Briefen har fått én linje som viser til PRD-en. Etter at Silje spurte, ble forslaget sjekket mot faglærers tilbakemeldinger og justert på tre punkter (Edge/Safari, hva 25 kort betyr, «sensor» i kravene). En rad i `beslutninger.md` og en i `korrigeringer.md`, godkjent av Silje.
+
 ### Åpne punkter
 - Vurder de 35 radene i stikkprøven mot læreboka, kjør `summary` og tell overskriftene for SK-17, tirsdag 08.12 (#299).
 - Før ventetiden for flashcards (NFR-17) i `docs/kvalitet/README.md`, og vis raden før den lagres (#299).
