@@ -171,9 +171,11 @@ Start på dagen: status, og så README fra en ren kopi (#290) etter tidsplanen f
   - Quiz: AIDA-modell 6, Markedsmiks 4 og Segmentering 5 spørsmål. Første quiz for Segmentering feilet etter 155 s med `GENERATION_FAILED` (`OutputTokenLimitExceeded` i backendloggen). Andre forsøk virket på 23 s. Trolig et engangstilfelle. Ingenting halvferdig ble lagret.
   - Silje prøvde «Lag modellkort» på Markedsmiks (3 modellkort). Modellkort er ikke med i stikkprøven.
   - Eksporten ga `docs/kvalitet/stikkprove-markedsforing.csv` med 25 flashcards og 10 quizspørsmål, uten e-poster. Fila er ikke committet ennå.
+- **Opprydding i `issues.md`:** av 118 åpne punkter er 109 krysset av etter Siljes ja til tre grupper: 74 der GitHub-issuen er lukket, 17 som er gjort senere eller ikke lenger er aktuelle, og 18 kjente begrensninger. KI oppga først 105 åpne punkter og 13 og 15 i gruppe 3 og 4, men det riktige er 118, 17 og 18; punktene var de samme som i tabellen Silje så. Ni punkter er åpne: stikkprøven, modellvalget, rapporten, repetisjonsøkta og README-tekstene om bryterne, som Silje vil lese selv.
 
 ### Åpne punkter
 - Vurder de 35 radene i stikkprøven mot læreboka, kjør `summary` og tell overskriftene for SK-17, tirsdag 08.12 (#299).
 - Før ventetiden for flashcards (NFR-17) i `docs/kvalitet/README.md`, og vis raden før den lagres (#299).
 - Nevn i rapporten at én quiz på 19 sider feilet med `OutputTokenLimitExceeded` og virket ved nytt forsøk (#377).
 - Repetisjonsøkta (#378) og modellvalget (#4), tirsdag 08.12.
+- Les forklaringene av bryterne i README (skrevet av KI), før levering.
