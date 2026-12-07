@@ -117,7 +117,7 @@
 - [ ] 2026-11-22 [brukerreiser-etter-epic-3](969-2026-11-22-05-56-22-brukerreiser-etter-epic-3.md) — brukerreisetestene utvides med quiz når epic 4 er ferdig, og med modellkort når epic 7 er ferdig (#131)
 - [ ] 2026-11-22 [story-4-1-lag-quizsporsmal](968-2026-11-22-06-51-58-story-4-1-lag-quizsporsmal.md) — vurder kanttilfellene fra story 4.1 (#197–#204)
 - [ ] 2026-11-22 [story-4-1-lag-quizsporsmal](968-2026-11-22-06-51-58-story-4-1-lag-quizsporsmal.md) — koble quizinstruksen til ekte modell og stopp spørsmål som finnes fra før (epic 6)
-- [ ] 2026-11-22 [story-4-1-lag-quizsporsmal](968-2026-11-22-06-51-58-story-4-1-lag-quizsporsmal.md) — slett den midlertidige mappa `frontend/e2e-skjermbilder/` (slettingen ble avvist av tillatelsene)
+- [x] 2026-11-22 [story-4-1-lag-quizsporsmal](968-2026-11-22-06-51-58-story-4-1-lag-quizsporsmal.md) — slett den midlertidige mappa `frontend/e2e-skjermbilder/` (slettingen ble avvist av tillatelsene) (løst 2026-12-07)
 - [ ] 2026-11-22 [story-4-1-lag-quizsporsmal](968-2026-11-22-06-51-58-story-4-1-lag-quizsporsmal.md) — følg med på om `filer.spec.ts` (FR-8) er ustabil
 - [ ] 2026-11-22 [story-4-2-ta-quiz-paa-en-forelesning](967-2026-11-22-10-42-29-story-4-2-ta-quiz-paa-en-forelesning.md) — vurder kanttilfellene fra story 4.2 (#206–#212)
 - [x] 2026-11-22 [story-4-2-ta-quiz-paa-en-forelesning](967-2026-11-22-10-42-29-story-4-2-ta-quiz-paa-en-forelesning.md) — story 4.3 bygger videre på den enkle resultatvisningen og gir Enter «Ta quizen igjen» (#206, #212) (løst 2026-11-22 i story 4.3)
@@ -154,7 +154,7 @@
 - [x] 2026-11-23 [story-6-4-testbruker](952-2026-11-23-15-47-07-story-6-4-testbruker.md) — skriv eller godkjenn de endelige eksempelnotatene og fjern plassholdermerket; «Silje har lest dem faglig» er ikke oppfylt (#13) (løst 2026-12-06)
 - [x] 2026-11-23 [story-6-4-testbruker](952-2026-11-23-15-47-07-story-6-4-testbruker.md) — legg forfatterne av Principles of Marketing inn i krediteringen sammen med de endelige notatene (#13) (løst 2026-12-06)
 - [ ] 2026-11-23 [story-6-4-testbruker](952-2026-11-23-15-47-07-story-6-4-testbruker.md) — vurder kanttilfellene fra story 6.4 (#285–#288), særlig at testbrukeren mangler i en database med kontoer fra før (#285)
-- [ ] 2026-11-23 [story-6-5-readme-lisens-testplan](951-2026-11-23-16-31-51-story-6-5-readme-lisens-testplan.md) — følg README ordrett fra en ren kopi og før kjøringen i testplanen; KI-kjøringen teller ikke som din (#290)
+- [x] 2026-11-23 [story-6-5-readme-lisens-testplan](951-2026-11-23-16-31-51-story-6-5-readme-lisens-testplan.md) — følg README ordrett fra en ren kopi og før kjøringen i testplanen; KI-kjøringen teller ikke som din (#290) (løst 2026-12-07)
 - [ ] 2026-11-23 [story-6-5-readme-lisens-testplan](951-2026-11-23-16-31-51-story-6-5-readme-lisens-testplan.md) — velg lisensvariant (only eller or-later) og om appen skal lenke til kildekoden (AGPL §13) (#291)
 - [ ] 2026-11-23 [story-6-5-readme-lisens-testplan](951-2026-11-23-16-31-51-story-6-5-readme-lisens-testplan.md) — vurder kanttilfellene fra story 6.5 (#292, #293), særlig de rettede krav-ID-ene i testnavnene (#292)
 - [x] 2026-11-23 [story-6-6-avsluttende-kontroll](950-2026-11-23-20-41-07-story-6-6-avsluttende-kontroll.md) — gå gjennom kjerneflyten med bare tastatur og før resultatet i testplanen (SK-12, #295) (løst 2026-12-06)
@@ -196,7 +196,7 @@
 - [x] 2026-12-02 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — rett funnene #381–#383, #385 og #386 sammen med #369–#373, demomodus først; #384 bare hvis det blir tid (delvis løst 2026-12-03, resten er ført under rettelser-fra-brukertesten)
 - [x] 2026-12-02 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — finn ny kilde eller tillatelse for stikkprøven (#299) og formeltesten (#300), siden OpenStax forbyr bruk i språkmodeller, og rett omtalen og lisensen i dokumentene (#387) (løst 2026-12-04)
 - [x] 2026-12-02 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — før valget om å droppe Edge i testplanen og beslutninger.md, og lukk #297 (løst 2026-12-02)
-- [ ] 2026-12-02 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — gjør de manuelle kontrollene: bare tastatur (#295), 200 % zoom (#296), Safari (#298) og README fra ren kopi (#290) (delvis løst 2026-12-06: README gjenstår)
+- [x] 2026-12-02 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — gjør de manuelle kontrollene: bare tastatur (#295), 200 % zoom (#296), Safari (#298) og README fra ren kopi (#290) (løst 2026-12-07)
 - [ ] 2026-12-02 [brukertest-av-hele-appen](937-2026-11-27-11-13-44-brukertest-av-hele-appen.md) — se etter om side 12 i kapittel 3 dekkes når SK-17 måles
 - [x] 2026-12-03 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — skriv notatene om AIDA (minst fem korte sider, ett steg per side) og segmentering (én side) før kodestopp 07.12 (#13) (delvis løst 2026-12-04, resten er ført under samme dato)
 - [x] 2026-12-03 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — rett resten av funnene fra brukertestene: #373, #382, #385, #386 og #387; #384 bare hvis det blir tid (delvis løst 2026-12-04, resten er ført under samme dato)
@@ -225,3 +225,6 @@
 - [ ] 2026-12-05 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — stikkprøven: bruk 25 kort og 10 spørsmål, ikke standardverdiene 50 og 20 (#299)
 - [x] 2026-12-06 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — rett README linje 301 («tabellen over» → «som vist under "Ende-til-ende" over») i samme PR som segmenteringsnotatet (#13) (løst 2026-12-06)
 - [x] 2026-12-06 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — avgjør om epic-gjennomgangene (#133, #196, #232, #266, #311, #328, #351, #367) lukkes, og om #391, #384 og #371 blir kjente begrensninger (løst 2026-12-06)
+- [x] 2026-12-07 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — avgjør om den usporede mappa `frontend/e2e-skjermbilder/` (Playwright-skript for story 4.1 fra 22.11) skal slettes eller inn i repoet (løst 2026-12-07: slettet; dublett av punktet fra 22.11)
+- [ ] 2026-12-07 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — før ventetiden for flashcards (NFR-17) i `docs/kvalitet/README.md`: 12/13/<14 s for 12/15/18 kort på 12/6/19 sider (#299)
+- [ ] 2026-12-07 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — nevn i rapporten at én quiz på 19 sider feilet med `OutputTokenLimitExceeded` og virket ved nytt forsøk (#377)

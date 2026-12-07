@@ -103,7 +103,7 @@ Resultatkolonnen fylles ut i story 6.6 (den avsluttende kontrollen) og når rapp
 | SK-8 | Feiler genereringen, lagres ingenting halvferdig (FR-21) | Automatisk: testene for FR-21 og `test_sk8_…` i `backend/tests/test_jobs.py` | |
 | SK-9 | Universell utforming kontrolleres automatisk på alle sider (NFR-13) | Automatisk: axe i Playwright-testene, blant annet brukerreisene, og `frontend/e2e/universell-utforming.spec.ts` på alle sidene og tilstandene story 6.6 lister | Bestått 2026-11-23 (KI, autonom kjøring): ingen axe-brudd på sidene og tilstandene story 6.6 lister, i 1280 og 768 px, heller ikke med eksempelemnet. Jobbstatus, feilet generering og avviste opplastinger er sjekket med axe i brukerreisetestene (`e2e/brukerreiser/`). Se «Resultater fra den avsluttende kontrollen» |
 | SK-10 | Huskeregelen stemmer med forbokstavene (FR-44, FR-45) | Automatisk: testene for FR-43, FR-44 og FR-45 i `backend/tests/test_models.py` (genererte modellkort med feil huskeregel forkastes). Huskeregelen studenten skriver selv (FR-46), sjekkes bare for tomt felt (AR-4) | |
-| SK-11 | Appen starter etter README fra en ren kopi, uten nøkler eller kontoer (NFR-1, NFR-2) | Manuelt: se «SK-11: ren kopi» under | |
+| SK-11 | Appen starter etter README fra en ren kopi, uten nøkler eller kontoer (NFR-1, NFR-2) | Manuelt: se «SK-11: ren kopi» under | Bestått 07.12.2026, se under |
 | SK-12 | Hele kjerneflyten med bare tastatur (NFR-8, NFR-13) | Manuelt i story 6.6, av Silje ([#295](https://github.com/IBE160-2026/G91-vikvald/issues/295)). Se «SK-12: bare tastatur» under | Bestått 06.12.2026, se under |
 | SK-13 | Under 5 % faglige feil i 50 flashcards fra Gemini | Manuelt i story 6.6, av Silje mot læreboka. Resultat som CSV i `docs/kvalitet/`, se [`docs/kvalitet/README.md`](kvalitet/README.md) ([#299](https://github.com/IBE160-2026/G91-vikvald/issues/299)). Redusert til 25 flashcards og 10 quizspørsmål, se beslutningen 2026-12-02 i `docs/ki-prosess/beslutninger.md`. | |
 | SK-14 | Minst 95 % av kortene viser til riktig side | Manuelt i story 6.6, samme stikkprøve som SK-13, se [`docs/kvalitet/README.md`](kvalitet/README.md) ([#299](https://github.com/IBE160-2026/G91-vikvald/issues/299)) | |
@@ -118,11 +118,12 @@ Resultatkolonnen fylles ut i story 6.6 (den avsluttende kontrollen) og når rapp
 
 ## SK-11: ren kopi
 
-Akseptkriteriet sier at Silje følger README ordrett. Kjøringen under er gjort av KI i den autonome kjøringen, som en første kontroll. **Silje skal gjenta den selv** og føre sin egen kjøring som en ny rad ([#290](https://github.com/IBE160-2026/G91-vikvald/issues/290)).
+Akseptkriteriet sier at Silje følger README ordrett. Kjøringen under er gjort av KI i den autonome kjøringen, som en første kontroll. Silje gjentok kjøringen selv 07.12.2026, se raden for den datoen og «Siljes kjøring 07.12» under tabellen ([#290](https://github.com/IBE160-2026/G91-vikvald/issues/290)).
 
 | Dato | Commit | Hvem | Resultat |
 | --- | --- | --- | --- |
 | 2026-11-23 | `c394228` | KI (autonom kjøring) | Bestått, med avvikene under |
+| 2026-12-07 | `fc81239` | Silje, med KI som veileder i chatten | Bestått. Ingenting i README var uklart. |
 
 **Slik ble det gjort.** Repoet ble klonet til en ny mappe (`git clone`), uten `.env`, uten `docker-compose.override.yml` og uten gcloud-innlogging. Maskinen hadde Docker Desktop (Docker 29.8, Compose v5.5), Node 22, Python 3.12 og uv 0.12 fra før. Deretter ble kommandoene i README kjørt:
 
@@ -142,6 +143,16 @@ Akseptkriteriet sier at Silje følger README ordrett. Kjøringen under er gjort 
 - Maskinen var ikke ny: programmene var installert fra før, og Playwright-nettleseren kan ha vært lastet ned tidligere.
 
 **Rettet i README etter kjøringen:** ingenting. Kommandoene virket slik de står. Under arbeidet med storien fikk README kodeblokker for kommandoer som før bare sto i teksten eller i en tabell (issue #27).
+
+### Siljes kjøring 07.12
+
+Silje klonet repoet til `~/readme-test` uten `.env` og fulgte README fra «Start appen». KI forklarte hvert steg og ga kommandoene i chatten, men Silje kjørte dem og sjekket nettleseren selv.
+
+- Appen startet i demomodus. Helsesjekken svarte `{"status":"ok"}`, og «Fant ikke siden» virket. Testbrukeren logget inn i nettleseren og hadde Markedsmiksen, Segmentering og AIDA-modellen.
+- Backend: 1069 av 1069 grønne. Frontend: 1119 av 1119 grønne. Playwright: 217 av 217 grønne.
+- `docker compose down -v` ryddet bort testkopien.
+
+**Avvik fra README ordrett:** Silje stoppet sin egen app først, slik at port 3000 var ledig. Appen ble startet med `-d`, slik README nevner, for at terminalen ikke skulle bli stående opptatt. Docker hadde deler av appen lagret fra før, så byggingen gikk raskere enn på en ny maskin.
 
 ## Resultater fra den avsluttende kontrollen (story 6.6)
 
