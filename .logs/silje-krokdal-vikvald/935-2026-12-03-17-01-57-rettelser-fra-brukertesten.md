@@ -166,5 +166,14 @@ Start på dagen: status, og så README fra en ren kopi (#290) etter tidsplanen f
 - Det er ikke ført noe i `docs/ki-prosess/` for denne økten.
 - **`frontend/e2e-skjermbilder/` er slettet** etter Siljes ja. Det var skjermbildeskriptet fra story 4.1, som aldri ble committet. Skjermbildene ligger i `docs/skjermbilder/story-4-1/`. KI la først inn punktet i `issues.md` som nytt, selv om det sto der fra 22.11. Begge linjene er lukket.
 
+- **Stikkprøven (#299), steg 1–3, på kvelden:** Silje laget emnet «Markedsføring» på sin egen konto med Gemini (`gemini-3.5-flash`, `low`) og tre forelesninger: AIDA-modell (aida.pdf + kap. 11.5, 12 sider), Markedsmiks (markedsmiksen.pdf + kap. 1.1, 6 sider) og Segmentering (segmentering.pdf + kap. 5.1 og 5.2, 19 sider). Sidetallene er hentet fra databasen. Silje trodde kap. 11.5 hadde 5 sider, men det har 6.
+  - Flashcards (stoppeklokke / appens måling): AIDA-modell 12 kort, 12 s / 11 s; Markedsmiks 15 kort, 13 s / 12 s; Segmentering 18 kort, under 14 s / 12 s. Ingen kort forkastet.
+  - Quiz: AIDA-modell 6, Markedsmiks 4 og Segmentering 5 spørsmål. Første quiz for Segmentering feilet etter 155 s med `GENERATION_FAILED` (`OutputTokenLimitExceeded` i backendloggen). Andre forsøk virket på 23 s. Trolig et engangstilfelle. Ingenting halvferdig ble lagret.
+  - Silje prøvde «Lag modellkort» på Markedsmiks (3 modellkort). Modellkort er ikke med i stikkprøven.
+  - Eksporten ga `docs/kvalitet/stikkprove-markedsforing.csv` med 25 flashcards og 10 quizspørsmål, uten e-poster. Fila er ikke committet ennå.
+
 ### Åpne punkter
-- Stikkprøven (#299), repetisjonsøkta (#378) og modellvalget (#4), tirsdag 08.12.
+- Vurder de 35 radene i stikkprøven mot læreboka, kjør `summary` og tell overskriftene for SK-17, tirsdag 08.12 (#299).
+- Før ventetiden for flashcards (NFR-17) i `docs/kvalitet/README.md`, og vis raden før den lagres (#299).
+- Nevn i rapporten at én quiz på 19 sider feilet med `OutputTokenLimitExceeded` og virket ved nytt forsøk (#377).
+- Repetisjonsøkta (#378) og modellvalget (#4), tirsdag 08.12.
