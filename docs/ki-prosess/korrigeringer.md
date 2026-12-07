@@ -4,6 +4,7 @@ Eksempler på at KI-forslag er avvist eller rettet, og på feil KI gjorde. Nyest
 
 | Dato | Hva KI gjorde | Hvem oppdaget det | Hva som ble gjort | Spor |
 |---|---|---|---|---|
+| 2026-12-07 | Det første forslaget til PRD-endringer var ikke sjekket mot faglærers tilbakemeldinger. Det sa ikke at Edge/Safari var motsatt av faglærers forslag og kuttrekkefølgen, ikke hva 25 kort betyr for målet på 5 %, og brukte «sensor» midt i kravene. I oppryddingen av `issues.md` oppga KI også feil antall (105 i stedet for 118 åpne punkter). | Silje, som spurte om endringene var i tråd med tilbakemeldingene. Det feilaktige antallet oppdaget KI selv. | Forslaget ble rettet og godkjent før lagring. Antallet er rettet i loggen. | `fb90b12`, `8c4b297` |
 | 2026-12-06 | KI sa at alle seks testene som feilet lokalt, kom av `.env`. Én av dem var KI sin egen feil: README-testen krevde fortsatt OpenStax-lisensen. | Testene på GitHub | KI rettet testen før fletting. | #13, `9bb8a61` |
 | 2026-12-04 | Appen sa at det gamle sammendraget var beholdt, også når det ikke fantes noe. | KI, som førte det som et issue. Jeg avgjorde at det skulle rettes. | Setningen vises bare når det finnes et sammendrag. | #357, `2fb40c4` |
 | 2026-12-04 | Gemini oversatte «atmospherics» til «atmosfæriske egenskaper», også etter at instruksen ba om vanlige norske fagord. | Jeg, da jeg leste kortene | Ført som kjent begrensning for engelske notater i `docs/kvalitet/README.md`. | #386, `e287bb2` |

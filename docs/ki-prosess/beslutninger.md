@@ -4,6 +4,7 @@ Viktige valg med begrunnelse. Nyeste først.
 
 | Dato | Beslutning | Begrunnelse | Spor |
 |---|---|---|---|
+| 2026-12-07 | PRD-en har fått avsnittet «Endringer under byggingen» med fem avvik: stikkprøven 25/10, formeltesten kuttet, Edge ikke testet, kodestopp 7.12 og fritekst i «Neste å øve på». Kjente begrensninger og åpne punkter er oppdatert. Briefen er uendret, bortsett fra én linje som viser til PRD-en. | PRD-en skal stemme med det som er bygd, og avvikene skal være synlige, slik faglærer trakk fram som en styrke. Briefen viser hvor prosjektet startet. | `fb90b12` |
 | 2026-12-06 | Kravet om grønne tester slås ikke på i GitHub. Vi fletter fortsatt bare når testene er grønne. | Repoet eies av emneorganisasjonen, og jeg har ikke tilgang til innstillingene. | #376 |
 | 2026-12-06 | Jeg kuttet formeltesten (SK-16) og fører den som ikke testet i rapporten. | Den var ikke med i tidsplanen, og stikkprøven og rapporten er viktigere før fristen. Regelen for sider med formler er målt med PyMuPDF, men ikke prøvd med Gemini i appen. | #300, #278, #9 |
 | 2026-12-06 | Jeg lukket ti gamle issues fra planleggingen og ett som kjent begrensning, etter KI sin oversikt med begrunnelse for hvert. | De var gjort, ikke lenger aktuelle, eller gjaldt arbeid etter kodestoppen. | #3, #5, #10, #14, #18, #24, #30, #32, #76, #276, #348 |
