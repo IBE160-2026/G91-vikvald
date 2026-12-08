@@ -110,7 +110,7 @@ Resultatkolonnen fylles ut i story 6.6 (den avsluttende kontrollen) og når rapp
 | SK-15 | 20 quizspørsmål: ett riktig alternativ, det riktige er det lengste i høyst 35 % (FR-31) | Manuelt i story 6.6, av Silje, se [`docs/kvalitet/README.md`](kvalitet/README.md) ([#299](https://github.com/IBE160-2026/G91-vikvald/issues/299)). Redusert til 25 flashcards og 10 quizspørsmål, se beslutningen 2026-12-02 i `docs/ki-prosess/beslutninger.md`. | |
 | SK-16 | Formlene fra en side Silje har skrevet selv, gjengis riktig (FR-40) | Manuelt i story 6.6, av Silje, se [`docs/kvalitet/README.md`](kvalitet/README.md) ([#300](https://github.com/IBE160-2026/G91-vikvald/issues/300)) | Kuttet 06.12.2026. Regelen er målt med PyMuPDF (#9), men ikke prøvd med Gemini i appen |
 | SK-17 | Minst 80 % av overskriftene i notatene har minst ett kort | Manuelt i story 6.6. Instruksen ber om spredning over overskriftene (`backend/tests/test_instructions.py`). Se [`docs/kvalitet/README.md`](kvalitet/README.md) ([#299](https://github.com/IBE160-2026/G91-vikvald/issues/299)) | |
-| SK-18 | Repetisjonsøkt med eget stoff og egenrefleksjon | Manuelt, av Silje, i rapporten | |
+| SK-18 | Repetisjonsøkt med eget stoff og egenrefleksjon | Manuelt, av Silje, i rapporten | Gjennomført 08.12.2026, se «SK-18: repetisjonsøkt» under |
 | SK-19 | KI-bruken er dokumentert | `docs/ki-prosess/` og sesjonsloggene i `.logs/` | |
 | SK-20 | Resultatet av en økt lagres, også avbrutt, og «Neste å øve på» følger FR-58 (FR-56, FR-58) | Automatisk: testene for FR-56 og FR-58 og `test_sk20_…`/`SK-20` | |
 | SK-21 | Demomodellen gir samme innhold to ganger og følger NFR-2a | Automatisk: `test_sk21_…`/`test_nfr2a_…` i `backend/tests/test_generation.py`, `backend/tests/test_jobs.py` og `backend/tests/test_quiz.py` | |
@@ -223,3 +223,15 @@ Kontrolleres for hånd av Silje ([#295](https://github.com/IBE160-2026/G91-vikva
 | 2026-12-06 | Chrome 158.0.8127.91 | Silje | Lag og øv på flashcards | Bestått | – |
 | 2026-12-06 | Chrome 158.0.8127.91 | Silje | Lag og ta quiz | Bestått | – |
 | 2026-12-06 | Chrome 158.0.8127.91 | Silje | Logg ut | Bestått | – |
+
+## SK-18: repetisjonsøkt
+
+Gjennomført av Silje 08.12.2026 på emnet «Markedsføring» med Gemini. Stoffet var lagt inn forelesning for forelesning (AIDA-modell, Markedsmiks og Segmentering). Økta brukte flashcards, quiz og modellkort, som før en eksamen.
+
+**Egenrefleksjon**
+- **Oversikt:** Appen ga oversikt over stoffet.
+- **Hva hjalp:** Appen var enkel og oversiktlig å bruke.
+- **Hva manglet:** Ingenting spesielt irriterte. Én feil ble funnet: en formel vises som LaTeX-kode i stedet for som formel ([#435](https://github.com/IBE160-2026/G91-vikvald/issues/435)).
+- **Semesterlinja og «Neste å øve på»:** Hjalp ikke spesielt, fordi alt stoffet var øvd på fra før. Hjelpen til å velge hva man skal øve på, ble derfor ikke prøvd ordentlig.
+
+Repetisjonen er simulert, og testen viser ikke om appen hjelper andre studenter som faktisk forbereder seg til eksamen.
