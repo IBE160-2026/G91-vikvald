@@ -11,8 +11,8 @@ Eksempler og tall fra repoet, ordnet etter kapitlene i [`refleksjonsrapport.md`]
 | Issues totalt | 317, av dem 248 kanttilfeller KI avgjorde selv. 2 er åpne | GitHub, etiketten `kanttilfelle` |
 | Epics og stories | 9 epics, 43 stories | `_bmad-output/planning-artifacts/epics.md` |
 | Tester | 1069 backend, 1119 frontend, 217 ende-til-ende | Kjøringene 06.12.2026, backend og frontend kjørt på nytt 08.12.2026 (se `testplan.md`) |
-| Rader i KI-sporet | 90 prompts, 469 beslutninger, 235 korrigeringer | `docs/ki-prosess/` |
-| Korrigeringer funnet av Silje | 26 av 235, av dem 2 sammen med KI. Resten ble funnet av KI selv, ofte en egen KI-agent som gikk gjennom arbeidet, eller av testene og tillatelsene i Claude Code | `korrigeringer.md`, kolonnen «Hvem oppdaget det» |
+| Rader i KI-sporet | 90 prompts, 469 beslutninger, 236 korrigeringer | `docs/ki-prosess/` |
+| Korrigeringer funnet av Silje | 27 av 236, av dem 2 sammen med KI. Resten ble funnet av KI selv, ofte en egen KI-agent som gikk gjennom arbeidet, eller av testene og tillatelsene i Claude Code | `korrigeringer.md`, kolonnen «Hvem oppdaget det» |
 
 ## 2. Utviklingsprosessen
 
@@ -52,7 +52,7 @@ Eksempler og tall fra repoet, ordnet etter kapitlene i [`refleksjonsrapport.md`]
 
 ### 4.1 Fordeler (kandidater)
 - Hele appen, 43 stories, ble bygd på sju dager med automatiske tester i hver story.
-- De fleste feilene ble fanget uten Silje: 209 av 235 korrigeringer ble funnet av KI, testene eller tillatelsene, ofte av en egen KI-agent som gikk gjennom arbeidet.
+- De fleste feilene ble fanget uten Silje: 209 av 236 korrigeringer ble funnet av KI, testene eller tillatelsene, ofte av en egen KI-agent som gikk gjennom arbeidet.
 - KI-sporet ble ført underveis, så hvert valg har dato og begrunnelse.
 
 ### 4.2 Begrensninger (kandidater)
@@ -72,6 +72,47 @@ Eksempler og tall fra repoet, ordnet etter kapitlene i [`refleksjonsrapport.md`]
 
 - **Kodekvalitet:** tester i hver story, gjennomgang av en egen KI-agent, og CI på hver pull request.
 - **Standarder:** universell utforming med axe i ende-til-ende-testene. Silje testet tastatur og 200 % zoom (testplanen).
+
+## Punkter som må forklares i rapporten
+
+Satt opp 08.12 etter en gjennomgang av prosjektet mot sensorveiledningen for del 1. Rapporten har en egen veiledning, så punktene må fordeles på kapitlene etter den.
+
+**Prosessen**
+
+1. **Fordelingen av commits.** Briefen ble laget til fristen i september, så var det teori i oktober, og deretter kom PRD, tilbakemelding og bygging (se 2.4).
+2. **Den automatiske kjøringen.** Faglæreren brukte `/goal` til å bygge hele eksempelprosjektet, og den samme arbeidsmåten ble valgt her. Forklar hvordan den ble styrt: instruksen i `autonom-kjoring.md`, én story om gangen, og KI-gjennomgang og tester per story. Epic 1 ble godkjent før kjøringen fortsatte, og epic 2–9 ble gjennomgått etterpå. Si også hva du ville gjort annerledes, for eksempel å gå gjennom hver epic før neste startet.
+3. **Siljes rolle når KI skrev koden.** Krav, beslutninger, testing og godkjenning. Forklar at 27 av 236 korrigeringer ble funnet av Silje: de fleste fant KI-gjennomgåerne, men Siljes var ofte de viktigste, for eksempel OpenStax, Wikipedia, semesterlinja og kortkvaliteten.
+4. **Hvorfor pull requestene ikke har kommentarer.** Én person i gruppa. Gjennomgangen ble ført i spesifikasjonene og i issues (se «Kodegjennomgang» i `docs/testplan.md`).
+5. **Hvorfor fullstendige KI-økter ikke ligger i repoet.** Repoet er offentlig. Promptene er valgt ut og gjengitt ordrett.
+6. **Hvordan BMAD ble brukt.** Kjeden fra brief til PRD, UX, arkitektur og epics, hva faglærerens tilbakemelding endret, og at dokumentene ble oppdatert underveis.
+7. **Avvik fra `technology.md`,** med begrunnelse.
+8. **Kodestoppen 07.12** og hvorfor den ble valgt.
+
+**Funksjonaliteten**
+
+9. **Endringer fra briefen:** bare PDF, huskeregler som modellkort, fritekst med selvvurdering, ett detaljnivå i sammendraget og ingen publisering (PRD, «Endringer fra briefen»).
+10. **Det som ikke er bygd:** KI-tilbakemelding på fritekst, spaced repetition og mobil.
+11. **SK-15 er ikke nådd.** Det riktige svaret er det lengste i 5 av 10.
+12. **LaTeX-formler** vises som kode (#435).
+13. **Kilder på quiz og overskrifter:** to spørsmål med feil kilde, og SK-17 på 91 %.
+14. **Hovedideen er ikke prøvd i praksis.** Å laste opp etter hver forelesning og bruke «Neste å øve på» gjennom et helt semester er ikke testet. Det er naturlig videre arbeid.
+15. **Demomodus og Gemini.** Hvorfor appen har en demomodell, og at kvaliteten bare kan vurderes med Gemini.
+16. **Modellvalget:** `gemini-3.5-flash`, data i EU, tenkenivå `low` og ventetid. Grensen for lengden på svaret ble nådd én gang (OutputTokenLimitExceeded).
+17. **Opphavsrett:** ingen foiler, OpenStax tatt ut, LibreTexts og egne notater brukt.
+18. **Personvern:** personvernerklæringen, data i EU og sletting av konto.
+
+**Testingen**
+
+19. **Hvordan Silje vet at testene KI skrev, tester noe meningsfullt:** testplanen, og begrensningen «testen måler navn, ikke innhold».
+20. **Silje vurderte stikkprøven selv,** fordi KI ikke skal vurdere innhold KI har laget.
+21. **Fem backendtester feiler med `.env` for Gemini.** Det skyldes testene, ikke appen. Det er dokumentert i README og ikke rettet på grunn av kodestoppen.
+22. **Testet bare på macOS** (Chrome, Safari og Edge), ikke på Windows eller Linux.
+
+**Koden og repoet**
+
+23. **Ingen linter.** Noe som burde vært satt opp fra starten.
+24. **Hvordan Silje sikrer at koden henger sammen uten å lese kode selv:** arkitekturdokumentet og gjennomgangene.
+25. **Prosjekt-ID-en i historikken** fra testskriptet 05.11. Den er ikke en hemmelighet, og historikken er bevisst ikke skrevet om.
 
 ## Kjente begrensninger (til rapporten)
 
