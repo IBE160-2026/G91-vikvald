@@ -11,8 +11,8 @@ Eksempler og tall fra repoet, ordnet etter kapitlene i [`refleksjonsrapport.md`]
 | Issues totalt | 317, av dem 248 kanttilfeller KI avgjorde selv. 2 er åpne | GitHub, etiketten `kanttilfelle` |
 | Epics og stories | 9 epics, 43 stories | `_bmad-output/planning-artifacts/epics.md` |
 | Tester | 1069 backend, 1119 frontend, 217 ende-til-ende | Kjøringene 06.12.2026, backend og frontend kjørt på nytt 08.12.2026 (se `testplan.md`) |
-| Rader i KI-sporet | 89 prompts, 469 beslutninger, 233 korrigeringer | `docs/ki-prosess/` |
-| Korrigeringer funnet av Silje | 24 av 233, av dem 2 sammen med KI. Resten ble funnet av KI selv, ofte en egen KI-agent som gikk gjennom arbeidet, eller av testene og tillatelsene i Claude Code | `korrigeringer.md`, kolonnen «Hvem oppdaget det» |
+| Rader i KI-sporet | 89 prompts, 469 beslutninger, 234 korrigeringer | `docs/ki-prosess/` |
+| Korrigeringer funnet av Silje | 25 av 234, av dem 2 sammen med KI. Resten ble funnet av KI selv, ofte en egen KI-agent som gikk gjennom arbeidet, eller av testene og tillatelsene i Claude Code | `korrigeringer.md`, kolonnen «Hvem oppdaget det» |
 
 ## 2. Utviklingsprosessen
 
@@ -50,7 +50,7 @@ Eksempler og tall fra repoet, ordnet etter kapitlene i [`refleksjonsrapport.md`]
 
 ### 4.1 Fordeler (kandidater)
 - Hele appen, 43 stories, ble bygd på sju dager med automatiske tester i hver story.
-- De fleste feilene ble fanget uten Silje: 209 av 233 korrigeringer ble funnet av KI, testene eller tillatelsene, ofte av en egen KI-agent som gikk gjennom arbeidet.
+- De fleste feilene ble fanget uten Silje: 209 av 234 korrigeringer ble funnet av KI, testene eller tillatelsene, ofte av en egen KI-agent som gikk gjennom arbeidet.
 - KI-sporet ble ført underveis, så hvert valg har dato og begrunnelse.
 
 ### 4.2 Begrensninger (kandidater)
