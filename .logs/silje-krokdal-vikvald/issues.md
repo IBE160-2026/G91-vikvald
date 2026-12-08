@@ -231,3 +231,4 @@
 - [ ] 2026-12-08 [stikkprove-og-modellvalg](934-2026-12-08-15-07-39-stikkprove-og-modellvalg.md) — nevn i rapporten at SK-15 (riktig svar lengst) ikke er nådd, med kodekontroll som videre arbeid, og at kilden på quizspørsmål ikke alltid viser svaret (#377)
 - [ ] 2026-12-08 [sk-18-repetisjonsokt](933-2026-12-08-15-18-24-sk-18-repetisjonsokt.md) — formler fra Gemini vises som LaTeX-kode, kjent begrensning (#435)
 - [ ] 2026-12-08 [edge-test](929-2026-12-08-16-09-55-edge-test.md) — gå gjennom arkitekturen med Silje før rapporten skrives (#377)
+- [ ] 2026-12-08 [prd-og-sk18-presisering](927-2026-12-08-16-21-16-prd-og-sk18-presisering.md) — nevn i rapporten at «Neste å øve på» ikke er prøvd i en ekte situasjon, og bruk gjennom et helt semester som videre arbeid (#377)

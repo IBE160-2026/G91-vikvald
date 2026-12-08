@@ -1,18 +1,18 @@
 # Grunnlag for refleksjonsrapporten
 
-Eksempler og tall fra repoet, ordnet etter kapitlene i [`refleksjonsrapport.md`](refleksjonsrapport.md). Samlet av KI 06.12.2026 fra KI-sporet, loggene og GitHub. Det er et oppslagsverk, ikke rapporttekst: Silje velger eksemplene og skriver rapporten selv. Tallene er fra 06.12.2026.
+Eksempler og tall fra repoet, ordnet etter kapitlene i [`refleksjonsrapport.md`](refleksjonsrapport.md). Samlet av KI 06.12.2026 fra KI-sporet, loggene og GitHub. Det er et oppslagsverk, ikke rapporttekst: Silje velger eksemplene og skriver rapporten selv. Tallene er oppdatert 08.12.2026.
 
 ## Tall om prosjektet
 
 | Hva | Tall | Kilde |
 | --- | --- | --- |
-| Commits på `main` | 1069 | `git rev-list --count main` |
-| Flettede pull requests | 112 | GitHub |
-| Issues totalt | 316, av dem 248 kanttilfeller KI avgjorde selv | GitHub, etiketten `kanttilfelle` |
+| Commits på `main` | 1124 | `git rev-list --count main` |
+| Flettede pull requests | 124 | GitHub |
+| Issues totalt | 317, av dem 248 kanttilfeller KI avgjorde selv. 2 er åpne | GitHub, etiketten `kanttilfelle` |
 | Epics og stories | 9 epics, 43 stories | `_bmad-output/planning-artifacts/epics.md` |
-| Tester | 1069 backend, 1119 frontend, 217 ende-til-ende | Kjøringene 06.12.2026 |
-| Rader i KI-sporet | 78 prompts, 463 beslutninger, 230 korrigeringer | `docs/ki-prosess/` |
-| Korrigeringer funnet av Silje | 13 av 230. Resten ble funnet av KI selv, ofte en egen KI-agent som gikk gjennom arbeidet, eller av testene og tillatelsene i Claude Code | `korrigeringer.md`, kolonnen «Hvem oppdaget det» |
+| Tester | 1069 backend, 1119 frontend, 217 ende-til-ende | Kjøringene 06.12.2026, backend og frontend kjørt på nytt 08.12.2026 (se `testplan.md`) |
+| Rader i KI-sporet | 89 prompts, 469 beslutninger, 234 korrigeringer | `docs/ki-prosess/` |
+| Korrigeringer funnet av Silje | 25 av 234, av dem 2 sammen med KI. Resten ble funnet av KI selv, ofte en egen KI-agent som gikk gjennom arbeidet, eller av testene og tillatelsene i Claude Code | `korrigeringer.md`, kolonnen «Hvem oppdaget det» |
 
 ## 2. Utviklingsprosessen
 
@@ -50,7 +50,7 @@ Eksempler og tall fra repoet, ordnet etter kapitlene i [`refleksjonsrapport.md`]
 
 ### 4.1 Fordeler (kandidater)
 - Hele appen, 43 stories, ble bygd på sju dager med automatiske tester i hver story.
-- De fleste feilene ble fanget uten Silje: 217 av 230 korrigeringer ble funnet av KI, testene eller tillatelsene, ofte av en egen KI-agent som gikk gjennom arbeidet.
+- De fleste feilene ble fanget uten Silje: 209 av 234 korrigeringer ble funnet av KI, testene eller tillatelsene, ofte av en egen KI-agent som gikk gjennom arbeidet.
 - KI-sporet ble ført underveis, så hvert valg har dato og begrunnelse.
 
 ### 4.2 Begrensninger (kandidater)
@@ -80,5 +80,5 @@ Samlet i kommentarene på #377:
 - Ved 200 % zoom krever flashcardøkta mye rulling (#296).
 - Formeltesten (SK-16) er kuttet (#300).
 - Formler fra Gemini kan vises som LaTeX-kode i stedet for ferdig formel, funnet i repetisjonsøkta (#435).
-- SK-18: semesterlinja og «Neste å øve på» ble ikke prøvd ordentlig i repetisjonsøkta, fordi alt stoffet var øvd fra før.
+- SK-18: «Neste å øve på» ble ikke prøvd ordentlig i repetisjonsøkta, fordi alt stoffet var øvd fra før. Semesterlinja virket som oversikt.
 - Fra før: #252, #269, #273, #280, og engelske notater (`docs/kvalitet/README.md`).
