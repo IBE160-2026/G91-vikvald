@@ -69,6 +69,7 @@ CSV-en har kolonnene `innhold`, `kilde`, `vurdering` og `kommentar`, skilt med k
 ## Kjente begrensninger
 
 - Er notatene på engelsk, kan Gemini velge norske fagord som er lite brukt i faget. Det engelske ordet står som regel i parentes, og kortene kan redigeres.
+- Gemini kan skrive formler som LaTeX-kode (for eksempel `$$\text{verdi} = …$$`), som appen ikke viser som en ferdig formel. Kortet kan redigeres. Funnet under repetisjonsøkta (SK-18), se [#435](https://github.com/IBE160-2026/G91-vikvald/issues/435).
 
 ## Resultater
 
