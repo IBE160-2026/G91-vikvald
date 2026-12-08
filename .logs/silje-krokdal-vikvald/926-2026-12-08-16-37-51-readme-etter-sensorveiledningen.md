@@ -24,6 +24,7 @@ Silje spurte om KI hadde lest sensorveiledningen eller bare oppsummeringen. KI h
 - **Testene:** `test_testplan.py` og `settings.test.ts` er grønne.
 - **Kodegjennomgang:** ingen PR-er har kommentarer, så sporene av gjennomgangen var vanskelige å finne. `docs/testplan.md` har fått avsnittet «Kodegjennomgang» med lenker. Det viser 1289 funn fra KI-gjennomgåerne, 382 rettet, gjennomgangen av epic 1 før kjøringen fortsatte, epic 2–9 gjennomgått samlet etterpå (rettet av Silje i utkastet) og 15 issues med `funn-fra-silje`. README lenker dit.
 - **Prosjekt-ID-en** til Google Cloud ligger i historikken fra testskriptet 05.11 (#10). Den er ikke en hemmelighet og blir liggende, siden omskriving av historikken krever tvungen push.
+- **Andre gjennomgang** av sensorveiledningen: README sier nå at appen er testet på macOS, ikke på Windows eller Linux. Tre prompts i `prompts.md` fikk henvisning til commit eller issue (Wikipedia-prompten er fra 02.12, ikke fra i dag, som KI først sa). Én ubrukt variabel i en testfil (`lecture-page.test.tsx`) er latt være på grunn av kodestoppen.
 - Minnet er oppdatert: vurderinger mot sensorveiledningen skal bygge på selve PDF-en.
 
 ### Åpne punkter
