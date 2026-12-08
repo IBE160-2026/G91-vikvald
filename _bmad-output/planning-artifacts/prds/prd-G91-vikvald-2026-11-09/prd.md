@@ -240,7 +240,7 @@ Faglæreren ba om beslutninger om valg av språkmodell og om behandlingen skal s
 
 - **Sky, i EU.** Gemini på Vertex AI med behandling i EU er hovedvalget ([research 2026-10-28](../../research/technical-valg-av-sprakmodell-og-demomodus-2026-10-28/research.md), [funn i research-temaer](../../research/research-temaer.md)). Azure OpenAI ble forsøkt, men studentabonnementet fikk ikke kvote i EU. Anthropics API, Gemini via AI Studio og Sikt KI oppfyller ikke kravene til EU/EØS eller har ikke API.
 - **Ikke lokal modell.** En lokal modell via Ollama er valgt bort fordi den er svakere på norsk og har begrenset plass til lange PDF-er. Demomodusen (NFR-2) dekker behovet for å kjøre appen uten skytjeneste.
-- **Konkret modell** velges etter stikkprøven i SK-13 til SK-15 (#4). Stikkprøven er laget med `gemini-3.5-flash` og tenkenivå `low` *(endret 2026-12-07)*.
+- **Konkret modell:** Valgt 2026-12-08 etter stikkprøven: `gemini-3.5-flash` med tenkenivå `low` (#4) *(endret 2026-12-08)*.
 - **Kostnad.** Bekreftet 2026-11-13: kontoen er i prøveperioden, og bruken 1.–13. november (2,49 kr) trekkes fra prøvekreditten, som varer til februar 2027. Kortet belastes ikke uten at kontoen oppgraderes. Sensor trenger ikke dette, fordi demomodus er standard.
 - **Plan B.** Er det ikke bekreftet innen 14. november at kall til Gemini trekkes fra prøvekreditten (issue #8), leveres appen med demomodus alene. Kvalitetsmålingene SK-13 til SK-17 flyttes da til Begrensninger. Testen fra 2026-11-05 dokumenteres som det eneste som finnes om kvaliteten med ekte modell, med sin begrensning: én kjøring på 2–3 sider. Ikke utløst: avklart 2026-11-13.
 
@@ -393,7 +393,7 @@ Disse avvikene fra PRD-en ble bestemt under byggingen og står i [`docs/ki-prose
 - **Én brukers erfaring.** Brukerreisene og valg som typen huskeregel bygger på hvordan jeg selv lærer. Andre studenter kan foretrekke andre metoder.
 - **Simulert bruk.** Appen testes på markedsføring med en simulert repetisjon, fordi jeg ikke har et emne dette semesteret der den passer. Testen viser ikke om appen hjelper en student som faktisk forbereder seg til eksamen.
 - **Testmateriale.** Testene bruker eksempelnotater skrevet med egne ord og åpent lisensiert materiale fra LibreTexts, som er på engelsk *(endret 2026-12-04, #387)*. Ekte forelesningsfoiler brukes ikke, av hensyn til opphavsretten.
-- **Kjente begrensninger fra byggingen.** Disse ble ikke rettet før kodestoppen, fordi ingen av dem hindrer kjerneflyten: demomodellen kjenner bare igjen definisjoner med «er» (#391); fritekst kan besvares med én bokstav (#384); semesterlinja viser ikke hele semesteret (#371); manglende gcloud-innlogging stopper ikke oppstarten (#269); sideteksten til Gemini har en grense på 400 000 tegn (#273); og det er et tak på 20 sidebilder og 15 MB per jobb (#280).
+- **Kjente begrensninger fra byggingen.** Disse ble ikke rettet før kodestoppen, fordi ingen av dem hindrer kjerneflyten: demomodellen kjenner bare igjen definisjoner med «er» (#391); fritekst kan besvares med én bokstav (#384); semesterlinja viser ikke hele semesteret (#371); manglende gcloud-innlogging stopper ikke oppstarten (#269); sideteksten til Gemini har en grense på 400 000 tegn (#273); og det er et tak på 20 sidebilder og 15 MB per jobb (#280). Fra stikkprøven og repetisjonsøkta 08.12: SK-15 er ikke nådd, fordi riktig svar var lengst i 5 av 10 quizspørsmål, og formler kan vises som LaTeX-kode (#435) *(endret 2026-12-08)*.
 
 ### Kjente risikoer
 
@@ -401,15 +401,13 @@ Disse avvikene fra PRD-en ble bestemt under byggingen og står i [`docs/ki-prose
 - **Passiv bruk.** Sammendrag kan gjøre studenten mer passiv. Tiltak: flashcards krever at studenten tenker ut svaret før kortet snus, quiz og fritekst krever svar før fasiten vises, og sammendrag har lavest prioritet.
 - **Dubletter.** Når nye kort legges til de gamle (FR-22, FR-33), kan språkmodellen lage kort som ligner de gamle. Studenten kan slette dem selv.
 - **Formelregelen er ikke testet (issue #9).** Bommer regelen i FR-40, kan formler mangle uten varsel. Tiltak: hellere en side for mye som bilde enn en for lite, og merking når modellen melder at noe mangler (FR-41).
-- **Ventetid.** I testen tok det 53 sekunder å lage 9 quizspørsmål fra 3 sider. Tiltak: studenten kan bruke appen mens hun venter (NFR-17).
+- **Ventetid.** I testen tok det 53 sekunder å lage 9 quizspørsmål fra 3 sider. Tiltak: studenten kan bruke appen mens hun venter (NFR-17). Målt 07.12: 11–14 s for 12–18 flashcards *(endret 2026-12-08)*.
 
 ## Åpne punkter
 
-**Status 2026-12-07.** Punktene fra planleggingen er avklart: kvalitetstesten (#3) er lukket, formeltesten (#9) er kuttet, og eksempelnotatene er skrevet med egne ord fra LibreTexts (#13). Åpent før levering:
+**Status 2026-12-08.** Punktene fra planleggingen er avklart: kvalitetstesten (#3) er lukket, formeltesten (#9) er kuttet, og eksempelnotatene er skrevet med egne ord fra LibreTexts (#13). Stikkprøven (SK-13 til SK-15, SK-17, #299), modellvalget (#4) og repetisjonsøkta (SK-18, #378) er gjort. Åpent før levering:
 
-- Vurdere stikkprøven og føre tallene (SK-13 til SK-15, SK-17, #299).
-- Velge modell ut fra stikkprøven (#4).
-- Repetisjonsøkt med egenrefleksjon (SK-18, #378).
+- Refleksjonsrapporten (#377).
 
 ## Ordliste
 

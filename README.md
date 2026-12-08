@@ -12,6 +12,10 @@ Repoet inneholder gruppens applikasjon, **Studiekamerat**, og dokumentasjon av u
 
 Studiekamerat lager øvingsstoff fra dine egne forelesningsnotater, med kilde på alt.
 
+Appen er laget for studenter i emner med mye stoff å lære. Etter hver forelesning laster studenten opp notatene sine og øver med flashcards og quiz, slik at repetisjonen skjer gjennom hele semesteret og ikke bare rett før eksamen. Bakgrunnen står i [product brief](_bmad-output/planning-artifacts/briefs/brief-G91-vikvald-2026-09-24/brief.md) og [PRD](_bmad-output/planning-artifacts/prds/prd-G91-vikvald-2026-11-09/prd.md). Hva som er endret fra briefen, og hvorfor, står i PRD-en under [«Endringer fra briefen»](_bmad-output/planning-artifacts/prds/prd-G91-vikvald-2026-11-09/prd.md#endringer-fra-briefen).
+
+![Forsiden med emnene, semesterlinja og «Neste å øve på»](docs/skjermbilder/readme/forside.png)
+
 Appen består av tre deler som kjører i Docker:
 
 | Tjeneste | Hva den gjør |
@@ -31,6 +35,8 @@ Bare port 3000 er åpen ut av Docker.
 | Node.js | 22 (se `.nvmrc`) | Frontend-testene og utviklingsmodus |
 | Python | 3.12 | Backend-testene og utviklingsmodus |
 | [uv](https://docs.astral.sh/uv/) | 0.12 eller nyere | Installerer Python-pakkene fra `backend/uv.lock` |
+
+Appen er testet på macOS (Apple silicon) med Docker Desktop. Den er ikke testet på Windows eller Linux, men skal virke der med Docker Desktop.
 
 ## Hent koden
 
@@ -239,6 +245,8 @@ Det finnes tre sett med tester. Hver kodeblokk under starter i rota av repoet. �
 
 **Backend** (pytest, med SQLite i minnet, trenger ikke Docker):
 
+Kjør backendtestene uten `.env` i rota. Har du laget `.env` for Gemini, feiler fem tester som sjekker hva som skjer når Gemini-innstillingene mangler. Gi fila et annet navn mens testene kjører, for eksempel `mv .env .env.gemini`, og flytt den tilbake etterpå.
+
 ```bash
 cd backend
 uv sync
@@ -304,6 +312,8 @@ Hver test har krav-ID-en den dekker i navnet, for eksempel `test_nfr1_health_sva
 
 [`docs/testing/brukerreiser.md`](docs/testing/brukerreiser.md) viser de fire brukerreisene fra start til slutt og hvilken Playwright-test som dekker hvert steg.
 
+Hvordan den KI-skrevne koden er gjennomgått, med lenker til funnene, står i [testplanen under «Kodegjennomgang»](docs/testplan.md#kodegjennomgang).
+
 [`docs/kvalitet/README.md`](docs/kvalitet/README.md) viser hvordan kvaliteten med Gemini kontrolleres (SK-13–SK-17), med skriptet som lager stikkprøven.
 
 ### Automatisk ved hver pull request
@@ -333,8 +343,31 @@ Alle innstillingene har standardverdier, så `.env` er valgfri. Vil du endre noe
 | `MAX_UPLOAD_MB` | `20` | Største PDF som kan lastes opp, i MB (1 MB = 1024 × 1024 byte). Må være et positivt heltall. Større filer avvises med koden `FILE_TOO_LARGE`. |
 | `API_INTERNAL_URL` | `http://backend:8000` | Hvor frontenden sender `/api/*`. Leses når frontenden bygges. I utviklingsmodus: `http://localhost:8000`. |
 
+## Mappestruktur
+
+```
+backend/          FastAPI-backenden
+  app/core/       innstillinger, database, feil og sikkerhet
+  app/modules/    én mappe per del av appen: identity (konto), subjects (emner og
+                  forelesninger), files (PDF-er), generation (språkmodellen),
+                  content (kort, quiz og sammendrag) og practice (øving)
+  app/seed/       eksempelemnet og eksempelnotatene
+  alembic/        endringer i databasen
+  tests/          pytest-testene
+frontend/         Next.js-frontenden
+  app/            sidene
+  modules/        de samme delene som i backenden
+  components/     felles komponenter
+  e2e/            Playwright-testene
+docs/             testplan, kvalitet, KI-prosessen, skjermbilder og rapporten
+_bmad-output/     planleggingen (brief, PRD, arkitektur, UX, epics) og spesifikasjonen for hver story
+.logs/            sesjonsloggene
+.claude/, _bmad/  oppsettet for Claude Code og BMAD
+```
+
 ## Planleggingsdokumentene
 
+- [Product brief](_bmad-output/planning-artifacts/briefs/brief-G91-vikvald-2026-09-24/brief.md)
 - [Produktkrav (PRD)](_bmad-output/planning-artifacts/prds/prd-G91-vikvald-2026-11-09/prd.md)
 - [Arkitektur](_bmad-output/planning-artifacts/architecture/architecture-G91-vikvald-2026-11-14/ARCHITECTURE-SPINE.md) og [faglærers technology.md](_bmad-output/planning-artifacts/architecture/technology.md)
 - [UX: utseende (DESIGN.md)](_bmad-output/planning-artifacts/ux-designs/ux-G91-vikvald-2026-11-10/DESIGN.md) og [oppførsel (EXPERIENCE.md)](_bmad-output/planning-artifacts/ux-designs/ux-G91-vikvald-2026-11-10/EXPERIENCE.md)

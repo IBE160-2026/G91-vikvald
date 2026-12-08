@@ -11,6 +11,16 @@ Denne planen viser hvordan kravene i [PRD-en](../_bmad-output/planning-artifacts
 - **Brukerreisene** (de fire flytene i EXPERIENCE.md) er testet fra start til slutt med Playwright. Oversikten per steg står i [`docs/testing/brukerreiser.md`](testing/brukerreiser.md).
 - **Bør ha-kravene** (FR-42–FR-55) er ikke med i SK-1. De får sine tester når epic 7–9 bygges, og står i avsnittet [Bør ha-kravene](#bør-ha-kravene) under.
 
+## Kodegjennomgang
+
+Koden er skrevet av KI og gjennomgått på tre nivåer. Pull requestene har ingen kommentarer, fordi gjennomgangen ble ført i filer og issues:
+
+1. **Hver story** ble gjennomgått av flere uavhengige KI-gjennomgåere før den ble flettet. De så på koden uten forhåndskunnskap, på kanttilfeller og på hull i testene. Funnene og hva som ble gjort med hvert av dem, står i «Review Triage Log» nederst i spesifikasjonen for storyen i [`_bmad-output/implementation-artifacts/`](../_bmad-output/implementation-artifacts/). Til sammen 1289 funn i 51 av 53 spesifikasjoner. 382 ble rettet i koden, og resten ble avvist med begrunnelse eller utsatt. Et eksempel er story 4.1, der et sidetall som `"1"` ble godtatt som tall og ble rettet med to nye tester.
+2. **Epic 1** ble gjennomgått av Silje før kjøringen fortsatte (#67). Funnene (#68 og #69) ble rettet før epic 2. Epic 2–9 ble bygd uten at kjøringen ventet på gjennomgangen. Silje gikk gjennom dem samlet etter at alt var bygd, og lukket gjennomgangene 06.12 etter å ha prøvd hele appen selv (#133, #196, #232, #266, #311, #328, #351, #367).
+3. **Hele appen** ble prøvd av Silje i to brukertester (27.11 og 02.12) og en repetisjonsøkt (08.12). Funnene ble issues med etiketten `funn-fra-silje`: 15 til sammen med de to fra epic 1. De ble rettet 03.–06.12 eller ført som kjente begrensninger (#371, #384, #391).
+
+Valg KI tok selv under byggingen, står som issues med etiketten `kanttilfelle` (248). Feil KI gjorde og som ble rettet, står i [`korrigeringer.md`](ki-prosess/korrigeringer.md).
+
 ## Må ha-kravene (SK-1)
 
 | Krav | Hva | Automatiske tester | Manuell kontroll |
@@ -232,7 +242,8 @@ Gjennomført av Silje 08.12.2026 på emnet «Markedsføring» med Gemini. Stoffe
 - **Oversikt:** Appen ga oversikt over stoffet.
 - **Hva hjalp:** Appen var enkel og oversiktlig å bruke.
 - **Hva manglet:** Ingenting spesielt irriterte. Én feil ble funnet: en formel vises som LaTeX-kode i stedet for som formel ([#435](https://github.com/IBE160-2026/G91-vikvald/issues/435)).
-- **Semesterlinja og «Neste å øve på»:** Hjalp ikke spesielt, fordi alt stoffet var øvd på fra før. Hjelpen til å velge hva man skal øve på, ble derfor ikke prøvd ordentlig.
+- **Semesterlinja:** Viste når forelesningene var, når eksamen er og hvor lang tid det er igjen fra dagens dato. Den er en oversikt, ikke et verktøy for å velge hva man skal øve på.
+- **«Neste å øve på»:** Hjalp ikke spesielt, fordi alt stoffet var øvd på fra før. Hjelpen til å velge hva man skal øve på, ble derfor ikke prøvd ordentlig.
 
 Repetisjonen er simulert, og testen viser ikke om appen hjelper andre studenter som faktisk forbereder seg til eksamen.
 
