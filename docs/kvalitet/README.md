@@ -78,7 +78,13 @@ Modellen velges ut fra stikkprøven ([#4](https://github.com/IBE160-2026/G91-vik
 
 | Dato | Modell (`VERTEX_MODEL`) | Tenkenivå (`VERTEX_THINKING`) | Ventetid for 20 flashcards (NFR-17, mål under 2 min) | Forelesning og antall sider |
 | --- | --- | --- | --- | --- |
-| | | | | |
+| 2026-12-07 | `gemini-3.5-flash` | `low` | 12 s for 12 kort (appen målte 11 s) | AIDA-modell: aida.pdf og kap. 11.5, 12 sider |
+| 2026-12-07 | `gemini-3.5-flash` | `low` | 13 s for 15 kort (appen målte 12 s) | Markedsmiks: markedsmiksen.pdf og kap. 1.1, 6 sider |
+| 2026-12-07 | `gemini-3.5-flash` | `low` | under 14 s for 18 kort (appen målte 12 s) | Segmentering: segmentering.pdf og kap. 5.1 og 5.2, 19 sider |
+
+Ingen av forelesningene ga 20 kort, fordi appen lager så mange som notatene har stoff til (inntil 20). Ventetiden er målt med stoppeklokke fra «Lag flashcards» til kortene var ferdige. Målet i NFR-17 er nådd med god margin. Én quiz (Segmentering) feilet etter 155 s med `OutputTokenLimitExceeded` og virket ved nytt forsøk (23 s). Ingenting halvferdig ble lagret.
+
+**Modellvalget ([#4](https://github.com/IBE160-2026/G91-vikvald/issues/4)):** `gemini-3.5-flash` med tenkenivå `low` beholdes. Stikkprøven ga ingen faglige feil og riktig kilde på alle flashcards, og ventetiden er kort. Den eneste svakheten, at riktig svar ofte er lengst, skyldes instruksene og ikke modellen. Derfor ble ingen annen modell prøvd.
 
 ### Stikkprøven (SK-13, SK-14, SK-15)
 
