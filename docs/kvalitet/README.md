@@ -82,7 +82,7 @@ Modellen velges ut fra stikkprøven ([#4](https://github.com/IBE160-2026/G91-vik
 
 ### Stikkprøven (SK-13, SK-14, SK-15)
 
-CSV-fil: *(lenke når den er lagt inn)*
+CSV-fil: [`stikkprove-markedsforing.csv`](stikkprove-markedsforing.csv)
 
 Fant skriptet færre enn 25 flashcards eller 10 quizspørsmål, skriv hvor mange stikkprøven faktisk har (for eksempel «20 av 25 flashcards»), og regn andelene ut fra det.
 
@@ -91,7 +91,7 @@ Fant skriptet færre enn 25 flashcards eller 10 quizspørsmål, skriv hvor mange
 | SK-13 faglige feil i 25 flashcards | under 5 % | | | |
 | SK-14 flashcards med riktig kilde | minst 95 % | | | |
 | SK-15 quizspørsmål med nøyaktig ett riktig alternativ | alle 10 | | | |
-| SK-15 riktig svar er det lengste | høyst 35 % (høyst 3 av 10) | | | |
+| SK-15 riktig svar er det lengste | høyst 35 % (høyst 3 av 10) | 5 av 10 (50 %) | nei | Instruksene ble strammet inn 4. desember ([#385](https://github.com/IBE160-2026/G91-vikvald/issues/385), PR #406), og to prøver etterpå ga 3 og 4 av 10. Stikkprøven er laget etter endringen og ga 5 av 10, så til sammen 12 av 30 (40 %). Forskjellene er små (3–15 tegn). En instruks alene holder ikke dette under grensen. Det er ikke rettet før kodestoppen. En kontroll i koden som måler lengdene er videre arbeid. |
 
 ### SK-16: formler
 
