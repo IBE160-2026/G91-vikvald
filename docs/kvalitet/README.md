@@ -88,10 +88,12 @@ Fant skriptet færre enn 25 flashcards eller 10 quizspørsmål, skriv hvor mange
 
 | Krav | Mål | Resultat | Nådd? | Hva ble gjort hvis ikke |
 | --- | --- | --- | --- | --- |
-| SK-13 faglige feil i 25 flashcards | under 5 % | | | |
-| SK-14 flashcards med riktig kilde | minst 95 % | | | |
-| SK-15 quizspørsmål med nøyaktig ett riktig alternativ | alle 10 | | | |
+| SK-13 faglige feil i 25 flashcards | under 5 % | 0 av 25 (0 %) | ja | |
+| SK-14 flashcards med riktig kilde | minst 95 % | 25 av 25 (100 %) | ja | |
+| SK-15 quizspørsmål med nøyaktig ett riktig alternativ | alle 10 | 10 av 10 | ja | |
 | SK-15 riktig svar er det lengste | høyst 35 % (høyst 3 av 10) | 5 av 10 (50 %) | nei | Instruksene ble strammet inn 4. desember ([#385](https://github.com/IBE160-2026/G91-vikvald/issues/385), PR #406), og to prøver etterpå ga 3 og 4 av 10. Stikkprøven er laget etter endringen og ga 5 av 10, så til sammen 12 av 30 (40 %). Forskjellene er små (3–15 tegn). En instruks alene holder ikke dette under grensen. Det er ikke rettet før kodestoppen. En kontroll i koden som måler lengdene er videre arbeid. |
+
+Vurdert av Silje 8. desember 2026 mot læreboka og notatene. To quizspørsmål (rad 27 og 28) er faglig riktige, men svaret står ikke på siden de viser til. Siden handler om temaet, så svaret er en slutning Gemini har trukket selv. SK-14 gjelder bare flashcards, så dette teller ikke i tabellen, men det viser at kilden på et quizspørsmål ikke alltid kan brukes til å sjekke svaret.
 
 ### SK-16: formler
 
