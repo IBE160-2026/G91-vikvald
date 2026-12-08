@@ -199,14 +199,14 @@ Kontrolleres for hånd av Silje ([#296](https://github.com/IBE160-2026/G91-vikva
 
 ### NFR-15: nettlesere
 
-`frontend/e2e/kjerneflyt.spec.ts` går gjennom kjerneflyten i nettleseren og fører navnet og versjonen på nettleseren på testen. Den kjøres i en installert nettleser med `E2E_BROWSERS`, for eksempel `E2E_BROWSERS=chrome npx playwright test --project=chrome` i `frontend/`. Edge fantes ikke på maskinen, og Safari skal kontrolleres i selve Safari, ikke i WebKit-motoren til Playwright. Begge er Siljes ([#297](https://github.com/IBE160-2026/G91-vikvald/issues/297) og [#298](https://github.com/IBE160-2026/G91-vikvald/issues/298)). Safari kan kuttes (kuttrekkefølge punkt 3 i PRD-en).
+`frontend/e2e/kjerneflyt.spec.ts` går gjennom kjerneflyten i nettleseren og fører navnet og versjonen på nettleseren på testen. Den kjøres i en installert nettleser med `E2E_BROWSERS`, for eksempel `E2E_BROWSERS=chrome npx playwright test --project=chrome` i `frontend/`. Edge fantes ikke på maskinen før 08.12, da den ble installert for testen, og Safari skal kontrolleres i selve Safari, ikke i WebKit-motoren til Playwright. Begge er Siljes ([#297](https://github.com/IBE160-2026/G91-vikvald/issues/297) og [#298](https://github.com/IBE160-2026/G91-vikvald/issues/298)). Safari kan kuttes (kuttrekkefølge punkt 3 i PRD-en).
 
 **Framgangsmåte for Edge og Safari.** Start appen med `docker compose up` og åpne http://localhost:3000 i nyeste Edge eller Safari. Gå gjennom kjerneflyten for hånd: logg inn → nytt emne og forelesning → last opp PDF og godta vilkår → lag og øv på flashcards → lag og ta quiz → logg ut. Er Edge installert, kan du i stedet kjøre `E2E_BROWSERS=msedge npx playwright test --project=msedge` i `frontend/`. Finn versjonsnummeret i «Om»-menyen (Edge: Innstillinger → Om Microsoft Edge; Safari: Safari → Om Safari), og før versjon, dato, commit og funn i tabellen.
 
 | Nettleser | Versjon | Dato | Commit | Hvem | Hvordan | Resultat |
 | --- | --- | --- | --- | --- | --- | --- |
 | Chrome | 158.0.8127.37 | 2026-11-23 | `c51bfa2` | KI (autonom kjøring) | `E2E_BROWSERS=chrome npx playwright test --project=chrome` | Bestått |
-| Edge | – | – | – | – | – | Ikke testet. Valgt bort 02.12.2026, se [`beslutninger.md`](ki-prosess/beslutninger.md) |
+| Edge | 158.0.4370.61 (Offisiell build) (arm64) | 2026-12-08 | `7266f37` | Silje | Kjerneflyten for hånd i Edge | Bestått. Ingenting var annerledes enn i Chrome |
 | Safari | 26.6.2 (21624.5.1.11.3) | 2026-12-06 | `1f5f79e` | Silje | Kjerneflyten for hånd i Safari | Bestått. Ingenting var annerledes enn i Chrome |
 
 ### SK-12: bare tastatur

@@ -230,3 +230,4 @@
 - [ ] 2026-12-07 [rettelser-fra-brukertesten](935-2026-12-03-17-01-57-rettelser-fra-brukertesten.md) — nevn i rapporten at én quiz på 19 sider feilet med `OutputTokenLimitExceeded` og virket ved nytt forsøk (#377)
 - [ ] 2026-12-08 [stikkprove-og-modellvalg](934-2026-12-08-15-07-39-stikkprove-og-modellvalg.md) — nevn i rapporten at SK-15 (riktig svar lengst) ikke er nådd, med kodekontroll som videre arbeid, og at kilden på quizspørsmål ikke alltid viser svaret (#377)
 - [ ] 2026-12-08 [sk-18-repetisjonsokt](933-2026-12-08-15-18-24-sk-18-repetisjonsokt.md) — formler fra Gemini vises som LaTeX-kode, kjent begrensning (#435)
+- [ ] 2026-12-08 [edge-test](929-2026-12-08-16-09-55-edge-test.md) — gå gjennom arkitekturen med Silje før rapporten skrives (#377)
