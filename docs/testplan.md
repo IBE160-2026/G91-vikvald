@@ -94,27 +94,27 @@ Resultatkolonnen fylles ut i story 6.6 (den avsluttende kontrollen) og når rapp
 
 | Kriterium | Hva | Hvor det kontrolleres | Resultat |
 | --- | --- | --- | --- |
-| SK-2 | Studenten ser og endrer bare sitt eget innhold (FR-4) | Automatisk: testene for FR-4, særlig `backend/tests/test_ownership.py` | |
-| SK-3 | Alle sidetall i kildene finnes i fila (FR-20, FR-32, FR-39) | Automatisk: testene for FR-20, FR-32 og FR-39, og for FR-38, som forkaster innhold med sidetall som ikke finnes i fila | |
-| SK-4 | Ugyldig innhold forkastes, og studenten får beskjed om færre (FR-38, FR-18) | Automatisk: `test_sk4_…` i `backend/tests/test_jobs.py`, `backend/tests/test_quiz.py` og `backend/tests/test_generation.py`, med `mock-invalid` | |
-| SK-5 | Forklaringen i quizen vises først etter bekreftet svar (FR-35) | Automatisk: testene for FR-35 | |
-| SK-6 | Redigere og slette kort, og bekreftelse før sletting (FR-5, FR-12, FR-14, FR-27) | Automatisk: testene for FR-5, FR-12, FR-14 og FR-27 | |
-| SK-7 | Word, for store filer og PDF uten tekst avvises med riktig beskjed (FR-9, FR-10, NFR-16) | Automatisk: testene for FR-9 og FR-10 (se radene over), og `test_nfr16_…` i `backend/tests/test_files.py` | |
-| SK-8 | Feiler genereringen, lagres ingenting halvferdig (FR-21) | Automatisk: testene for FR-21 og `test_sk8_…` i `backend/tests/test_jobs.py` | |
+| SK-2 | Studenten ser og endrer bare sitt eget innhold (FR-4) | Automatisk: testene for FR-4, særlig `backend/tests/test_ownership.py` || Bestått 08.12.2026, se «Kjøringen 08.12» under |
+| SK-3 | Alle sidetall i kildene finnes i fila (FR-20, FR-32, FR-39) | Automatisk: testene for FR-20, FR-32 og FR-39, og for FR-38, som forkaster innhold med sidetall som ikke finnes i fila || Bestått 08.12.2026, se «Kjøringen 08.12» under |
+| SK-4 | Ugyldig innhold forkastes, og studenten får beskjed om færre (FR-38, FR-18) | Automatisk: `test_sk4_…` i `backend/tests/test_jobs.py`, `backend/tests/test_quiz.py` og `backend/tests/test_generation.py`, med `mock-invalid` || Bestått 08.12.2026, se «Kjøringen 08.12» under |
+| SK-5 | Forklaringen i quizen vises først etter bekreftet svar (FR-35) | Automatisk: testene for FR-35 || Bestått 08.12.2026, se «Kjøringen 08.12» under |
+| SK-6 | Redigere og slette kort, og bekreftelse før sletting (FR-5, FR-12, FR-14, FR-27) | Automatisk: testene for FR-5, FR-12, FR-14 og FR-27 || Bestått 08.12.2026, se «Kjøringen 08.12» under |
+| SK-7 | Word, for store filer og PDF uten tekst avvises med riktig beskjed (FR-9, FR-10, NFR-16) | Automatisk: testene for FR-9 og FR-10 (se radene over), og `test_nfr16_…` i `backend/tests/test_files.py` || Bestått 08.12.2026, se «Kjøringen 08.12» under |
+| SK-8 | Feiler genereringen, lagres ingenting halvferdig (FR-21) | Automatisk: testene for FR-21 og `test_sk8_…` i `backend/tests/test_jobs.py` || Bestått 08.12.2026, se «Kjøringen 08.12» under |
 | SK-9 | Universell utforming kontrolleres automatisk på alle sider (NFR-13) | Automatisk: axe i Playwright-testene, blant annet brukerreisene, og `frontend/e2e/universell-utforming.spec.ts` på alle sidene og tilstandene story 6.6 lister | Bestått 2026-11-23 (KI, autonom kjøring): ingen axe-brudd på sidene og tilstandene story 6.6 lister, i 1280 og 768 px, heller ikke med eksempelemnet. Jobbstatus, feilet generering og avviste opplastinger er sjekket med axe i brukerreisetestene (`e2e/brukerreiser/`). Se «Resultater fra den avsluttende kontrollen» |
-| SK-10 | Huskeregelen stemmer med forbokstavene (FR-44, FR-45) | Automatisk: testene for FR-43, FR-44 og FR-45 i `backend/tests/test_models.py` (genererte modellkort med feil huskeregel forkastes). Huskeregelen studenten skriver selv (FR-46), sjekkes bare for tomt felt (AR-4) | |
+| SK-10 | Huskeregelen stemmer med forbokstavene (FR-44, FR-45) | Automatisk: testene for FR-43, FR-44 og FR-45 i `backend/tests/test_models.py` (genererte modellkort med feil huskeregel forkastes). Huskeregelen studenten skriver selv (FR-46), sjekkes bare for tomt felt (AR-4) || Bestått 08.12.2026, se «Kjøringen 08.12» under |
 | SK-11 | Appen starter etter README fra en ren kopi, uten nøkler eller kontoer (NFR-1, NFR-2) | Manuelt: se «SK-11: ren kopi» under | Bestått 07.12.2026, se under |
 | SK-12 | Hele kjerneflyten med bare tastatur (NFR-8, NFR-13) | Manuelt i story 6.6, av Silje ([#295](https://github.com/IBE160-2026/G91-vikvald/issues/295)). Se «SK-12: bare tastatur» under | Bestått 06.12.2026, se under |
-| SK-13 | Under 5 % faglige feil i 50 flashcards fra Gemini | Manuelt i story 6.6, av Silje mot læreboka. Resultat som CSV i `docs/kvalitet/`, se [`docs/kvalitet/README.md`](kvalitet/README.md) ([#299](https://github.com/IBE160-2026/G91-vikvald/issues/299)). Redusert til 25 flashcards og 10 quizspørsmål, se beslutningen 2026-12-02 i `docs/ki-prosess/beslutninger.md`. | |
-| SK-14 | Minst 95 % av kortene viser til riktig side | Manuelt i story 6.6, samme stikkprøve som SK-13, se [`docs/kvalitet/README.md`](kvalitet/README.md) ([#299](https://github.com/IBE160-2026/G91-vikvald/issues/299)) | |
-| SK-15 | 20 quizspørsmål: ett riktig alternativ, det riktige er det lengste i høyst 35 % (FR-31) | Manuelt i story 6.6, av Silje, se [`docs/kvalitet/README.md`](kvalitet/README.md) ([#299](https://github.com/IBE160-2026/G91-vikvald/issues/299)). Redusert til 25 flashcards og 10 quizspørsmål, se beslutningen 2026-12-02 i `docs/ki-prosess/beslutninger.md`. | |
+| SK-13 | Under 5 % faglige feil i 50 flashcards fra Gemini | Manuelt i story 6.6, av Silje mot læreboka. Resultat som CSV i `docs/kvalitet/`, se [`docs/kvalitet/README.md`](kvalitet/README.md) ([#299](https://github.com/IBE160-2026/G91-vikvald/issues/299)). Redusert til 25 flashcards og 10 quizspørsmål, se beslutningen 2026-12-02 i `docs/ki-prosess/beslutninger.md`. || Bestått 08.12.2026: 0 av 25 flashcards med faglige feil, se [`docs/kvalitet/README.md`](kvalitet/README.md) |
+| SK-14 | Minst 95 % av kortene viser til riktig side | Manuelt i story 6.6, samme stikkprøve som SK-13, se [`docs/kvalitet/README.md`](kvalitet/README.md) ([#299](https://github.com/IBE160-2026/G91-vikvald/issues/299)) || Bestått 08.12.2026: 25 av 25 flashcards med riktig kilde |
+| SK-15 | 20 quizspørsmål: ett riktig alternativ, det riktige er det lengste i høyst 35 % (FR-31) | Manuelt i story 6.6, av Silje, se [`docs/kvalitet/README.md`](kvalitet/README.md) ([#299](https://github.com/IBE160-2026/G91-vikvald/issues/299)). Redusert til 25 flashcards og 10 quizspørsmål, se beslutningen 2026-12-02 i `docs/ki-prosess/beslutninger.md`. || Delvis bestått 08.12.2026: 10 av 10 med ett riktig alternativ, men riktig svar er lengst i 5 av 10, og målet er høyst 3 |
 | SK-16 | Formlene fra en side Silje har skrevet selv, gjengis riktig (FR-40) | Manuelt i story 6.6, av Silje, se [`docs/kvalitet/README.md`](kvalitet/README.md) ([#300](https://github.com/IBE160-2026/G91-vikvald/issues/300)) | Kuttet 06.12.2026. Regelen er målt med PyMuPDF (#9), men ikke prøvd med Gemini i appen |
-| SK-17 | Minst 80 % av overskriftene i notatene har minst ett kort | Manuelt i story 6.6. Instruksen ber om spredning over overskriftene (`backend/tests/test_instructions.py`). Se [`docs/kvalitet/README.md`](kvalitet/README.md) ([#299](https://github.com/IBE160-2026/G91-vikvald/issues/299)) | |
+| SK-17 | Minst 80 % av overskriftene i notatene har minst ett kort | Manuelt i story 6.6. Instruksen ber om spredning over overskriftene (`backend/tests/test_instructions.py`). Se [`docs/kvalitet/README.md`](kvalitet/README.md) ([#299](https://github.com/IBE160-2026/G91-vikvald/issues/299)) || Bestått 08.12.2026: 30 av 33 overskrifter har minst ett kort (91 %) |
 | SK-18 | Repetisjonsøkt med eget stoff og egenrefleksjon | Manuelt, av Silje, i rapporten | Gjennomført 08.12.2026, se «SK-18: repetisjonsøkt» under |
-| SK-19 | KI-bruken er dokumentert | `docs/ki-prosess/` og sesjonsloggene i `.logs/` | |
-| SK-20 | Resultatet av en økt lagres, også avbrutt, og «Neste å øve på» følger FR-58 (FR-56, FR-58) | Automatisk: testene for FR-56 og FR-58 og `test_sk20_…`/`SK-20` | |
-| SK-21 | Demomodellen gir samme innhold to ganger og følger NFR-2a | Automatisk: `test_sk21_…`/`test_nfr2a_…` i `backend/tests/test_generation.py`, `backend/tests/test_jobs.py` og `backend/tests/test_quiz.py` | |
-| SK-22 | Semesterlinja viser øvd, ikke øvd og uker til eksamen (FR-57) | Automatisk: testene for FR-57 og `SK-22` | |
+| SK-19 | KI-bruken er dokumentert | `docs/ki-prosess/` og sesjonsloggene i `.logs/` || Bestått 08.12.2026: `docs/ki-prosess/` og sesjonsloggene i `.logs/` er oppdatert |
+| SK-20 | Resultatet av en økt lagres, også avbrutt, og «Neste å øve på» følger FR-58 (FR-56, FR-58) | Automatisk: testene for FR-56 og FR-58 og `test_sk20_…`/`SK-20` || Bestått 08.12.2026, se «Kjøringen 08.12» under |
+| SK-21 | Demomodellen gir samme innhold to ganger og følger NFR-2a | Automatisk: `test_sk21_…`/`test_nfr2a_…` i `backend/tests/test_generation.py`, `backend/tests/test_jobs.py` og `backend/tests/test_quiz.py` || Bestått 08.12.2026, se «Kjøringen 08.12» under |
+| SK-22 | Semesterlinja viser øvd, ikke øvd og uker til eksamen (FR-57) | Automatisk: testene for FR-57 og `SK-22` || Bestått 08.12.2026, se «Kjøringen 08.12» under |
 
 ## SK-11: ren kopi
 
@@ -235,3 +235,10 @@ Gjennomført av Silje 08.12.2026 på emnet «Markedsføring» med Gemini. Stoffe
 - **Semesterlinja og «Neste å øve på»:** Hjalp ikke spesielt, fordi alt stoffet var øvd på fra før. Hjelpen til å velge hva man skal øve på, ble derfor ikke prøvd ordentlig.
 
 Repetisjonen er simulert, og testen viser ikke om appen hjelper andre studenter som faktisk forbereder seg til eksamen.
+
+## Kjøringen 08.12
+
+Backend og frontend er kjørt på `14be779`. Siden den rene kopien 07.12 er bare dokumentasjon endret.
+- **GitHub Actions:** backend 1069 av 1069 og frontend 1119 av 1119 grønne ([kjøringen](https://github.com/IBE160-2026/G91-vikvald/actions/runs/48081792236)).
+- **Lokalt:** frontend 1119 av 1119. Backend 1064 av 1069. De fem som feilet (`test_ar3_vertex_uten_prosjekt_…` og fire varianter av `test_ar11_vertex_missing_setting_…`), sjekker at backenden stopper når innstillingene for Gemini mangler. Lokalt fant backenden dem i `.env`, der Gemini er satt opp. Uten `.env` er de grønne. Hos sensor, som kloner uten `.env`, skjer ikke dette.
+- **Playwright** er ikke kjørt på nytt. Siste kjøring var 217 av 217 fra ren kopi 07.12 (`fc81239`), og ingen kode er endret siden.
