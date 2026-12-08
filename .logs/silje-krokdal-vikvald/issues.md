@@ -62,7 +62,7 @@
 - [x] 2026-11-20 [story-1-2-ci](992-2026-11-20-18-51-11-story-1-2-ci.md) — sjekk at story 1.3 leser `LLM_PROVIDER`, slik at `mock` i CI får virkning (løst 2026-11-20: `fdcbb31`)
 - [x] 2026-11-20 [story-1-3-feil-og-innstillinger](991-2026-11-20-19-06-59-story-1-3-feil-og-innstillinger.md) — godkjenn eller skriv egne feiltekster for kodene som viser reserveteksten (#41) (lukket 2026-12-07: issuen er lukket på GitHub)
 - [x] 2026-11-20 [story-1-3-feil-og-innstillinger](991-2026-11-20-19-06-59-story-1-3-feil-og-innstillinger.md) — se over kanttilfellene om HTTP-feilkoder, feltnavn i `/api/config` og tom verdi i `.env` (#42, #43, #44) (lukket 2026-12-07: issuen er lukket på GitHub)
-- [ ] 2026-11-20 [story-1-3-feil-og-innstillinger](991-2026-11-20-19-06-59-story-1-3-feil-og-innstillinger.md) — les over forklaringene av bryterne i README (skrevet av KI)
+- [x] 2026-11-20 [story-1-3-feil-og-innstillinger](991-2026-11-20-19-06-59-story-1-3-feil-og-innstillinger.md) — les over forklaringene av bryterne i README (skrevet av KI) (løst 2026-12-08: lest av Silje, uendret)
 - [x] 2026-11-20 [story-1-4-opprett-konto](990-2026-11-20-19-32-44-story-1-4-opprett-konto.md) — avgjør om felles komponenter uten shadcn/ui er greit (avvik fra technology.md) (#46) (løst 2026-11-20, #68)
 - [x] 2026-11-20 [story-1-4-opprett-konto](990-2026-11-20-19-32-44-story-1-4-opprett-konto.md) — se over e-postregelen og statuskode 422 for valideringskodene (#47, #49) (lukket 2026-12-07: issuen er lukket på GitHub)
 - [x] 2026-11-20 [story-1-4-opprett-konto](990-2026-11-20-19-32-44-story-1-4-opprett-konto.md) — avgjør om `JWT_SECRET` skal ha minstelengde utenfor `local` (#48) (lukket 2026-12-07: issuen er lukket på GitHub)
