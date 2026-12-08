@@ -4,6 +4,8 @@ Viktige valg med begrunnelse. Nyeste først.
 
 | Dato | Beslutning | Begrunnelse | Spor |
 |---|---|---|---|
+| 2026-12-08 | Modellen blir `gemini-3.5-flash` med tenkenivå `low`, slik `.env.example` allerede har. | Stikkprøven ga 0 faglige feil og riktig kilde på alle 25 flashcards, og ventetiden var 11–14 s. Det er ikke prøvd andre modeller i stikkprøven. | #4, #299 |
+| 2026-12-08 | SK-15 (riktig svar er det lengste) føres som ikke nådd: 5 av 10 i stikkprøven. Instruksene endres ikke, og det lages ikke ny quiz. | Det er sju dager til fristen, og en ny stikkprøve måtte vurderes på nytt. Instruksen er allerede strammet inn uten at det holdt, så en kontroll i koden ville vært neste steg. Den nevnes som videre arbeid i rapporten. | #299, `1a089b1` |
 | 2026-12-07 | PRD-en har fått avsnittet «Endringer under byggingen» med fem avvik: stikkprøven 25/10, formeltesten kuttet, Edge ikke testet, kodestopp 7.12 og fritekst i «Neste å øve på». Kjente begrensninger og åpne punkter er oppdatert. Briefen er uendret, bortsett fra én linje som viser til PRD-en. | PRD-en skal stemme med det som er bygd, og avvikene skal være synlige, slik faglærer trakk fram som en styrke. Briefen viser hvor prosjektet startet. | `fb90b12` |
 | 2026-12-06 | Kravet om grønne tester slås ikke på i GitHub. Vi fletter fortsatt bare når testene er grønne. | Repoet eies av emneorganisasjonen, og jeg har ikke tilgang til innstillingene. | #376 |
 | 2026-12-06 | Jeg kuttet formeltesten (SK-16) og fører den som ikke testet i rapporten. | Den var ikke med i tidsplanen, og stikkprøven og rapporten er viktigere før fristen. Regelen for sider med formler er målt med PyMuPDF, men ikke prøvd med Gemini i appen. | #300, #278, #9 |

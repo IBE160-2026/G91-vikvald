@@ -78,20 +78,28 @@ Modellen velges ut fra stikkprøven ([#4](https://github.com/IBE160-2026/G91-vik
 
 | Dato | Modell (`VERTEX_MODEL`) | Tenkenivå (`VERTEX_THINKING`) | Ventetid for 20 flashcards (NFR-17, mål under 2 min) | Forelesning og antall sider |
 | --- | --- | --- | --- | --- |
-| | | | | |
+| 2026-12-07 | `gemini-3.5-flash` | `low` | 12 s for 12 kort (appen målte 11 s) | AIDA-modell: aida.pdf og kap. 11.5, 12 sider |
+| 2026-12-07 | `gemini-3.5-flash` | `low` | 13 s for 15 kort (appen målte 12 s) | Markedsmiks: markedsmiksen.pdf og kap. 1.1, 6 sider |
+| 2026-12-07 | `gemini-3.5-flash` | `low` | under 14 s for 18 kort (appen målte 12 s) | Segmentering: segmentering.pdf og kap. 5.1 og 5.2, 19 sider |
+
+Ingen av forelesningene ga 20 kort, fordi appen lager så mange som notatene har stoff til (inntil 20). Ventetiden er målt med stoppeklokke fra «Lag flashcards» til kortene var ferdige. Målet i NFR-17 er nådd med god margin. Én quiz (Segmentering) feilet etter 155 s med `OutputTokenLimitExceeded` og virket ved nytt forsøk (23 s). Ingenting halvferdig ble lagret.
+
+**Modellvalget ([#4](https://github.com/IBE160-2026/G91-vikvald/issues/4)):** `gemini-3.5-flash` med tenkenivå `low` beholdes. Stikkprøven ga ingen faglige feil og riktig kilde på alle flashcards, og ventetiden er kort. Den eneste svakheten, at riktig svar ofte er lengst, skyldes instruksene og ikke modellen. Derfor ble ingen annen modell prøvd.
 
 ### Stikkprøven (SK-13, SK-14, SK-15)
 
-CSV-fil: *(lenke når den er lagt inn)*
+CSV-fil: [`stikkprove-markedsforing.csv`](stikkprove-markedsforing.csv)
 
 Fant skriptet færre enn 25 flashcards eller 10 quizspørsmål, skriv hvor mange stikkprøven faktisk har (for eksempel «20 av 25 flashcards»), og regn andelene ut fra det.
 
 | Krav | Mål | Resultat | Nådd? | Hva ble gjort hvis ikke |
 | --- | --- | --- | --- | --- |
-| SK-13 faglige feil i 25 flashcards | under 5 % | | | |
-| SK-14 flashcards med riktig kilde | minst 95 % | | | |
-| SK-15 quizspørsmål med nøyaktig ett riktig alternativ | alle 10 | | | |
-| SK-15 riktig svar er det lengste | høyst 35 % (høyst 3 av 10) | | | |
+| SK-13 faglige feil i 25 flashcards | under 5 % | 0 av 25 (0 %) | ja | |
+| SK-14 flashcards med riktig kilde | minst 95 % | 25 av 25 (100 %) | ja | |
+| SK-15 quizspørsmål med nøyaktig ett riktig alternativ | alle 10 | 10 av 10 | ja | |
+| SK-15 riktig svar er det lengste | høyst 35 % (høyst 3 av 10) | 5 av 10 (50 %) | nei | Instruksene ble strammet inn 4. desember ([#385](https://github.com/IBE160-2026/G91-vikvald/issues/385), PR #406), og to prøver etterpå ga 3 og 4 av 10. Stikkprøven er laget etter endringen og ga 5 av 10, så til sammen 12 av 30 (40 %). Forskjellene er små (3–15 tegn). En instruks alene holder ikke dette under grensen. Det er ikke rettet før kodestoppen. En kontroll i koden som måler lengdene er videre arbeid. |
+
+Vurdert av Silje 8. desember 2026 mot læreboka og notatene. To quizspørsmål (rad 27 og 28) er faglig riktige, men svaret står ikke på siden de viser til. Siden handler om temaet, så svaret er en slutning Gemini har trukket selv. SK-14 gjelder bare flashcards, så dette teller ikke i tabellen, men det viser at kilden på et quizspørsmål ikke alltid kan brukes til å sjekke svaret.
 
 ### SK-16: formler
 
@@ -105,4 +113,6 @@ Kort laget fra en side med formler som Silje har skrevet selv. Henger sammen med
 
 | Dato | Overskrifter i notatene | Med minst ett kort | Andel (mål minst 80 %) | Nådd? | Hva ble gjort hvis ikke |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
+| 2026-12-08 | 33 (7 i egne notater, 26 i kapitlene fra boka) | 30 | 91 % | ja | |
+
+Vurdert av Silje mot alle 45 flashcardene i emnet. Avkrysningen står i [`sk17-overskrifter.csv`](sk17-overskrifter.csv). Overskriftene er hentet fra PDF-ene etter skriftstørrelse. Overskrifter som ikke er fagstoff (Learning Objectives, Key Takeaway, Review Questions, References, YouTube Video, Kilde) er ikke telt med. Tre overskrifter har ingen kort: «Creating Offerings That Have Value» og «Communicating Offerings» (kap. 1.1) og «Fordeler med segmentering» (egne notater). Den første opptellingen ble gjort mot de 25 kortene i stikkprøven og ga 28 av 33. Den ble rettet til alle kortene, fordi SK-17 gjelder alt appen lager.
