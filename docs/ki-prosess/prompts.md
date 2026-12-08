@@ -2,6 +2,12 @@
 
 Nyeste først. Brukt med Claude Code. Prompts skrevet før 2026-11-05 er hentet tilbake fra øktene.
 
+## 2026-12-08: Har KI lest sensorveiledningen?
+
+> har du lest sensorveiledning eller bare tips til tema?
+
+**Resultat:** KI hadde bare lest oppsummeringen. Silje la sensorveiledningen på skrivebordet, og KI leste den. Det rettet anslaget for kodekvalitet og viste tre mangler i README, som ble lagt inn (`9acc5ea`).
+
 ## 2026-12-08: Er appen klar til innlevering?
 
 > dersom refleksjonsrapporten ikke hadde vært en del av oppgaven, hadde det vært 100% klart til innlevering?
