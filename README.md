@@ -36,6 +36,8 @@ Bare port 3000 er åpen ut av Docker.
 | Python | 3.12 | Backend-testene og utviklingsmodus |
 | [uv](https://docs.astral.sh/uv/) | 0.12 eller nyere | Installerer Python-pakkene fra `backend/uv.lock` |
 
+Appen er testet på macOS (Apple silicon) med Docker Desktop. Den er ikke testet på Windows eller Linux, men skal virke der med Docker Desktop.
+
 ## Hent koden
 
 Hent en kopi av repoet og gå inn i mappa:
