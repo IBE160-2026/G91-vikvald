@@ -2,6 +2,18 @@
 
 Nyeste først. Brukt med Claude Code. Prompts skrevet før 2026-11-05 er hentet tilbake fra øktene.
 
+## 2026-12-08: Er appen klar til innlevering?
+
+> dersom refleksjonsrapporten ikke hadde vært en del av oppgaven, hadde det vært 100% klart til innlevering?
+
+**Resultat:** KI sjekket repoet mot vurderingskriteriene og fant at 16 rader i resultatkolonnen i testplanen var tomme, og at denne fila ikke var oppdatert siden 26.11. Testene ble kjørt, og testplanen fikk resultatene (branchen `docs/testplan-resultater`).
+
+## 2026-12-08: Hvem vurderer dekningen av overskriftene (SK-17)?
+
+> kan du gjøre det eller er noe jeg må gjøre?
+
+**Resultat:** KI svarte at vurderingen må gjøres av Silje, etter beslutningen 2026-11-13 om at KI ikke vurderer innhold laget av KI. KI laget avkrysningslister, og Silje krysset av selv. Se [`docs/kvalitet/sk17-overskrifter.csv`](../kvalitet/sk17-overskrifter.csv) og PR #434.
+
 ## 2026-11-26: Brukerreisetestene utvidet etter epic 9
 
 En subagent i den autonome kjøringen utvidet brukerreisetestene etter epic 9, slik avsnittet «Brukerreiser» i [autonom-kjoring.md](../../_bmad-output/implementation-artifacts/autonom-kjoring.md) sier. Oppdraget var steg 11 i flyt 1 («Lag sammendrag» og sammendragssiden med kilde på hvert punkt), å sjekke om andre steg nevner sammendrag, og at alle stegene i alle fire flytene står som testet.
