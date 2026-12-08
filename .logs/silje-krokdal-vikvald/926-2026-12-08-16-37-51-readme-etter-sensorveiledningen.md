@@ -26,6 +26,7 @@ Silje spurte om KI hadde lest sensorveiledningen eller bare oppsummeringen. KI h
 - **Prosjekt-ID-en** til Google Cloud ligger i historikken fra testskriptet 05.11 (#10). Den er ikke en hemmelighet og blir liggende, siden omskriving av historikken krever tvungen push.
 - **Andre gjennomgang** av sensorveiledningen: README sier nå at appen er testet på macOS, ikke på Windows eller Linux. Tre prompts i `prompts.md` fikk henvisning til commit eller issue (Wikipedia-prompten er fra 02.12, ikke fra i dag, som KI først sa). Én ubrukt variabel i en testfil (`lecture-page.test.tsx`) er latt være på grunn av kodestoppen.
 - **Tredje gjennomgang**, med hele PDF-en lest på nytt side for side: README lenker nå til «Endringer fra briefen» i PRD-en (kriterium 2), og forklarer at fem backendtester feiler når `.env` for Gemini ligger i rota (varseltegnet «Testene feiler»). Selve testene er ikke endret på grunn av kodestoppen.
+- **Fordelingen av commits:** Silje forklarte hullet i september–oktober. Briefen ble laget til faglærerens frist, og deretter var det teori i undervisningen til PRD-en. Ført under 2.4 i `docs/rapport-grunnlag.md`.
 - Minnet er oppdatert: vurderinger mot sensorveiledningen skal bygge på selve PDF-en.
 
 ### Åpne punkter
