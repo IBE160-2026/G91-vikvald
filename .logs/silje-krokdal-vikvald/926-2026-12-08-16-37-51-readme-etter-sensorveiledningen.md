@@ -27,6 +27,8 @@ Silje spurte om KI hadde lest sensorveiledningen eller bare oppsummeringen. KI h
 - **Andre gjennomgang** av sensorveiledningen: README sier nå at appen er testet på macOS, ikke på Windows eller Linux. Tre prompts i `prompts.md` fikk henvisning til commit eller issue (Wikipedia-prompten er fra 02.12, ikke fra i dag, som KI først sa). Én ubrukt variabel i en testfil (`lecture-page.test.tsx`) er latt være på grunn av kodestoppen.
 - **Tredje gjennomgang**, med hele PDF-en lest på nytt side for side: README lenker nå til «Endringer fra briefen» i PRD-en (kriterium 2), og forklarer at fem backendtester feiler når `.env` for Gemini ligger i rota (varseltegnet «Testene feiler»). Selve testene er ikke endret på grunn av kodestoppen.
 - **Fordelingen av commits:** Silje forklarte hullet i september–oktober. Briefen ble laget til faglærerens frist, og deretter var det teori i undervisningen til PRD-en. Ført under 2.4 i `docs/rapport-grunnlag.md`.
+- **Vurdering mot hele sensorveiledningen:** KIs anslag er B nær A på kriterium 1, A på 2, 3, 6 og 7, A–B på 4 og B på 5, til sammen rundt 4,4–4,6. KI har laget mye av det som vurderes, så anslaget er ikke nøytralt. 25 punkter som må forklares i rapporten, er ført i `docs/rapport-grunnlag.md`. Silje la til at faglæreren brukte `/goal` til å bygge eksempelprosjektet.
+- **Korrigering:** rapportgrunnlaget sa at Silje gikk gjennom epicene under kjøringen. Rettet (`cb027ac`) og ført i `korrigeringer.md`.
 - Minnet er oppdatert: vurderinger mot sensorveiledningen skal bygge på selve PDF-en.
 
 ### Åpne punkter
