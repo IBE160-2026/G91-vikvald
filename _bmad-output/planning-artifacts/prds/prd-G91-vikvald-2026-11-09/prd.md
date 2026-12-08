@@ -227,7 +227,7 @@ Appen skal kunne brukes av alle, også med tastatur eller skjermleser. Kravene b
 ### Skjermstørrelser og nettlesere
 
 - **NFR-14** Appen er laget for PC. Den skal fungere uten vannrett rulling i vinduer som er ned til 768 piksler brede, og når teksten er forstørret til 200 %. Mobil er ikke med i MVP.
-- **NFR-15** Appen fungerer i siste versjon av Chrome, Safari og Edge. Edge er ikke testet, se «Endringer under byggingen» *(endret 2026-12-07)*.
+- **NFR-15** Appen fungerer i siste versjon av Chrome, Safari og Edge. Edge ble testet 08.12.2026, etter avviket i «Endringer under byggingen» *(endret 2026-12-07)*.
 
 ### Grenser og ventetid
 
@@ -381,7 +381,7 @@ Disse avvikene fra PRD-en ble bestemt under byggingen og står i [`docs/ki-prose
 |---|---|---|
 | Stikkprøve på 50 flashcards og 20 quizspørsmål (SK-13 til SK-15) | 25 flashcards og 10 quizspørsmål | Tiden fram til innlevering. Målet er det samme, men med 25 kort betyr under 5 % at høyst ett kort kan ha faglig feil, og hvert av de 10 quizspørsmålene teller 10 % i SK-15. Resultatet er mindre sikkert, og det står i `docs/kvalitet/`. Beslutning 2026-12-02. |
 | Formelregelen testes på kjente testsider (FR-40, SK-16) | Formeltesten er kuttet. Regelen er bygd, men ikke prøvd med Gemini | Stikkprøven og rapporten er viktigere før fristen. Beslutning 2026-12-06, #300. |
-| Chrome, Safari og Edge (NFR-15) | Chrome og Safari er testet, Edge ikke | Det er motsatt av kuttrekkefølgen (punkt 3) og faglærers forslag. Edge bygger på samme motor som Chrome, som er testet, mens Safari har en annen motor og derfor sier mer. Beslutning 2026-12-02, #297. |
+| Chrome, Safari og Edge (NFR-15) | Chrome og Safari er testet. Edge ble testet senere, 08.12.2026 | Det er motsatt av kuttrekkefølgen (punkt 3) og faglærers forslag. Edge bygger på samme motor som Chrome, som er testet, mens Safari har en annen motor og derfor sier mer. Beslutning 2026-12-02, #297. |
 | Appen ferdig 5. desember | Kodestopp 7. desember | Rettelsene fra brukertestene 27.11 og 02.12 trengte mer tid. Tidsplanen fra 02.12. |
 | «Neste å øve på» tar med alle økter (FR-56, FR-58) | Fritekst teller ikke | Skjer bare når en forelesning har fritekst og verken kort eller quiz. Kjent begrensning, #252. |
 
