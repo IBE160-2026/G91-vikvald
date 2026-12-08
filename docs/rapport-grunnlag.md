@@ -28,6 +28,8 @@ Eksempler og tall fra repoet, ordnet etter kapitlene i [`refleksjonsrapport.md`]
 | 27.11 og 02.12 | Brukertester | Silje testet hele appen, og funnene ble issues | `.logs/…/937-…brukertest-av-hele-appen.md` |
 | 03.–06.12 | Rettelser, kanttilfeller, notater og manuelle kontroller | KI rettet, og Silje godkjente hver endring | `.logs/…/935-…rettelser-fra-brukertesten.md` |
 
+**Fordelingen av commits.** Briefen ble laget i midten og slutten av september, til fristen faglæreren satte. Deretter gikk undervisningen gjennom teori i flere uker, og prosjektet sto stille til PRD-en ble laget og hadde fått tilbakemelding. Resten av arbeidet kom etter det. 91 % av commitene er fra ukene 46–49, og halvparten fra uke 47, da storyene ble bygd i den automatiske kjøringen.
+
 ## 3. Utfordringer og løsninger
 
 ### 3.1 Tekniske utfordringer (kandidater)
