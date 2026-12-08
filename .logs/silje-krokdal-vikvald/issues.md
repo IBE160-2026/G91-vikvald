@@ -232,3 +232,4 @@
 - [ ] 2026-12-08 [sk-18-repetisjonsokt](933-2026-12-08-15-18-24-sk-18-repetisjonsokt.md) — formler fra Gemini vises som LaTeX-kode, kjent begrensning (#435)
 - [ ] 2026-12-08 [edge-test](929-2026-12-08-16-09-55-edge-test.md) — gå gjennom arkitekturen med Silje før rapporten skrives (#377)
 - [ ] 2026-12-08 [prd-og-sk18-presisering](927-2026-12-08-16-21-16-prd-og-sk18-presisering.md) — nevn i rapporten at «Neste å øve på» ikke er prøvd i en ekte situasjon, og bruk gjennom et helt semester som videre arbeid (#377)
+- [ ] 2026-12-08 [readme-etter-sensorveiledningen](926-2026-12-08-16-37-51-readme-etter-sensorveiledningen.md) — forklar i rapporten at commits samlet seg i uke 46–49, og nevn linter som noe som ville vært gjort annerledes (#377)
