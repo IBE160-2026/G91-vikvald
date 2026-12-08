@@ -24,7 +24,7 @@ Eksempler og tall fra repoet, ordnet etter kapitlene i [`refleksjonsrapport.md`]
 | 09.11 | PRD | Skrev PRD-en med BMAD og sjekket den mot faglærers tilbakemelding | `prompts.md` 2026-11-09 |
 | 10.–11.11 | UX: ti designkonsepter, hybrider, valgt retning | Lagde skisser. Silje valgte og avviste | `prompts.md` 2026-11-10 og 11 |
 | 14.11 | Arkitektur, epics og stories | Bygde på faglærers technology.md, med begrunnede avvik | `prompts.md` 2026-11-14, `beslutninger.md` 2026-11-14 |
-| 20.–26.11 | Autonom kjøring: alle 43 stories | Én KI-subagent per story, med egen gjennomgang og tester. Silje gikk gjennom epicene | `_bmad-output/implementation-artifacts/autonom-kjoring.md`, `prompts.md` |
+| 20.–26.11 | Autonom kjøring: alle 43 stories | Én KI-subagent per story, med egen gjennomgang og tester. Silje gikk gjennom epic 1 før kjøringen fortsatte, og epic 2–9 samlet etter at alt var bygd | `_bmad-output/implementation-artifacts/autonom-kjoring.md`, `prompts.md` |
 | 27.11 og 02.12 | Brukertester | Silje testet hele appen, og funnene ble issues | `.logs/…/937-…brukertest-av-hele-appen.md` |
 | 03.–06.12 | Rettelser, kanttilfeller, notater og manuelle kontroller | KI rettet, og Silje godkjente hver endring | `.logs/…/935-…rettelser-fra-brukertesten.md` |
 
