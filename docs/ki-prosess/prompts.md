@@ -68,7 +68,7 @@ Nyeste først. Brukt med Claude Code. Prompts skrevet før 2026-11-05 er hentet 
 
 > wikipedia er ikke pålitelig kilde
 
-**Resultat:** KI var enig og lette etter en åpen lærebok i markedsføring i stedet. Testmaterialet ble *Principles of Marketing* (LibreTexts, CC BY-NC-SA 3.0).
+**Resultat:** KI var enig og lette etter en åpen lærebok i markedsføring i stedet. Testmaterialet ble *Principles of Marketing* (LibreTexts, CC BY-NC-SA 3.0). Se #387 og `0789ddd`.
 
 ## 2026-11-30: Er det som er bygd i tråd med briefen?
 
@@ -606,7 +606,7 @@ Fire KI-assistenter gikk uavhengig gjennom PRD-en mot briefen, sensorveiledninge
 
 > hjelp meg å komme på riktig spor i forhold til veiledningen
 
-**Resultat:** Sammenligningen viste at prompts ikke ble lagret, at GitHub Issues ikke var i bruk, og at commit-meldingene var for like. Dette førte til denne mappen.
+**Resultat:** Sammenligningen viste at prompts ikke ble lagret, at GitHub Issues ikke var i bruk, og at commit-meldingene var for like. Dette førte til denne mappen (`357ff26`).
 
 ## 2026-11-05: Sette ny tidsplan
 
@@ -645,5 +645,7 @@ Instruksene ligger i [generer_kort.py](../../_bmad-output/planning-artifacts/res
 ## 2026-10-28: Starte research uten å bryte opphavsretten
 
 > men vil ikke laste opp forelesningefoiler hvis det bryter med opphavsrett
+
+**Resultat:** Opphavsrett ble et eget tema i researchen, del B i [`research-temaer.md`](../../_bmad-output/planning-artifacts/research/research-temaer.md) (`e97b973`). Foiler brukes ikke som testmateriale, bare egne notater og åpent lisensiert stoff (`ec111dd`).
 
 **Resultat:** Regelen om at foiler og kurslitteratur ikke lastes opp i KI-verktøy, som står i `research-temaer.md`.
