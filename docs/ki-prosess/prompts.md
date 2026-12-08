@@ -14,6 +14,62 @@ Nyeste først. Brukt med Claude Code. Prompts skrevet før 2026-11-05 er hentet 
 
 **Resultat:** KI svarte at vurderingen må gjøres av Silje, etter beslutningen 2026-11-13 om at KI ikke vurderer innhold laget av KI. KI laget avkrysningslister, og Silje krysset av selv. Se [`docs/kvalitet/sk17-overskrifter.csv`](../kvalitet/sk17-overskrifter.csv) og PR #434.
 
+## 2026-12-07: Er PRD-endringene i tråd med faglærer?
+
+> er dette i tråd med tilbakemeldinger fra faglærer?
+
+**Resultat:** KI hadde ikke sjekket forslaget til PRD-endringer mot faglærers tilbakemeldinger. Etter spørsmålet ble forslaget justert på tre punkter (Edge/Safari, hva 25 kort betyr, «sensor» i kravene). Se `korrigeringer.md` 2026-12-07 og `fb90b12`.
+
+## 2026-12-04: Karakteranslag uten rapporten
+
+> hvilken karakter ville du gitt hvis du ser bort i fra rapporten og hvor er de største forbedringspotensialene?
+
+**Resultat:** KI vurderte repoet mot sensorveiledningen og ga B med A innen rekkevidde, med forbehold om at KI har laget mye selv og ikke er nøytral. De største forbedringene var å vise egen kontroll, rydde i issues (#379), gjøre stikkprøven (#299) og prøve README fra en ren kopi (#290). Det styrte prioriteringen de siste dagene.
+
+## 2026-12-04: Faglig vurdering av kort fra Gemini
+
+> kort 1, selektiv erindring er ikke så mye brukt i markedsføring, kort 12 Perseptjon er feil, kort 14 ville brukt selfideal og ikke ideelt selv
+
+**Resultat:** Tre av 19 kort hadde feil eller uvanlige fagord. Instruksene til Gemini fikk et punkt til om etablerte norske fagbegreper (#385, #386, PR #406).
+
+## 2026-12-03: Demomodellen forstår bare «er»-setninger
+
+> men det er en stor svakhet hvis den bare forstår setninger med "er"
+
+**Resultat:** Ført som kjent begrensning (#391), fordi demomodellen bare skal vise at funksjonene virker. Se `beslutninger.md` 2026-12-06.
+
+## 2026-12-02: Fagbegrep i quizen
+
+> quizen bruker ordet klassisk kondisjonering istedet for klassisk betinging
+
+**Resultat:** Instruksene til Gemini ble strammet inn for norske fagbegreper og svarlengde (#385, #386, PR #406).
+
+## 2026-12-02: Fritekst med én bokstav
+
+> bør man kunne bare skrive en bokstav? det gjør det letter å bare svare en bokstav for å få svart uten å egt må svare
+
+**Resultat:** Ført som kjent begrensning (#384). Se `beslutninger.md` 2026-12-06.
+
+## 2026-12-02: Hvem tester det KI har laget?
+
+> hvordan sikre at ki ikke tester seg selv om det sto om i tilbakemelding
+
+> gjelder at ki tester seg selv hele appen eller bare den faglige testen?
+
+**Resultat:** KI fant spørsmålet i tilbakemeldingen på PRD-en (SK-13) og forklarte skillet: den faglige vurderingen gjør Silje alene, mens resten av appen testes med automatiske tester som Silje godkjenner kravene til og prøver selv. Det ble fulgt i stikkprøven 08.12 (PR #434).
+
+## 2026-12-02: Avviste Wikipedia som kilde
+
+> wikipedia er ikke pålitelig kilde
+
+**Resultat:** KI var enig og lette etter en åpen lærebok i markedsføring i stedet. Testmaterialet ble *Principles of Marketing* (LibreTexts, CC BY-NC-SA 3.0).
+
+## 2026-11-30: Er det som er bygd i tråd med briefen?
+
+> er det som er bygd i tråd med productbrief?
+
+**Resultat:** Må ha 1–5, bør ha 6–8 og første utvidelse var bygd, og avvikene var begrunnet i PRD-en. Kontrollene briefen lover var ikke gjort, og ble issue #378 (fullført 08.12, PR #436).
+
 ## 2026-11-26: Brukerreisetestene utvidet etter epic 9
 
 En subagent i den autonome kjøringen utvidet brukerreisetestene etter epic 9, slik avsnittet «Brukerreiser» i [autonom-kjoring.md](../../_bmad-output/implementation-artifacts/autonom-kjoring.md) sier. Oppdraget var steg 11 i flyt 1 («Lag sammendrag» og sammendragssiden med kilde på hvert punkt), å sjekke om andre steg nevner sammendrag, og at alle stegene i alle fire flytene står som testet.
