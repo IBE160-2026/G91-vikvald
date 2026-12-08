@@ -12,6 +12,10 @@ Repoet inneholder gruppens applikasjon, **Studiekamerat**, og dokumentasjon av u
 
 Studiekamerat lager øvingsstoff fra dine egne forelesningsnotater, med kilde på alt.
 
+Appen er laget for studenter i emner med mye stoff å lære. Etter hver forelesning laster studenten opp notatene sine og øver med flashcards og quiz, slik at repetisjonen skjer gjennom hele semesteret og ikke bare rett før eksamen. Bakgrunnen står i [product brief](_bmad-output/planning-artifacts/briefs/brief-G91-vikvald-2026-09-24/brief.md) og [PRD](_bmad-output/planning-artifacts/prds/prd-G91-vikvald-2026-11-09/prd.md).
+
+![Forsiden med emnene, semesterlinja og «Neste å øve på»](docs/skjermbilder/readme/forside.png)
+
 Appen består av tre deler som kjører i Docker:
 
 | Tjeneste | Hva den gjør |
@@ -333,8 +337,31 @@ Alle innstillingene har standardverdier, så `.env` er valgfri. Vil du endre noe
 | `MAX_UPLOAD_MB` | `20` | Største PDF som kan lastes opp, i MB (1 MB = 1024 × 1024 byte). Må være et positivt heltall. Større filer avvises med koden `FILE_TOO_LARGE`. |
 | `API_INTERNAL_URL` | `http://backend:8000` | Hvor frontenden sender `/api/*`. Leses når frontenden bygges. I utviklingsmodus: `http://localhost:8000`. |
 
+## Mappestruktur
+
+```
+backend/          FastAPI-backenden
+  app/core/       innstillinger, database, feil og sikkerhet
+  app/modules/    én mappe per del av appen: identity (konto), subjects (emner og
+                  forelesninger), files (PDF-er), generation (språkmodellen),
+                  content (kort, quiz og sammendrag) og practice (øving)
+  app/seed/       eksempelemnet og eksempelnotatene
+  alembic/        endringer i databasen
+  tests/          pytest-testene
+frontend/         Next.js-frontenden
+  app/            sidene
+  modules/        de samme delene som i backenden
+  components/     felles komponenter
+  e2e/            Playwright-testene
+docs/             testplan, kvalitet, KI-prosessen, skjermbilder og rapporten
+_bmad-output/     planleggingen (brief, PRD, arkitektur, UX, epics) og spesifikasjonen for hver story
+.logs/            sesjonsloggene
+.claude/, _bmad/  oppsettet for Claude Code og BMAD
+```
+
 ## Planleggingsdokumentene
 
+- [Product brief](_bmad-output/planning-artifacts/briefs/brief-G91-vikvald-2026-09-24/brief.md)
 - [Produktkrav (PRD)](_bmad-output/planning-artifacts/prds/prd-G91-vikvald-2026-11-09/prd.md)
 - [Arkitektur](_bmad-output/planning-artifacts/architecture/architecture-G91-vikvald-2026-11-14/ARCHITECTURE-SPINE.md) og [faglærers technology.md](_bmad-output/planning-artifacts/architecture/technology.md)
 - [UX: utseende (DESIGN.md)](_bmad-output/planning-artifacts/ux-designs/ux-G91-vikvald-2026-11-10/DESIGN.md) og [oppførsel (EXPERIENCE.md)](_bmad-output/planning-artifacts/ux-designs/ux-G91-vikvald-2026-11-10/EXPERIENCE.md)
