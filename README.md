@@ -12,7 +12,7 @@ Repoet inneholder gruppens applikasjon, **Studiekamerat**, og dokumentasjon av u
 
 Studiekamerat lager øvingsstoff fra dine egne forelesningsnotater, med kilde på alt.
 
-Appen er laget for studenter i emner med mye stoff å lære. Etter hver forelesning laster studenten opp notatene sine og øver med flashcards og quiz, slik at repetisjonen skjer gjennom hele semesteret og ikke bare rett før eksamen. Bakgrunnen står i [product brief](_bmad-output/planning-artifacts/briefs/brief-G91-vikvald-2026-09-24/brief.md) og [PRD](_bmad-output/planning-artifacts/prds/prd-G91-vikvald-2026-11-09/prd.md).
+Appen er laget for studenter i emner med mye stoff å lære. Etter hver forelesning laster studenten opp notatene sine og øver med flashcards og quiz, slik at repetisjonen skjer gjennom hele semesteret og ikke bare rett før eksamen. Bakgrunnen står i [product brief](_bmad-output/planning-artifacts/briefs/brief-G91-vikvald-2026-09-24/brief.md) og [PRD](_bmad-output/planning-artifacts/prds/prd-G91-vikvald-2026-11-09/prd.md). Hva som er endret fra briefen, og hvorfor, står i PRD-en under [«Endringer fra briefen»](_bmad-output/planning-artifacts/prds/prd-G91-vikvald-2026-11-09/prd.md#endringer-fra-briefen).
 
 ![Forsiden med emnene, semesterlinja og «Neste å øve på»](docs/skjermbilder/readme/forside.png)
 
@@ -244,6 +244,8 @@ Testene kaller aldri Vertex AI. De kjører alltid med `LLM_PROVIDER=mock`, og ek
 Det finnes tre sett med tester. Hver kodeblokk under starter i rota av repoet. Åpne en ny terminal i rota for hver blokk, eller gå tilbake dit med `cd ..` først.
 
 **Backend** (pytest, med SQLite i minnet, trenger ikke Docker):
+
+Kjør backendtestene uten `.env` i rota. Har du laget `.env` for Gemini, feiler fem tester som sjekker hva som skjer når Gemini-innstillingene mangler. Gi fila et annet navn mens testene kjører, for eksempel `mv .env .env.gemini`, og flytt den tilbake etterpå.
 
 ```bash
 cd backend
