@@ -232,7 +232,8 @@ Gjennomført av Silje 08.12.2026 på emnet «Markedsføring» med Gemini. Stoffe
 - **Oversikt:** Appen ga oversikt over stoffet.
 - **Hva hjalp:** Appen var enkel og oversiktlig å bruke.
 - **Hva manglet:** Ingenting spesielt irriterte. Én feil ble funnet: en formel vises som LaTeX-kode i stedet for som formel ([#435](https://github.com/IBE160-2026/G91-vikvald/issues/435)).
-- **Semesterlinja og «Neste å øve på»:** Hjalp ikke spesielt, fordi alt stoffet var øvd på fra før. Hjelpen til å velge hva man skal øve på, ble derfor ikke prøvd ordentlig.
+- **Semesterlinja:** Viste når forelesningene var, når eksamen er og hvor lang tid det er igjen fra dagens dato. Den er en oversikt, ikke et verktøy for å velge hva man skal øve på.
+- **«Neste å øve på»:** Hjalp ikke spesielt, fordi alt stoffet var øvd på fra før. Hjelpen til å velge hva man skal øve på, ble derfor ikke prøvd ordentlig.
 
 Repetisjonen er simulert, og testen viser ikke om appen hjelper andre studenter som faktisk forbereder seg til eksamen.
 
