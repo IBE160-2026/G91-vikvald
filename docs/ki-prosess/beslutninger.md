@@ -4,6 +4,7 @@ Viktige valg med begrunnelse. Nyeste først.
 
 | Dato | Beslutning | Begrunnelse | Spor |
 |---|---|---|---|
+| 2026-12-08 | Edge ble likevel testet (NFR-15), etter at den ble valgt bort 02.12. | Arbeidet lå en dag foran planen, og testen krevde ingen kodeendring. Nå er alle tre nettleserne i NFR-15 testet. | #297 |
 | 2026-12-08 | Formler som Gemini skriver som LaTeX-kode, føres som kjent begrensning og rettes ikke nå. | Kodestoppen var 07.12, og kortet kan redigeres i appen. Funnet under repetisjonsøkta (SK-18). | #435, `cc733a3` |
 | 2026-12-08 | SK-17 telles mot alle 33 overskriftene i det som ble lastet opp (7 i egne notater og 26 i kapitlene fra boka), ikke bare de 7 i egne notater. | Gemini fikk alt dette, så det gir det ærligste bildet av om kortene dekker stoffet. | #299, `788731e` |
 | 2026-12-08 | Modellen blir `gemini-3.5-flash` med tenkenivå `low`, slik `.env.example` allerede har. | Stikkprøven ga 0 faglige feil og riktig kilde på alle 25 flashcards, og ventetiden var 11–14 s. Det er ikke prøvd andre modeller i stikkprøven. | #4, #299 |
