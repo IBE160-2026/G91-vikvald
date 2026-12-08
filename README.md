@@ -308,6 +308,8 @@ Hver test har krav-ID-en den dekker i navnet, for eksempel `test_nfr1_health_sva
 
 [`docs/testing/brukerreiser.md`](docs/testing/brukerreiser.md) viser de fire brukerreisene fra start til slutt og hvilken Playwright-test som dekker hvert steg.
 
+Hvordan den KI-skrevne koden er gjennomgått, med lenker til funnene, står i [testplanen under «Kodegjennomgang»](docs/testplan.md#kodegjennomgang).
+
 [`docs/kvalitet/README.md`](docs/kvalitet/README.md) viser hvordan kvaliteten med Gemini kontrolleres (SK-13–SK-17), med skriptet som lager stikkprøven.
 
 ### Automatisk ved hver pull request
