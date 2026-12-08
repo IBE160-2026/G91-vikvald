@@ -80,5 +80,5 @@ Samlet i kommentarene på #377:
 - Ved 200 % zoom krever flashcardøkta mye rulling (#296).
 - Formeltesten (SK-16) er kuttet (#300).
 - Formler fra Gemini kan vises som LaTeX-kode i stedet for ferdig formel, funnet i repetisjonsøkta (#435).
-- SK-18: semesterlinja og «Neste å øve på» ble ikke prøvd ordentlig i repetisjonsøkta, fordi alt stoffet var øvd fra før.
+- SK-18: «Neste å øve på» ble ikke prøvd ordentlig i repetisjonsøkta, fordi alt stoffet var øvd fra før. Semesterlinja virket som oversikt.
 - Fra før: #252, #269, #273, #280, og engelske notater (`docs/kvalitet/README.md`).
