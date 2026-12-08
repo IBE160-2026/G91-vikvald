@@ -113,4 +113,6 @@ Kort laget fra en side med formler som Silje har skrevet selv. Henger sammen med
 
 | Dato | Overskrifter i notatene | Med minst ett kort | Andel (mål minst 80 %) | Nådd? | Hva ble gjort hvis ikke |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
+| 2026-12-08 | 33 (7 i egne notater, 26 i kapitlene fra boka) | 30 | 91 % | ja | |
+
+Vurdert av Silje mot alle 45 flashcardene i emnet. Avkrysningen står i [`sk17-overskrifter.csv`](sk17-overskrifter.csv). Overskriftene er hentet fra PDF-ene etter skriftstørrelse. Overskrifter som ikke er fagstoff (Learning Objectives, Key Takeaway, Review Questions, References, YouTube Video, Kilde) er ikke telt med. Tre overskrifter har ingen kort: «Creating Offerings That Have Value» og «Communicating Offerings» (kap. 1.1) og «Fordeler med segmentering» (egne notater). Den første opptellingen ble gjort mot de 25 kortene i stikkprøven og ga 28 av 33. Den ble rettet til alle kortene, fordi SK-17 gjelder alt appen lager.
