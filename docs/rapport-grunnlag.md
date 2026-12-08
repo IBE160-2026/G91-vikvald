@@ -2,6 +2,12 @@
 
 Eksempler og tall fra repoet, ordnet etter kapitlene i [`refleksjonsrapport.md`](refleksjonsrapport.md). Samlet av KI 06.12.2026 fra KI-sporet, loggene og GitHub. Det er et oppslagsverk, ikke rapporttekst: Silje velger eksemplene og skriver rapporten selv. Tallene er oppdatert 08.12.2026.
 
+## Målet med appen
+
+Silje sa det slik 08.12.2026, ordrett:
+
+> målet med appen er at man skal kunne laste opp forelesninger etter hver forelesning, slik at man får øvd gjennom hele semesteret og ikke bare lastet opp alt rett før eksamen. det er poenget med at det er lagd for semesteret. semesterlinja øverst er bare en oversikt som viser hvor lenge det er igjen til eksamen
+
 ## Tall om prosjektet
 
 | Hva | Tall | Kilde |
