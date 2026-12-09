@@ -173,7 +173,7 @@ I utviklingsmodus kjører databasen i Docker, mens backend og frontend kjører d
 
 Appen kjører i demomodus som standard og trenger da verken nøkkel, konto eller nett. Vil du ha innhold fra en ekte språkmodell, kan backenden bruke Gemini på Google Vertex AI. Notatene behandles da i EU: backenden bruker alltid EU-endepunktet `aiplatform.eu.rep.googleapis.com`, og det kan ikke endres i innstillingene. Prosjekt-ID og modellnavn blir på serveren og sendes aldri til nettleseren.
 
-Du trenger et Google Cloud-prosjekt med fakturering og [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) (`gcloud`).
+Du trenger et Google Cloud-prosjekt med fakturering og [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) (`gcloud`). Du trenger ingen API-nøkkel. I stedet logger du inn med Google-kontoen din i steg 1, og appen bruker den innloggingen. Gemini koster penger: Google tar betalt for hvert kall, og regningen går til prosjektet ditt.
 
 1. Logg inn og slå på Vertex AI i prosjektet. Bytt `DITT-PROSJEKT` med prosjekt-ID-en din:
 
@@ -186,7 +186,7 @@ Du trenger et Google Cloud-prosjekt med fakturering og [Google Cloud CLI](https:
 
    Den tredje kommandoen lagrer innloggingen (Application Default Credentials) i `~/.config/gcloud`. Backenden bruker den i stedet for en nøkkelfil.
 
-2. Slå av mellomlagring (caching) hos Google for prosjektet, så notatene ikke lagres hos Google mellom kallene:
+2. Slå av mellomlagring (caching) hos Google for prosjektet, så notatene ikke lagres hos Google mellom kallene. Appen virker uten dette steget, men da holder den ikke det den lover om personvern. Gjør det derfor før du laster opp ekte notater. Du må være eier av prosjektet eller ha rollen Vertex AI Administrator:
 
    ```bash
    curl -X PATCH \

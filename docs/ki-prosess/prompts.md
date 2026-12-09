@@ -2,6 +2,16 @@
 
 Nyeste først. Brukt med Claude Code. Prompts skrevet før 2026-11-05 er hentet tilbake fra øktene.
 
+## 2026-12-09: Er nøklene til appen dokumentert, og er det forståelig?
+
+> er det dokumentert hva slags api nøkler man trenger for å kjøre appen lokalt?
+
+> er det forståelig?
+
+> gjør det enkelt for sensor å forstå
+
+**Resultat:** Demomodus trenger ingen nøkler, og det sto tydelig i README. Gemini-avsnittet sa ikke rett ut at det ikke trengs API-nøkkel, sa ikke at det koster penger, og var uklart om steg 2 måtte gjøres. README og `.env.example` ble rettet med enkelt språk (`bc8d297`).
+
 ## 2026-12-08: Har KI lest sensorveiledningen?
 
 > har du lest sensorveiledning eller bare tips til tema?
