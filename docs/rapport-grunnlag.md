@@ -1,6 +1,6 @@
 # Grunnlag for refleksjonsrapporten
 
-Eksempler og tall fra repoet, ordnet etter kapitlene i [`refleksjonsrapport.md`](refleksjonsrapport.md). Samlet av KI 06.12.2026 fra KI-sporet, loggene og GitHub. Det er et oppslagsverk, ikke rapporttekst: Silje velger eksemplene og skriver rapporten selv. Tallene er oppdatert 08.12.2026.
+Eksempler og tall fra repoet, ordnet etter kapitlene i malen for refleksjonsrapporten. Rapporten leveres som egen fil og ligger ikke i repoet. Samlet av KI 06.12.2026 fra KI-sporet, loggene og GitHub. Det er et oppslagsverk, ikke rapporttekst: Silje velger eksemplene og skriver rapporten selv. Tallene er oppdatert 08.12.2026.
 
 ## Målet med appen
 

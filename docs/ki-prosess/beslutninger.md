@@ -4,6 +4,7 @@ Viktige valg med begrunnelse. Nyeste først.
 
 | Dato | Beslutning | Begrunnelse | Spor |
 |---|---|---|---|
+| 2026-12-09 | Malen for refleksjonsrapporten er fjernet fra repoet. Rapporten skrives og leveres som egen .md-fil. Rapportgrunnlaget blir liggende som oppslagsverk. | Faglærer sa i forelesning 09.12 at rapporten skal leveres som .md-fil og ikke i repoet. | `86e3867`, #377 |
 | 2026-12-09 | README sier at Gemini ikke krever API-nøkkel, at det koster penger, og at steg 2 (mellomlagring av) skal gjøres selv om appen virker uten. Teksten er skrevet så sensor forstår den uten forkunnskaper. | Det var ikke sagt rett ut hva slags nøkler appen trenger. Steg 2 kan ikke kalles valgfritt, fordi NFR-5 krever at mellomlagringen er av. | `bc8d297` |
 | 2026-12-08 | Edge ble likevel testet (NFR-15), etter at den ble valgt bort 02.12. | Arbeidet lå en dag foran planen, og testen krevde ingen kodeendring. Nå er alle tre nettleserne i NFR-15 testet. | #297 |
 | 2026-12-08 | Formler som Gemini skriver som LaTeX-kode, føres som kjent begrensning og rettes ikke nå. | Kodestoppen var 07.12, og kortet kan redigeres i appen. Funnet under repetisjonsøkta (SK-18). | #435, `cc733a3` |

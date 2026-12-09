@@ -2,6 +2,14 @@
 
 Nyeste først. Brukt med Claude Code. Prompts skrevet før 2026-11-05 er hentet tilbake fra øktene.
 
+## 2026-12-09: Refleksjonsrapporten leveres utenfor repoet
+
+> har forelesning nå i faget, refleksjonsrapporten skal levers som md fil og ikke inn i repoet
+
+> fjern malen fra repoet
+
+**Resultat:** KI foreslo å fjerne malen og la rapportgrunnlaget bli liggende. Malen er kopiert til skrivebordet og fjernet fra repoet (`86e3867`).
+
 ## 2026-12-09: Er nøklene til appen dokumentert, og er det forståelig?
 
 > er det dokumentert hva slags api nøkler man trenger for å kjøre appen lokalt?
