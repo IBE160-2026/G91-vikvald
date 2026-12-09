@@ -233,3 +233,4 @@
 - [ ] 2026-12-08 [edge-test](929-2026-12-08-16-09-55-edge-test.md) — gå gjennom arkitekturen med Silje før rapporten skrives (#377)
 - [ ] 2026-12-08 [prd-og-sk18-presisering](927-2026-12-08-16-21-16-prd-og-sk18-presisering.md) — nevn i rapporten at «Neste å øve på» ikke er prøvd i en ekte situasjon, og bruk gjennom et helt semester som videre arbeid (#377)
 - [ ] 2026-12-08 [readme-etter-sensorveiledningen](926-2026-12-08-16-37-51-readme-etter-sensorveiledningen.md) — forklar i rapporten at commits samlet seg i uke 46–49, og nevn linter som noe som ville vært gjort annerledes (#377)
+- [ ] 2026-12-09 [readme-nokler-gemini](924-2026-12-09-19-34-20-readme-nokler-gemini.md) — rapporten leveres utenfor repoet: bestem om malen docs/refleksjonsrapport.md fjernes, rett lenken i rapport-grunnlag.md og oppdater #377
