@@ -2,6 +2,14 @@
 
 Nyeste først. Brukt med Claude Code. Prompts skrevet før 2026-11-05 er hentet tilbake fra øktene.
 
+## 2026-12-10: Utkast til de upersonlige delene av refleksjonsrapporten
+
+> oversikt over prosjektet kan ai gjøre
+
+> er det noen andre deler som ikke er personlige og handler om mine tanker og opplevelser?
+
+**Resultat:** KI delte malen i deler som kan skrives fra fakta, deler som er delvis personlige, og deler jeg skriver selv. KI skrev utkast til de faktabaserte delene, ett avsnitt om gangen, og satte dem inn i rapportfila utenfor repoet etter at jeg sa ja. To påstander ble rettet før de ble satt inn (se `korrigeringer.md`). Jeg skal skrive om utkastene.
+
 ## 2026-12-09: Refleksjonsrapporten leveres utenfor repoet
 
 > har forelesning nå i faget, refleksjonsrapporten skal levers som md fil og ikke inn i repoet
