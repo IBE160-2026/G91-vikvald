@@ -3,7 +3,7 @@
 ## 2026-12-10 kl. 20:52 — Silje Krokdal Vikvald
 
 ### Oppgave
-Silje ville gå gjennom det som gjensto før rapporten skrives, og deretter få KI til å skrive utkast til de delene av refleksjonsrapporten som ikke er personlige. Foreleser sa 09.12 at det er lov.
+Silje ville gå gjennom det som gjensto før rapporten skrives, og deretter få KI til å skrive utkast til de delene av refleksjonsrapporten som ikke er personlige.
 
 ### Plan
 - Gjennomgang av arkitekturen i fire deler, på vanlig norsk (avtalt i [edge-test](929-2026-12-08-16-09-55-edge-test.md)).
